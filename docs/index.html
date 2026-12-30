@@ -2110,7 +2110,13 @@ body {
               ]);
         const prevKey = window._lastFtKey || '';
         const choices = templates.filter(t => t.key !== prevKey);
-        const picked = choices[Math.floor(Math.random() * choices.length)] || templates[0];
+        const ladderChoices = choices.filter(t => !!t.scheme);
+        const rftChoices = choices.filter(t => !t.scheme);
+        // Strongly favor iconic CrossFit ladders (first tap always ladder, then ~75% ladder / 25% RFT)
+        let pool = (!prevKey && ladderChoices.length)
+          ? ladderChoices
+          : ((Math.random() < 0.75 && ladderChoices.length) ? ladderChoices : (rftChoices.length ? rftChoices : choices));
+        const picked = pool[Math.floor(Math.random() * pool.length)] || templates[0];
         window._lastFtKey = picked.key;
         rounds = picked.rounds;
         repScheme = picked.scheme;
