@@ -1260,6 +1260,16 @@ body {
     <div style="text-align:right;font-size:13px;color:var(--yellow);font-weight:700;">RPE <span id="logRpeVal">8</span> / 10</div>
     <label class="field-lbl" for="logMemoInput">메모 (중량, 컨디션 등)</label>
     <input type="text" class="text-input" id="logMemoInput" placeholder="예: 덤벨 22.5kg Rx, 로잉 페이스 좋았음">
+    <div style="margin-top:12px;">
+      <input type="file" id="logPhotoInput" accept="image/*" capture="environment" style="display:none">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="logPhotoBtn" style="flex:1;min-height:42px;border-style:dashed;border-color:rgba(245,197,24,0.55);color:var(--yellow);font-weight:700;">📸 오운완 사진 촬영 / 올리기</button>
+        <button type="button" class="btn-secondary" id="logPhotoClearBtn" style="display:none;min-height:42px;padding:0 12px;color:#ff7b7b;border-color:rgba(255,123,123,0.4);">삭제</button>
+      </div>
+      <div id="logPhotoPreviewWrap" style="display:none;margin-top:8px;">
+        <img id="logPhotoPreview" alt="오운완 미리보기" style="width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--line);">
+      </div>
+    </div>
     <div class="sheet-actions">
       <button type="button" class="btn-secondary" id="cancelSaveBtn">취소</button>
       <button type="button" class="btn-secondary" id="sheetStoryBtn" style="border-color:rgba(245,197,24,0.55);color:var(--yellow);">📸 스토리 카드</button>
@@ -2876,8 +2886,19 @@ body {
         </div>
         <div class="log-score">${l.score || tr('doneTxt')}</div>
         <div class="log-meta">RPE ${l.rpe || '-'}/10${l.memo ? ' · ' + l.memo : ''}</div>
+        ${l.photo ? `<img src="${l.photo}" alt="오운완 사진" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:10px 0 6px;border:1px solid var(--line);">` : ''}
+        <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+          <button type="button" class="btn-secondary log-story-btn" data-story-id="${l.id}" style="min-height:34px;padding:4px 12px;font-size:12px;border-color:rgba(245,197,24,0.5);color:var(--yellow);">📸 ${tr('storyBtn').replace(/^📸\s*/,'')}</button>
+        </div>
       </div>
     `).join('');
+
+    list.querySelectorAll('.log-story-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const log = state.logs.find(x => x.id === b.dataset.storyId);
+        if (log) generateStoryCard(log.score || null, log.photo || null);
+      });
+    });
 
     list.querySelectorAll('.log-del').forEach(b => {
       b.addEventListener('click', () => {
@@ -3320,13 +3341,53 @@ body {
         : `${formatMMSS(state.timerElapsed)}${state.rounds ? ' · ' + state.rounds + 'R' : ''}`;
       document.getElementById('logScoreInput').value = defaultScore;
       document.getElementById('logMemoInput').value = '';
+      if (typeof window._resetLogPhoto === 'function') window._resetLogPhoto();
       sheet.classList.add('show');
     });
     document.getElementById('logRpeInput').addEventListener('input', (e) => {
       document.getElementById('logRpeVal').textContent = e.target.value;
     });
+    window._pendingLogPhoto = '';
+    const photoInput = document.getElementById('logPhotoInput');
+    const photoBtn = document.getElementById('logPhotoBtn');
+    const photoClearBtn = document.getElementById('logPhotoClearBtn');
+    const photoWrap = document.getElementById('logPhotoPreviewWrap');
+    const photoPrev = document.getElementById('logPhotoPreview');
+    window._resetLogPhoto = () => {
+      window._pendingLogPhoto = '';
+      if (photoInput) photoInput.value = '';
+      if (photoWrap) photoWrap.style.display = 'none';
+      if (photoPrev) photoPrev.removeAttribute('src');
+      if (photoClearBtn) photoClearBtn.style.display = 'none';
+    };
+    if (photoBtn && photoInput) {
+      photoBtn.addEventListener('click', () => photoInput.click());
+      photoClearBtn.addEventListener('click', () => window._resetLogPhoto());
+      photoInput.addEventListener('change', () => {
+        const f = photoInput.files && photoInput.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 960;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round(img.width * scale));
+            cv.height = Math.max(1, Math.round(img.height * scale));
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            window._pendingLogPhoto = cv.toDataURL('image/jpeg', 0.72);
+            photoPrev.src = window._pendingLogPhoto;
+            photoWrap.style.display = 'block';
+            photoClearBtn.style.display = 'inline-flex';
+          };
+          img.src = r.result;
+        };
+        r.readAsDataURL(f);
+      });
+    }
     document.getElementById('cancelSaveBtn').addEventListener('click', () => sheet.classList.remove('show'));
-    document.getElementById('sheetStoryBtn').addEventListener('click', () => generateStoryCard(document.getElementById('logScoreInput').value.trim() || null));
+    document.getElementById('sheetStoryBtn').addEventListener('click', () => generateStoryCard(document.getElementById('logScoreInput').value.trim() || null, window._pendingLogPhoto || null));
     document.getElementById('confirmSaveBtn').addEventListener('click', () => {
       const w = state.currentWod;
       const id = String(Date.now());
@@ -3340,10 +3401,17 @@ body {
         duration: w ? w.duration : Math.max(1, Math.round(state.timerElapsed / 60)),
         score: document.getElementById('logScoreInput').value.trim() || tr('doneTxt'),
         rpe: Number(document.getElementById('logRpeInput').value) || 8,
-        memo: document.getElementById('logMemoInput').value.trim()
+        memo: document.getElementById('logMemoInput').value.trim(),
+        photo: window._pendingLogPhoto || ''
       };
-      safeSet('wod_log_' + id, entry);
+      try {
+        safeSet('wod_log_' + id, entry);
+      } catch (err) {
+        entry.photo = '';
+        safeSet('wod_log_' + id, entry);
+      }
       state.logs.unshift(entry);
+      if (typeof window._resetLogPhoto === 'function') window._resetLogPhoto();
       sheet.classList.remove('show');
       renderLogs();
       switchTab('history');
@@ -3351,19 +3419,35 @@ body {
   }
 
   // === 9:16 INSTAGRAM STORY CARD GENERATOR (1080x1920 PNG) ===
-  function generateStoryCard(customScore) {
+  function generateStoryCard(customScore, bgPhotoDataUrl) {
+    const drawCard = (bgImg) => {
     const w = state.currentWod;
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
     canvas.height = 1920;
     const ctx = canvas.getContext('2d');
 
-    const bg = ctx.createLinearGradient(0, 0, 0, 1920);
-    bg.addColorStop(0, '#14171D');
-    bg.addColorStop(0.55, '#0D0F13');
-    bg.addColorStop(1, '#08090C');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1080, 1920);
+    if (bgImg) {
+      const iw = bgImg.width, ih = bgImg.height;
+      const ir = iw / ih, cr = 1080 / 1920;
+      let sx = 0, sy = 0, sw = iw, sh = ih;
+      if (ir > cr) { sw = ih * cr; sx = (iw - sw) / 2; }
+      else { sh = iw / cr; sy = (ih - sh) / 2; }
+      ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, 1080, 1920);
+      const ov = ctx.createLinearGradient(0, 0, 0, 1920);
+      ov.addColorStop(0, 'rgba(10, 12, 16, 0.70)');
+      ov.addColorStop(0.45, 'rgba(10, 12, 16, 0.56)');
+      ov.addColorStop(1, 'rgba(8, 9, 12, 0.88)');
+      ctx.fillStyle = ov;
+      ctx.fillRect(0, 0, 1080, 1920);
+    } else {
+      const bg = ctx.createLinearGradient(0, 0, 0, 1920);
+      bg.addColorStop(0, '#14171D');
+      bg.addColorStop(0.55, '#0D0F13');
+      bg.addColorStop(1, '#08090C');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+    }
 
     const glow = ctx.createRadialGradient(900, 180, 40, 900, 180, 620);
     glow.addColorStop(0, 'rgba(245, 197, 24, 0.24)');
@@ -3567,6 +3651,15 @@ body {
       setTimeout(() => URL.revokeObjectURL(url), 4000);
       if (typeof toast === 'function') toast(tr('storySaved') || 'Story card saved!');
     }, 'image/png');
+    };
+    if (bgPhotoDataUrl) {
+      const im = new Image();
+      im.onload = () => drawCard(im);
+      im.onerror = () => drawCard(null);
+      im.src = bgPhotoDataUrl;
+    } else {
+      drawCard(null);
+    }
   }
 
   // === INIT ===
