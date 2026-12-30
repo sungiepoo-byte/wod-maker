@@ -2806,9 +2806,12 @@ body {
         if (typeof runWodAiCoachQuiet === 'function') runWodAiCoachQuiet(state.currentWod);
       });
     });
-    document.getElementById('wodRegenBtn').addEventListener('click', () => {
-      generateWod();
-      if (typeof runWodAiCoachQuiet === 'function') runWodAiCoachQuiet(state.currentWod);
+    document.getElementById('wodRegenBtn').addEventListener('click', (e) => {
+      if (typeof runWodAiGenerate === 'function' && wodTrialDaysLeft() > 0) {
+        runWodAiGenerate(e.currentTarget, true);
+      } else {
+        generateWod();
+      }
     });
     document.getElementById('wodLogBtn').addEventListener('click', () => {
       const sheet = document.getElementById('saveSheet');
@@ -3632,51 +3635,68 @@ body {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
   }
-  async function runWodAiGenerate(btn) {
-    if (!wodCanUseAiTrial()) return;
+  async function runWodAiGenerate(btn, silentFallback) {
+    if (!wodCanUseAiTrial()) { if (silentFallback) generateWod(); return; }
     const orig = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = '✨ AI WOD 생성 중...'; }
+    const L = state.lang || 'ko';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = ({ko:'⏳ AI WOD 제작 중…',en:'⏳ Generating AI…',es:'⏳ Generando AI…',ja:'⏳ AI生成中…',de:'⏳ AI erstellt…',zh:'⏳ AI生成中…'})[L] || '⏳ Generating AI…';
+    }
     try {
       const equip = Array.from(state.selectedGear || []).map(id => {
         const g = (typeof GEAR_LIST !== 'undefined' ? GEAR_LIST : []).find(x => x.id === id);
-        return g ? (g.ko || g.name || id) : id;
+        return g ? (L === 'ko' ? (g.ko || g.name || id) : (GEAR_EN[g.id] || g.name || id)) : id;
       });
       const data = await fetchWodProxyWithRetry({
         task: 'wod',
         payload: {
-          lang: state.lang || 'ko',
-          style: state.format || 'for_time',
+          lang: L,
+          style: state.style || 'crossfit',
+          format: state.format || 'for_time',
+          duration: state.duration || 20,
           workMin: state.duration || 20,
-          level: state.level || 'RX',
-          equipment: equip.length ? equip : ['맨몸', '바벨', '로잉 머신', '덤벨']
+          level: state.level || 'rx',
+          equipment: equip.length ? equip : (L === 'ko' ? ['맨몸', '바벨', '로잉 머신', '덤벨'] : ['Bodyweight', 'Barbell', 'Rowing Machine', 'Dumbbells'])
         }
       });
       if (data && data.ok && data.result && Array.isArray(data.result.moves) && data.result.moves.length) {
         wodCommitAiTrial();
         const r = data.result;
         const wObj = state.currentWod || {};
-        wObj.title = r.title || wObj.title;
+        wObj.title = r.title || wObj.title || 'AI WOD';
+        wObj.format = state.format || wObj.format || 'for_time';
+        wObj.duration = state.duration || wObj.duration || 20;
+        wObj.workMin = state.duration || wObj.workMin || 20;
+        wObj.style = state.style || wObj.style || 'crossfit';
         wObj.structure = r.structure || wObj.structure;
         wObj.rounds = Number(r.rounds) || wObj.rounds || 3;
         wObj.repScheme = r.repScheme || '';
         wObj.moves = r.moves.map(m => ({ name: m.name, qty: String(m.qty || ''), unit: m.unit || '', note: m.note || '' }));
+        wObj.aiLang = L;
         wObj.aiCoachTip = r.coachTip || '';
         wObj.aiWarmup = Array.isArray(r.warmup) ? r.warmup : [];
         wObj.aiCooldown = Array.isArray(r.cooldown) ? r.cooldown : [];
         if (wObj.aiWarmup.length) wObj.warmup = wObj.aiWarmup;
         if (wObj.aiCooldown.length) wObj.cooldown = wObj.aiCooldown;
         wObj.aiLive = true;
+        wObj.aiLoading = false;
         state.currentWod = wObj;
         saveCurrentWod();
         renderWod();
+        if (typeof renderTimerWodPreview === 'function') renderTimerWodPreview();
+        if (typeof syncTimerUI === 'function') syncTimerUI();
+      } else if (silentFallback) {
+        generateWod();
       } else {
         const msg = (data && data.error) || '';
         alert(/high demand|overloaded|quota/i.test(msg)
-          ? '지금 무료 AI 서버 사용자가 잠깐 몰렸어요. 10초쯤 뒤 다시 눌러 주세요! (체험 횟수는 차감 안 됐어요)'
-          : 'AI WOD 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요. (체험 횟수는 차감 안 됐어요)');
+          ? '지금 무료 AI 서버 사용자가 잠깐 몰렸어요. 10초쯤 뒤 다시 눌러 주세요!'
+          : 'AI WOD 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요.');
       }
     } catch (e) {
-      alert('AI WOD 요청 중 오류가 발생했어요 (체험 횟수는 차감 안 됐어요): ' + (e && e.message ? e.message : '네트워크 확인'));
+      if (silentFallback) generateWod();
+      else alert('AI WOD 요청 중 오류가 발생했어요: ' + (e && e.message ? e.message : '네트워크 확인'));
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
