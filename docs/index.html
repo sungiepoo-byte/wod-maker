@@ -2786,6 +2786,7 @@ body {
         ${cdHtml}
         <div class="wod-actions">
           <button type="button" class="btn-regen" id="wodRegenBtn">${tr('regen')}</button>
+          <button type="button" class="btn-regen" id="wodLogBtn" style="border-color:rgba(126,224,129,0.55);color:#7ee081;">📝 기록 추가</button>
           <button type="button" class="btn-regen" id="wodStoryBtn" style="border-color:rgba(245,197,24,0.55);color:var(--yellow);">${tr('storyBtn')}</button>
           <button type="button" class="btn-start-timer" id="wodStartTimerBtn">${tr('startTimerBtn')}</button>
         </div>
@@ -2798,6 +2799,15 @@ body {
     document.getElementById('wodRegenBtn').addEventListener('click', () => {
       generateWod();
       if (typeof runWodAiCoachQuiet === 'function') runWodAiCoachQuiet(state.currentWod);
+    });
+    document.getElementById('wodLogBtn').addEventListener('click', () => {
+      const sheet = document.getElementById('saveSheet');
+      const w = state.currentWod;
+      document.getElementById('saveSheetTitle').textContent = w ? `${w.title} · ${formatLabel(w.format)} ${w.duration}${tr('minUnit')}` : tr('freeWod');
+      document.getElementById('logScoreInput').value = '';
+      document.getElementById('logScoreInput').placeholder = '예: 12:45 또는 5R + 12회';
+      document.getElementById('logMemoInput').value = '';
+      sheet.classList.add('show');
     });
     document.getElementById('wodStoryBtn').addEventListener('click', () => generateStoryCard(null));
     document.getElementById('wodStartTimerBtn').addEventListener('click', () => {
