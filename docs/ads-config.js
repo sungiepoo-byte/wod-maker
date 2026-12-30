@@ -1,9 +1,10 @@
 // Google AdMob Configuration (WOD Maker)
-// Uses Google's OFFICIAL TEST IDs until you replace them with real production IDs.
+// Real production AdMob IDs configured for WOD Maker Studio
 window.WOD_ADMOB_CONFIG = {
-  isTesting: true,
-  bannerAdId: 'ca-app-pub-3940256099942544/6300978111',       // Test Banner
-  interstitialAdId: 'ca-app-pub-3940256099942544/1033173712', // Test Interstitial
+  isTesting: false,
+  appId: 'ca-app-pub-9335705370466183~4833314103',
+  bannerAdId: 'ca-app-pub-9335705370466183/9936156497',       // wod-maker-banner
+  interstitialAdId: 'ca-app-pub-9335705370466183/4139179536', // wod-maker-interstitial
   interstitialEveryNGens: 3, // Max 1 interstitial every 3 WOD generations
 };
 
