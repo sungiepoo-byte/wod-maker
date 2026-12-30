@@ -2814,6 +2814,7 @@ body {
     });
     document.getElementById('wodStoryBtn').addEventListener('click', () => generateStoryCard(null));
     document.getElementById('wodStartTimerBtn').addEventListener('click', () => {
+      syncTimerFromWod(state.currentWod);
       switchTab('timer');
       resetTimer();
     });
@@ -3048,8 +3049,25 @@ body {
     document.getElementById('timerStartBtn').textContent = 'START';
   }
 
+  function getWodTimeCapMin(w) {
+    if (!w) return Math.max(1, Math.round((state.timerLimitSec || 1200) / 60));
+    const st = String(w.structure || '');
+    const m = st.match(/Time\s*Cap\s*(\d+)/i) || st.match(/(\d+)\s*(?:분|min)/i);
+    if (m && Number(m[1]) >= 1 && Number(m[1]) <= 120) return Number(m[1]);
+    return Math.max(1, Number(w.workMin || w.duration || 20));
+  }
+  function syncTimerFromWod(w) {
+    if (!w) return;
+    const fmt = w.format || 'for_time';
+    state.timerMode = (fmt === 'chipper' ? 'for_time' : ((fmt === 'e2mom' || fmt === 'e3mom') ? 'emom' : fmt));
+    const capMin = getWodTimeCapMin(w);
+    w.workMin = capMin;
+    state.timerLimitSec = capMin * 60;
+  }
+
   function resetTimer() {
     stopTimer();
+    if (state.currentWod) syncTimerFromWod(state.currentWod);
     state.timerElapsed = 0;
     state.prepLeft = 0;
     state.rounds = 0;
@@ -3665,9 +3683,10 @@ body {
         wObj.title = r.title || wObj.title || 'AI WOD';
         wObj.format = state.format || wObj.format || 'for_time';
         wObj.duration = state.duration || wObj.duration || 20;
-        wObj.workMin = state.duration || wObj.workMin || 20;
-        wObj.style = state.style || wObj.style || 'crossfit';
         wObj.structure = r.structure || wObj.structure;
+        const capM = getWodTimeCapMin(wObj);
+        wObj.workMin = capM;
+        wObj.style = state.style || wObj.style || 'crossfit';
         wObj.rounds = Number(r.rounds) || wObj.rounds || 3;
         wObj.repScheme = r.repScheme || '';
         wObj.moves = r.moves.map(m => ({ name: m.name, qty: String(m.qty || ''), unit: m.unit || '', note: m.note || '' }));
@@ -3680,6 +3699,7 @@ body {
         wObj.aiLive = true;
         wObj.aiLoading = false;
         state.currentWod = wObj;
+        syncTimerFromWod(wObj);
         saveCurrentWod();
         renderWod();
         if (typeof renderTimerWodPreview === 'function') renderTimerWodPreview();
