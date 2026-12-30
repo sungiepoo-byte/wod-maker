@@ -125,6 +125,53 @@ body {
   background: var(--yellow);
 }
 
+
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.lang-select {
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--yellow);
+  background: var(--yellow-soft);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+.lang-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+  min-height: 40px;
+}
+.lang-btn {
+  min-width: 38px;
+  min-height: 40px;
+  padding: 0 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+
 /* Layout */
 .shell {
   max-width: 1120px;
@@ -914,7 +961,7 @@ body {
 <meta name="theme-color" content="#101215">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="WOD 메이커">
+<meta name="apple-mobile-web-app-title" content="WOD Maker">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -926,10 +973,20 @@ body {
     <span class="brand-mark">WOD</span>
     <span class="brand-sub">크로스핏 · 하이록스 메이커</span>
   </div>
-  <button class="gear-count-btn" id="jumpGearBtn" type="button">
-    <span class="dot"></span>
-    <span id="topGearCount">기구 0개</span>
-  </button>
+  <div class="top-actions">
+    <select id="langSelect" class="lang-select" aria-label="Language">
+      <option value="ko">🇰🇷 KO</option>
+      <option value="en">🇺🇸 EN</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="ja">🇯🇵 JA</option>
+      <option value="de">🇩🇪 DE</option>
+      <option value="zh">🇨🇳 ZH</option>
+    </select>
+    <button class="gear-count-btn" id="jumpGearBtn" type="button">
+      <span class="dot"></span>
+      <span id="topGearCount">기구 0개</span>
+    </button>
+  </div>
 </header>
 
 <main class="shell">
@@ -1031,7 +1088,7 @@ body {
             <img id="photoPreviewImg" alt="올린 운동기구 사진">
             <div class="photo-preview-meta">
               <span>사진을 보며 아래 기구를 터치해 선택하거나, 위 'AI 요청'을 눌러 주세요.</span>
-              <button type="button" class="link-clear" id="clearPhotoBtn">삭제</button>
+              <button type="button" class="link-clear" id="clearPhotoBtn">${tr('del')}</button>
             </div>
           </div>
 
@@ -1242,8 +1299,409 @@ body {
     { id: 'plank', name: '할로우 락 / 플랭크', eq: 'bw', cat: 'gym', focus: 'core', rx: [45, 35, 30], unit: '초', note: '허리 뜨지 않게 복부 꽉 잠그기' },
   ];
 
+
+  // === I18N (KO / EN) ===
+  const I18N = {
+    ko: {
+      brandSub: '크로스핏 · 하이록스 메이커',
+      gearCount: n => `기구 ${n}개`,
+      gearSel: n => `${n}개 선택됨`,
+      step1: '1. 운동 스타일 & 방식',
+      styleCf: '크로스핏', styleHx: '하이록스', styleHy: '믹스',
+      formatLbl: '진행 방식 (Format)',
+      step2: '2. 목표 운동 시간',
+      minUnit: '분',
+      levelLbl: '난이도 (Scaling)',
+      focusLbl: '포커스',
+      lvlRx: 'Rx', lvlInter: '중급', lvlScaled: '초급',
+      lvlScaledLong: '초급 (Scaled)',
+      focFull: '전신', focEngine: '심폐', focLower: '하체', focUpper: '상체',
+      warmupOn: '웜업·쿨다운 포함 ON', warmupOff: '웜업·쿨다운 제외 OFF',
+      step3: '3. 사용 가능한 기구',
+      photoBtn: '📷 사진 찍기 / 올리기',
+      aiReq: '🤖 사진으로 AI 요청',
+      photoHint: "사진을 보며 아래 기구를 터치해 선택하거나, 위 'AI 요청'을 눌러 주세요.",
+      del: '삭제',
+      gearPlaceholder: '예: 로잉, 케틀벨, 덤벨, 풀업바 있어 (음성입력 OK)',
+      parseBtn: '자동 선택',
+      presetLbl: '빠른 프리셋',
+      preBox: '크로스핏 박스', preHx: '하이록스 풀세트', preGym: '일반 헬스장', preHome: '홈트 · 맨몸',
+      savePre: '현재 기구 저장', loadPre: '내 기구 불러오기',
+      genBtn: '맞춤 WOD 생성하기',
+      emptyWod: '왼쪽 옵션을 고르고 <strong>맞춤 WOD 생성하기</strong>를 눌러 주세요.',
+      totalMin: '총 목표 시간', workMin: '본 운동', estKcal: '예상 kcal',
+      wuTitle: '${tr('wuTitle')}', cdTitle: '${tr('cdTitle')}', mainTitle: '${tr('mainTitle')}',
+      swapHint: '${tr('swapHint')}',
+      regen: '다시 짜기', startTimerBtn: '⏱ 타이머로 시작',
+      timerReady: '준비되면 START를 눌러 주세요',
+      timerSubReady: '3-2-1 카운트다운 후 바로 시작됩니다',
+      timerReset: '초기화', timerLog: '기록 저장',
+      timerSettings: '타이머 설정',
+      soundOn: '🔊 비프음 ON', soundOff: '🔇 비프음 OFF',
+      tmFt: 'For Time (업)', tmAmrap: 'AMRAP (다운)', tmEmom: 'EMOM (1분)', tmE2mom: 'E2MOM (2분)', tmTabata: 'Tabata (20/10)',
+      timerNoWod: '아직 생성된 WOD가 없어요.',
+      logTitle: '내 WOD 기록', logCount: n => `${n}회 완료`,
+      stTotal: '누적 WOD', stMin: '누적 분', stWeek: '최근 7일',
+      logEmpty: '아직 저장된 운동 기록이 없어요.<br>WOD를 마친 뒤 타이머의 <strong>기록 저장</strong>을 눌러 보세요!',
+      tabBuild: 'WOD 생성', tabTimer: '타이머', tabLog: '기록',
+      sheetTitle: '운동 기록 저장', sheetScore: '기록 (시간 / 라운드+렙)', sheetScorePh: '예: 24:35 또는 5R + 12',
+      sheetRpe: '체감 강도 (RPE 1~10)', sheetMemo: '메모 (중량, 컨디션 등)', sheetMemoPh: '예: 덤벨 22.5kg Rx, 로잉 페이스 좋았음',
+      cancel: '취소', save: '저장하기', freeWod: '자유 운동 기록', doneTxt: '완료',
+      cats: { '에르그 · 유산소': '에르그 · 유산소', '프리웨이트': '프리웨이트', '체조 · 하이록스': '체조 · 하이록스' },
+      parsedOk: (n, names) => `인식됨 (${n}개): ${names}`,
+      parsedNone: '기구 키워드를 못 찾았어요. 예: "로잉, 덤벨, 케틀벨, 풀업바"',
+      savedPre: n => `현재 기구 ${n}개를 '내 기구'로 저장했어요!`,
+      prep: '준비!', prepSub: '곧 시작합니다',
+      timeCapDone: 'TIME CAP 종료!', goTxt: 'GO! 계속 밀어붙이세요', pausedTxt: '일시정지 / 대기',
+      amrapDone: 'TIME! 수고하셨습니다', amrapGo: 'AMRAP 진행 중', standby: '대기 중',
+      doneNice: '완료! 수고하셨습니다', tabataDone: 'TABATA 완료!', tabataSub: '20초 운동 / 10초 휴식',
+      emomRd: (c, t, mv) => `${c} / ${t} 라운드${mv ? ' · ' + mv : ''}`,
+      cumTxt: (e, l) => `누적 ${e} / ${l}:00`,
+      remRd: r => `남은 시간 · 라운드 ${r}R`,
+    },
+    en: {
+      brandSub: 'CrossFit · HYROX Maker',
+      gearCount: n => `${n} Gear`,
+      gearSel: n => `${n} selected`,
+      step1: '1. Style & Format',
+      styleCf: 'CrossFit', styleHx: 'HYROX', styleHy: 'Hybrid',
+      formatLbl: 'Workout Format',
+      step2: '2. Target Duration',
+      minUnit: 'min',
+      levelLbl: 'Scaling',
+      focusLbl: 'Focus',
+      lvlRx: 'Rx', lvlInter: 'Inter', lvlScaled: 'Scaled',
+      lvlScaledLong: 'Scaled',
+      focFull: 'Full Body', focEngine: 'Engine', focLower: 'Lower', focUpper: 'Upper',
+      warmupOn: 'Warm-up / Cool-down ON', warmupOff: 'Warm-up / Cool-down OFF',
+      step3: '3. Available Equipment',
+      photoBtn: '📷 Take / Upload Photo',
+      aiReq: '🤖 Detect with AI',
+      photoHint: "Tap your gear below while viewing the photo, or tap 'Detect with AI'.",
+      del: 'Remove',
+      gearPlaceholder: 'e.g. rower, kettlebell, dumbbell, pull-up bar (voice OK)',
+      parseBtn: 'Auto-Select',
+      presetLbl: 'Quick Presets',
+      preBox: 'CrossFit Box', preHx: 'HYROX Zone', preGym: 'Commercial Gym', preHome: 'Home / BW',
+      savePre: 'Save My Gear', loadPre: 'Load My Gear',
+      genBtn: 'Generate Custom WOD',
+      emptyWod: 'Pick your options and tap <strong>Generate Custom WOD</strong>.',
+      totalMin: 'Total Time', workMin: 'Work Time', estKcal: 'Est. kcal',
+      wuTitle: 'WARM-UP', cdTitle: 'COOL-DOWN', mainTitle: 'MAIN WOD',
+      swapHint: '↻ Tap to swap',
+      regen: 'Shuffle WOD', startTimerBtn: '⏱ Start Timer',
+      timerReady: 'Hit START when ready',
+      timerSubReady: '3-2-1 countdown before start',
+      timerReset: 'Reset', timerLog: 'Save Log',
+      timerSettings: 'Timer Mode',
+      soundOn: '🔊 Beeps ON', soundOff: '🔇 Beeps OFF',
+      tmFt: 'For Time (Up)', tmAmrap: 'AMRAP (Down)', tmEmom: 'EMOM (1 min)', tmE2mom: 'E2MOM (2 min)', tmTabata: 'Tabata (20/10)',
+      timerNoWod: 'No WOD generated yet.',
+      logTitle: 'Workout Log', logCount: n => `${n} logged`,
+      stTotal: 'Total WODs', stMin: 'Total Min', stWeek: 'Last 7 Days',
+      logEmpty: 'No workouts logged yet.<br>Finish a WOD and tap <strong>Save Log</strong> in the Timer!',
+      tabBuild: 'Build WOD', tabTimer: 'Timer', tabLog: 'Log',
+      sheetTitle: 'Save Workout Log', sheetScore: 'Score (Time / Rounds+Reps)', sheetScorePh: 'e.g. 24:35 or 5R + 12',
+      sheetRpe: 'Effort (RPE 1–10)', sheetMemo: 'Notes (weights, pacing, etc.)', sheetMemoPh: 'e.g. 22.5kg DB Rx, steady row pace',
+      cancel: 'Cancel', save: 'Save', freeWod: 'Open Workout', doneTxt: 'Done',
+      cats: { '에르그 · 유산소': 'Ergs & Cardio', '프리웨이트': 'Free Weights', '체조 · 하이록스': 'Gymnastics & HYROX' },
+      parsedOk: (n, names) => `Detected (${n}): ${names}`,
+      parsedNone: 'No gear keywords found. Try "rower, dumbbell, kettlebell, pull-up bar"',
+      savedPre: n => `Saved ${n} items as My Gear!`,
+      prep: 'GET READY!', prepSub: 'Starting now',
+      timeCapDone: 'TIME CAP!', goTxt: 'GO! Keep pushing', pausedTxt: 'Paused / Ready',
+      amrapDone: 'TIME! Great work', amrapGo: 'AMRAP in progress', standby: 'Ready',
+      doneNice: 'DONE! Great work', tabataDone: 'TABATA DONE!', tabataSub: '20s Work / 10s Rest',
+      emomRd: (c, t, mv) => `Round ${c} / ${t}${mv ? ' · ' + mv : ''}`,
+      cumTxt: (e, l) => `Elapsed ${e} / ${l}:00`,
+      remRd: r => `Time Left · ${r}R`,
+    }
+    ,
+    es: {
+      brandSub: 'Creador CrossFit · HYROX',
+      gearCount: n => `${n} Equipo`,
+      gearSel: n => `${n} elegidos`,
+      step1: '1. Estilo y Formato',
+      styleCf: 'CrossFit', styleHx: 'HYROX', styleHy: 'Híbrido',
+      formatLbl: 'Formato',
+      step2: '2. Duración Objetivo',
+      minUnit: 'min',
+      levelLbl: 'Nivel',
+      focusLbl: 'Enfoque',
+      lvlRx: 'Rx', lvlInter: 'Inter', lvlScaled: 'Scaled', lvlScaledLong: 'Scaled',
+      focFull: 'Total', focEngine: 'Cardio', focLower: 'Piernas', focUpper: 'Superior',
+      warmupOn: 'Calentamiento / Estiramiento ON', warmupOff: 'Calentamiento / Estiramiento OFF',
+      step3: '3. Equipo Disponible',
+      photoBtn: '📷 Foto / Subir', aiReq: '🤖 Detectar con IA',
+      photoHint: "Toca el equipo abajo mirando tu foto o pulsa 'Detectar con IA'.",
+      del: 'Borrar',
+      gearPlaceholder: 'ej. remo, kettlebell, mancuernas, barra (voz OK)',
+      parseBtn: 'Auto', presetLbl: 'Preajustes',
+      preBox: 'Box CrossFit', preHx: 'Zona HYROX', preGym: 'Gimnasio', preHome: 'Casa / BW',
+      savePre: 'Guardar equipo', loadPre: 'Cargar equipo',
+      genBtn: 'Generar WOD',
+      emptyWod: 'Elige tus opciones y pulsa <strong>Generar WOD</strong>.',
+      totalMin: 'Total', workMin: 'Trabajo', estKcal: 'kcal est.',
+      wuTitle: 'CALENTAMIENTO', cdTitle: 'ENFRIAMIENTO', mainTitle: 'WOD PRINCIPAL',
+      swapHint: '↻ Cambiar', regen: 'Otro WOD', startTimerBtn: '⏱ Iniciar Timer',
+      timerReady: 'Pulsa START para empezar', timerSubReady: 'Cuenta atrás 3-2-1',
+      timerReset: 'Reiniciar', timerLog: 'Guardar',
+      timerSettings: 'Modo de Timer',
+      soundOn: '🔊 Pitidos ON', soundOff: '🔇 Pitidos OFF',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1m)', tmE2mom: 'E2MOM (2m)', tmTabata: 'Tabata (20/10)',
+      timerNoWod: 'Aún no hay WOD.',
+      logTitle: 'Registro', logCount: n => `${n} hechos`,
+      stTotal: 'WODs', stMin: 'Minutos', stWeek: 'Últ. 7 días',
+      logEmpty: 'Sin registros todavía.<br>¡Termina un WOD y pulsa <strong>Guardar</strong>!',
+      tabBuild: 'Crear', tabTimer: 'Timer', tabLog: 'Registro',
+      sheetTitle: 'Guardar Registro', sheetScore: 'Resultado (Tiempo / Rondas)', sheetScorePh: 'ej. 24:35 o 5R + 12',
+      sheetRpe: 'Esfuerzo (RPE 1–10)', sheetMemo: 'Notas', sheetMemoPh: 'ej. 22.5kg Rx, buen ritmo',
+      cancel: 'Cancelar', save: 'Guardar', freeWod: 'Entreno Libre', doneTxt: 'Hecho',
+      cats: { '에르그 · 유산소': 'Cardio / Ergs', '프리웨이트': 'Peso Libre', '체조 · 하이록스': 'Gimnasia / HYROX' },
+      parsedOk: (n, names) => `Detectado (${n}): ${names}`,
+      parsedNone: 'No se encontró equipo. Ej: "rower, dumbbell, kettlebell"',
+      savedPre: n => `${n} equipos guardados!`,
+      prep: '¡LISTOS!', prepSub: 'Empezando',
+      timeCapDone: '¡TIME CAP!', goTxt: '¡VAMOS!', pausedTxt: 'Pausa / Listo',
+      amrapDone: '¡TIEMPO!', amrapGo: 'AMRAP activo', standby: 'Listo',
+      doneNice: '¡HECHO!', tabataDone: '¡TABATA LISTO!', tabataSub: '20s Trabajo / 10s Descanso',
+      emomRd: (c, t, mv) => `Ronda ${c} / ${t}${mv ? ' · ' + mv : ''}`,
+      cumTxt: (e, l) => `Tiempo ${e} / ${l}:00`,
+      remRd: r => `Restante · ${r}R`,
+    },
+    ja: {
+      brandSub: 'CrossFit・HYROX メイカー',
+      gearCount: n => `器具 ${n}個`,
+      gearSel: n => `${n}個選択中`,
+      step1: '1. スタイル・形式',
+      styleCf: 'クロスフィット', styleHx: 'ハイロックス', styleHy: 'ミックス',
+      formatLbl: '形式 (Format)',
+      step2: '2. 目標時間',
+      minUnit: '分',
+      levelLbl: 'レベル',
+      focusLbl: 'フォーカス',
+      lvlRx: 'Rx', lvlInter: '中級', lvlScaled: '初級', lvlScaledLong: '初級 (Scaled)',
+      focFull: '全身', focEngine: '心肺', focLower: '下半身', focUpper: '上半身',
+      warmupOn: 'ウォームアップ・クールダウン ON', warmupOff: 'ウォームアップ・クールダウン OFF',
+      step3: '3. 使える器具',
+      photoBtn: '📷 写真撮影 / 選択', aiReq: '🤖 AIで認識',
+      photoHint: '写真を見ながら下をタップするか「AIで認識」を押してください。',
+      del: '削除',
+      gearPlaceholder: '例: ローイング、ケトルベル、ダンベル、懸垂バー',
+      parseBtn: '自動選択', presetLbl: 'プリセット',
+      preBox: 'CFボックス', preHx: 'HYROXセット', preGym: '一般ジム', preHome: '自宅・自重',
+      savePre: '器具を保存', loadPre: '保存を読込',
+      genBtn: 'カスタムWOD作成',
+      emptyWod: '条件を選んで <strong>カスタムWOD作成</strong> を押してください。',
+      totalMin: '合計時間', workMin: 'メイン', estKcal: '推定 kcal',
+      wuTitle: 'ウォームアップ', cdTitle: 'クールダウン', mainTitle: 'メインWOD',
+      swapHint: '↻ 種目を変更', regen: '作り直す', startTimerBtn: '⏱ タイマー開始',
+      timerReady: 'STARTを押して開始', timerSubReady: '3-2-1カウントダウン後に開始',
+      timerReset: 'リセット', timerLog: '記録保存',
+      timerSettings: 'タイマー設定',
+      soundOn: '🔊 ビープ ON', soundOff: '🔇 ビープ OFF',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1分)', tmE2mom: 'E2MOM (2分)', tmTabata: 'Tabata (20/10)',
+      timerNoWod: 'まだWODがありません。',
+      logTitle: 'トレーニング記録', logCount: n => `${n}回完了`,
+      stTotal: '累計WOD', stMin: '累計分', stWeek: '直近7日',
+      logEmpty: 'まだ記録がありません。<br>終了後に <strong>記録保存</strong> を押してください！',
+      tabBuild: '作成', tabTimer: 'タイマー', tabLog: '記録',
+      sheetTitle: '記録を保存', sheetScore: 'スコア (時間 / ラウンド)', sheetScorePh: '例: 24:35 / 5R + 12',
+      sheetRpe: '主観強度 (RPE 1–10)', sheetMemo: 'メモ', sheetMemoPh: '例: 22.5kg Rx、ペース良好',
+      cancel: 'キャンセル', save: '保存', freeWod: 'フリーWOD', doneTxt: '完了',
+      cats: { '에르그 · 유산소': '有酸素・エルゴ', '프리웨이트': 'フリーウェイト', '체조 · 하이록스': '体操・HYROX' },
+      parsedOk: (n, names) => `認識 (${n}): ${names}`,
+      parsedNone: '器具が見つかりません。例: "ローイング, ダンベル, ケトルベル"',
+      savedPre: n => `器具${n}個を保存しました！`,
+      prep: '準備！', prepSub: 'まもなく開始',
+      timeCapDone: 'TIME CAP 終了！', goTxt: 'GO! 続けよう', pausedTxt: '一時停止 / 待機',
+      amrapDone: '終了！お疲れさま', amrapGo: 'AMRAP 進行中', standby: '待機中',
+      doneNice: '完了！お疲れさま', tabataDone: 'TABATA 完了！', tabataSub: '20秒運動 / 10秒休憩',
+      emomRd: (c, t, mv) => `${c} / ${t} ラウンド${mv ? ' · ' + mv : ''}`,
+      cumTxt: (e, l) => `経過 ${e} / ${l}:00`,
+      remRd: r => `残り時間 · ${r}R`,
+    },
+    de: {
+      brandSub: 'CrossFit · HYROX Maker',
+      gearCount: n => `${n} Geräte`,
+      gearSel: n => `${n} gewählt`,
+      step1: '1. Stil & Format',
+      styleCf: 'CrossFit', styleHx: 'HYROX', styleHy: 'Hybrid',
+      formatLbl: 'Format',
+      step2: '2. Zielzeit',
+      minUnit: 'Min',
+      levelLbl: 'Level',
+      focusLbl: 'Fokus',
+      lvlRx: 'Rx', lvlInter: 'Inter', lvlScaled: 'Scaled', lvlScaledLong: 'Scaled',
+      focFull: 'Ganzkörper', focEngine: 'Cardio', focLower: 'Beine', focUpper: 'Oberkörper',
+      warmupOn: 'Warm-up / Cool-down AN', warmupOff: 'Warm-up / Cool-down AUS',
+      step3: '3. Verfügbare Geräte',
+      photoBtn: '📷 Foto / Upload', aiReq: '🤖 KI-Erkennung',
+      photoHint: "Geräte unten antippen oder 'KI-Erkennung' nutzen.",
+      del: 'Löschen',
+      gearPlaceholder: 'z.B. Rudern, Kettlebell, Kurzhantel, Klimmzug',
+      parseBtn: 'Auto', presetLbl: 'Vorlagen',
+      preBox: 'CF-Box', preHx: 'HYROX-Zone', preGym: 'Fitnessstudio', preHome: 'Zuhause / BW',
+      savePre: 'Speichern', loadPre: 'Laden',
+      genBtn: 'WOD erstellen',
+      emptyWod: 'Optionen wählen und <strong>WOD erstellen</strong> tippen.',
+      totalMin: 'Gesamtzeit', workMin: 'Workout', estKcal: 'ca. kcal',
+      wuTitle: 'WARM-UP', cdTitle: 'COOL-DOWN', mainTitle: 'MAIN WOD',
+      swapHint: '↻ Tauschen', regen: 'Neu würfeln', startTimerBtn: '⏱ Timer starten',
+      timerReady: 'START drücken', timerSubReady: '3-2-1 Countdown vor Start',
+      timerReset: 'Reset', timerLog: 'Speichern',
+      timerSettings: 'Timer-Modus',
+      soundOn: '🔊 Signal AN', soundOff: '🔇 Signal AUS',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1m)', tmE2mom: 'E2MOM (2m)', tmTabata: 'Tabata (20/10)',
+      timerNoWod: 'Noch kein WOD erstellt.',
+      logTitle: 'Trainingslog', logCount: n => `${n} absolviert`,
+      stTotal: 'WODs', stMin: 'Minuten', stWeek: 'Letzte 7 T.',
+      logEmpty: 'Noch keine Einträge.<br>Nach dem WOD <strong>Speichern</strong> tippen!',
+      tabBuild: 'WOD', tabTimer: 'Timer', tabLog: 'Log',
+      sheetTitle: 'Eintrag speichern', sheetScore: 'Score (Zeit / Runden)', sheetScorePh: 'z.B. 24:35 oder 5R + 12',
+      sheetRpe: 'Intensität (RPE 1–10)', sheetMemo: 'Notizen', sheetMemoPh: 'z.B. 22.5kg Rx, starkes Tempo',
+      cancel: 'Abbrechen', save: 'Speichern', freeWod: 'Freies Training', doneTxt: 'Fertig',
+      cats: { '에르그 · 유산소': 'Cardio / Ergs', '프리웨이트': 'Freihanteln', '체조 · 하이록스': 'Turnen / HYROX' },
+      parsedOk: (n, names) => `Erkannt (${n}): ${names}`,
+      parsedNone: 'Keine Geräte erkannt. z.B. "rower, dumbbell, kettlebell"',
+      savedPre: n => `${n} Geräte gespeichert!`,
+      prep: 'BEREIT!', prepSub: 'Startet gleich',
+      timeCapDone: 'TIME CAP!', goTxt: 'LOS! Dranbleiben', pausedTxt: 'Pause / Bereit',
+      amrapDone: 'ZEIT! Stark gemacht', amrapGo: 'AMRAP läuft', standby: 'Bereit',
+      doneNice: 'FERTIG!', tabataDone: 'TABATA FERTIG!', tabataSub: '20s Arbeit / 10s Pause',
+      emomRd: (c, t, mv) => `Runde ${c} / ${t}${mv ? ' · ' + mv : ''}`,
+      cumTxt: (e, l) => `Vergangen ${e} / ${l}:00`,
+      remRd: r => `Restzeit · ${r}R`,
+    },
+    zh: {
+      brandSub: 'CrossFit · HYROX 训练生成器',
+      gearCount: n => `${n} 件器械`,
+      gearSel: n => `已选 ${n} 件`,
+      step1: '1. 风格与模式',
+      styleCf: 'CrossFit', styleHx: 'HYROX', styleHy: '混合模式',
+      formatLbl: '训练模式 (Format)',
+      step2: '2. 目标时长',
+      minUnit: '分钟',
+      levelLbl: '难度分级',
+      focusLbl: '重点',
+      lvlRx: 'Rx', lvlInter: '中级', lvlScaled: '入门', lvlScaledLong: '入门 (Scaled)',
+      focFull: '全身', focEngine: '心肺', focLower: '下肢', focUpper: '上肢',
+      warmupOn: '包含热身与拉伸 ON', warmupOff: '包含热身与拉伸 OFF',
+      step3: '3. 可用器械',
+      photoBtn: '📷 拍照 / 上传', aiReq: '🤖 AI 识别器械',
+      photoHint: '查看照片并勾选下方器械，或点击「AI 识别器械」。',
+      del: '删除',
+      gearPlaceholder: '例：划船机、壶铃、哑铃、单杠（支持语音）',
+      parseBtn: '自动识别', presetLbl: '快速预设',
+      preBox: 'CF 馆', preHx: 'HYROX 赛区', preGym: '健身房', preHome: '居家 / 徒手',
+      savePre: '保存器械', loadPre: '载入我的',
+      genBtn: '生成专属 WOD',
+      emptyWod: '选择条件后点击 <strong>生成专属 WOD</strong>。',
+      totalMin: '总时长', workMin: '主训练', estKcal: '预计 kcal',
+      wuTitle: 'WARM-UP · 热身', cdTitle: 'COOL-DOWN · 放松', mainTitle: 'MAIN WOD · 主训练',
+      swapHint: '↻ 点击替换动作', regen: '重新生成', startTimerBtn: '⏱ 启动计时器',
+      timerReady: '点击 START 开始', timerSubReady: '3-2-1 倒计时后开始',
+      timerReset: '重置', timerLog: '保存记录',
+      timerSettings: '计时模式',
+      soundOn: '🔊 提示音 ON', soundOff: '🔇 提示音 OFF',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1分)', tmE2mom: 'E2MOM (2分)', tmTabata: 'Tabata (20/10)',
+      timerNoWod: '尚未生成 WOD。',
+      logTitle: '训练记录', logCount: n => `已完成 ${n} 次`,
+      stTotal: '累计 WOD', stMin: '累计分钟', stWeek: '近 7 天',
+      logEmpty: '暂无记录。<br>完成后在计时器点击 <strong>保存记录</strong>！',
+      tabBuild: '生成', tabTimer: '计时器', tabLog: '记录',
+      sheetTitle: '保存训练记录', sheetScore: '成绩 (时间 / 轮数)', sheetScorePh: '例：24:35 或 5R + 12',
+      sheetRpe: '强度 (RPE 1–10)', sheetMemo: '备注', sheetMemoPh: '例：22.5kg Rx，配速稳定',
+      cancel: '取消', save: '保存', freeWod: '自由训练', doneTxt: '完成',
+      cats: { '에르그 · 유산소': '有氧器械', '프리웨이트': '自由重量', '체조 · 하이록스': '体操 · HYROX' },
+      parsedOk: (n, names) => `已识别 (${n}): ${names}`,
+      parsedNone: '未识别到器械。例："划船机, 哑铃, 壶铃"',
+      savedPre: n => `已保存 ${n} 件为我的器械！`,
+      prep: '准备！', prepSub: '马上开始',
+      timeCapDone: '时间到 (TIME CAP)！', goTxt: '加油！继续保持', pausedTxt: '暂停 / 就绪',
+      amrapDone: '时间到！辛苦了', amrapGo: 'AMRAP 进行中', standby: '就绪',
+      doneNice: '完成！辛苦了', tabataDone: 'TABATA 完成！', tabataSub: '20秒训练 / 10秒休息',
+      emomRd: (c, t, mv) => `第 ${c} / ${t} 轮${mv ? ' · ' + mv : ''}`,
+      cumTxt: (e, l) => `已用 ${e} / ${l}:00`,
+      remRd: r => `剩余时间 · ${r}R`,
+    }
+
+  };
+
+  const GEAR_EN = {
+    row: 'Rower (Concept2)', ski: 'SkiErg', bike: 'Assault / Air Bike',
+    treadmill: 'Treadmill / Run', rope: 'Jump Rope',
+    db: 'Dumbbells', kb: 'Kettlebells', bb: 'Barbell & Plates',
+    wallball: 'Wall Ball / Med Ball', sandbag: 'Sandbag',
+    pullup: 'Pull-up Bar / Rig', box: 'Plyo Box', sled: 'Sled / Prowler',
+    ring: 'Gymnastic Rings', bench: 'Bench', bw: 'Bodyweight (Always)'
+  };
+
+  const MOVE_EN = {
+    row_cal: ['Row', '', 'Steady power strokes; breathe on the recovery'],
+    ski_cal: ['SkiErg', '', 'Drive through hips and core, not just arms'],
+    bike_cal: ['Air Bike', '', 'Avoid early redlining; hold 80–85% pace'],
+    run: ['Run / Treadmill', '', 'Even cadence; settle breathing before stations'],
+    du: ['Double-Unders', 'Scaled: 60 Single-Unders', 'Elbows tucked, spin fast from the wrists'],
+    shuttle: ['Shuttle Run (10m)', '', 'Stay low on turns and accelerate out'],
+    sled_push: ['Sled Push', 'Rx 152/102kg · Inter 102/72kg', 'Arms locked, lean forward, short fast steps'],
+    sled_pull: ['Sled Pull', 'Rx 103/78kg · Inter 78/53kg', 'Shift weight back and pull with legs'],
+    farmers_kb: ['Farmers Carry (KB)', 'Rx 2×24/16kg · Inter 2×16/12kg', 'Shoulders packed down, braced core, brisk walk'],
+    farmers_db: ['Farmers Carry (DB)', 'Rx 2×22.5/15kg · Inter 2×15/10kg', 'No shrugging; eyes straight ahead'],
+    sandbag_lunge: ['Sandbag Walking Lunge', 'Rx 20/10kg · Inter 15/10kg', 'Kiss knee softly and drive through front heel'],
+    wallball: ['Wall Ball Shots', 'Rx 9/6kg · Inter 6/4kg', 'Full squat depth; catch smoothly into next rep'],
+    db_thruster: ['DB Thrusters', 'Rx 2×22.5/15kg · Inter 2×15/10kg', 'Use leg drive to punch overhead in one motion'],
+    db_snatch: ['Alt. DB Snatch', 'Rx 22.5/15kg · Inter 15/10kg', 'Keep bell close, snap hips, lock out overhead'],
+    db_lunge: ['DB Lunges', 'Rx 2×15/10kg · Inter 2×10/7.5kg', 'Tall torso, balanced left and right strides'],
+    db_devil: ['DB Devil Press', 'Rx 2×22.5/15kg · Inter 2×15/10kg', 'Neutral spine out of burpee, swing overhead'],
+    kb_swing: ['Kettlebell Swing', 'Rx 24/16kg · Inter 16/12kg', 'Explosive hip snap, arms stay relaxed'],
+    kb_goblet: ['KB Goblet Squat', 'Rx 24/16kg · Inter 16/12kg', 'Drive knees out with elbows inside'],
+    kb_clean: ['KB Clean & Jerk', 'Rx 2×24/16kg · Inter 2×16/12kg', 'Keep wrists straight in rack position'],
+    bb_dead: ['Barbell Deadlift', 'Rx 102/70kg · Inter 70/50kg', 'Keep bar close along shins, vertical path'],
+    bb_clean: ['Power Clean', 'Rx 61/43kg · Inter 43/30kg', 'Full hip extension, fast elbows through'],
+    bb_thruster: ['Barbell Thruster', 'Rx 43/30kg · Inter 30/20kg', 'Plan small sets to control heart rate'],
+    bb_fsquat: ['Front Squat', 'Rx 61/43kg · Inter 43/30kg', 'High elbows and upright torso'],
+    bb_pushpress: ['Push Press', 'Rx 52/35kg · Inter 35/25kg', 'Vertical dip-and-drive, solid lockout'],
+    db_bench: ['DB Bench Press', 'Lock shoulder blades down', 'Controlled eccentric, crisp press up'],
+    pullup: ['Pull-ups', 'Scaled: Banded / Ring Row', 'Clear chin cleanly over the bar'],
+    t2b: ['Toes-to-Bar', 'Scaled: Knee Raises (12 reps)', 'Smooth hollow-arch swing, pull with core'],
+    ring_row: ['Ring Row / Ring Dip', '', 'Rigid body line; touch chest to rings'],
+    box_jump: ['Box Jump', 'Rx 24/20" · Scaled: Step-ups', 'Full hip extension at top, safe step down'],
+    box_over: ['Burpee Box Jump Over', '', 'Stay low close to box, keep steady rhythm'],
+    burpee: ['Burpees', '', 'Chest & thighs to floor, light jump overhead'],
+    b_broad: ['Burpee Broad Jump', '', 'HYROX standard: jump & land on both feet'],
+    air_squat: ['Air Squats', '', 'Knees track out, hips below parallel'],
+    pushup: ['Push-ups', '', 'Chest to deck, elbows ~45 degrees'],
+    situp: ['Sit-ups / V-ups', '', 'Shoulders pass hip crease at the top'],
+    lunge_bw: ['Walking Lunges (BW)', '', 'Tall chest, balanced stride length'],
+    plank: ['Hollow Hold / Plank', '', 'Keep lower back pressed flat, tight core']
+  };
+
+  function tr(k) { return I18N[state.lang][k]; }
+  const UNIT_MAP = {
+    ko: { '회': '회', '초': '초' },
+    en: { '회': ' reps', '초': 's' },
+    es: { '회': ' reps', '초': 's' },
+    ja: { '회': '回', '초': '秒' },
+    de: { '회': ' Wdh', '초': 's' },
+    zh: { '회': '次', '초': '秒' }
+  };
+  function gearName(g) {
+    if (state.lang === 'ko') return g.name;
+    return GEAR_EN[g.id] || g.name;
+  }
+  function moveText(m) {
+    if (state.lang !== 'ko' && MOVE_EN[m.id]) {
+      const [name, sub, note] = MOVE_EN[m.id];
+      const u = (UNIT_MAP[state.lang] && UNIT_MAP[state.lang][m.unit]) || m.unit;
+      return { name, sub, note, unit: u };
+    }
+    return { name: m.name, sub: m.sub || '', note: m.note || '', unit: m.unit };
+  }
+
   // === STATE ===
   const state = {
+    lang: 'ko',
     style: 'crossfit',
     format: 'for_time',
     duration: 30,
@@ -1281,6 +1739,14 @@ body {
   }
 
   function loadAll() {
+    try {
+      const qp = new URLSearchParams(window.location.search).get('lang');
+      if (['ko','en','es','ja','de','zh'].includes(qp)) state.lang = qp;
+      else {
+        const sl = safeGet('wod_lang', null);
+        if (['ko','en','es','ja','de','zh'].includes(sl)) state.lang = sl;
+      }
+    } catch {}
     const cfg = safeGet('wod_cfg', null);
     if (cfg) {
       state.style = cfg.style || 'crossfit';
@@ -1373,7 +1839,7 @@ body {
     return state.level === 'rx' ? 0 : (state.level === 'inter' ? 1 : 2);
   }
   function levelLabel() {
-    return state.level === 'rx' ? 'Rx' : (state.level === 'inter' ? '중급' : '초급 (Scaled)');
+    return state.level === 'rx' ? tr('lvlRx') : (state.level === 'inter' ? tr('lvlInter') : tr('lvlScaledLong'));
   }
   function formatLabel(fmt) {
     const map = {
@@ -1387,7 +1853,7 @@ body {
     return map[fmt] || fmt;
   }
   function styleLabel(st) {
-    return st === 'crossfit' ? '크로스핏' : (st === 'hyrox' ? '하이록스' : '하이브리드');
+    return st === 'crossfit' ? tr('styleCf') : (st === 'hyrox' ? tr('styleHx') : tr('styleHy'));
   }
   function formatMMSS(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -1561,13 +2027,18 @@ body {
     const moves = chosen.map(m => makeMoveEntry(m, scale, useHyroxUnit));
 
     // Warm-up & Cool-down
-    const warmup = state.includeWarmup ? [
+    const warmup = state.includeWarmup ? (state.lang === 'en' ? [
+      `Mobility ${Math.max(2, Math.floor(warmupMin/2))} min (arm circles · 90/90 hips · ankles)`,
+      `Primer ${Math.max(2, Math.ceil(warmupMin/2))} min (light jog / jumping jacks + 5–8 easy reps of today's movements)`
+    ] : [
       `관절 가동성 ${Math.max(2, Math.floor(warmupMin/2))}분 (어깨 서클 · 힙 90/90 · 발목)`,
       `심박 올리기 ${Math.max(2, Math.ceil(warmupMin/2))}분 (가벼운 조깅/점핑잭 + 오늘 메인 동작 가볍게 5~8회씩)`
-    ] : [];
-    const cooldown = state.includeWarmup ? [
+    ]) : [];
+    const cooldown = state.includeWarmup ? (state.lang === 'en' ? [
+      `Recovery ${Math.max(2, coolMin)} min (easy walk · 30s chest / glute / hamstring stretches)`
+    ] : [
       `호흡 진정 ${Math.max(2, coolMin)}분 (걷기 · 가슴/둔근/햄스트링 스트레칭 30초씩)`
-    ] : [];
+    ]) : [];
 
     const estKcal = Math.round(dur * (style === 'hyrox' ? 11.2 : 10.4) * (state.level === 'rx' ? 1.1 : (state.level === 'inter' ? 1.0 : 0.85)));
     const titlePrefix = style === 'hyrox' ? randPick(HX_NAMES) : randPick(CF_NAMES);
@@ -1617,6 +2088,81 @@ body {
     renderTimerWodPreview();
   }
 
+
+  function applyStaticLang() {
+    const en = state.lang !== 'ko';
+    document.documentElement.lang = state.lang;
+    document.title = state.lang === 'ko' ? 'WOD 메이커 · 크로스핏 & 하이록스' : 'WOD Maker · CrossFit & HYROX';
+    const sel = document.getElementById('langSelect');
+    if (sel) sel.value = state.lang;
+    document.querySelector('.brand-sub').textContent = tr('brandSub');
+    document.querySelector('#view-builder .panel-title').textContent = tr('step1');
+    document.querySelectorAll('#styleRow .seg-btn')[0].querySelector('span:last-child').textContent = tr('styleCf');
+    document.querySelectorAll('#styleRow .seg-btn')[1].querySelector('span:last-child').textContent = tr('styleHx');
+    document.querySelectorAll('#styleRow .seg-btn')[2].querySelector('span:last-child').textContent = tr('styleHy');
+    document.querySelectorAll('#view-builder .panel-title')[1].textContent = tr('step2');
+    document.querySelector('.dur-big small').textContent = tr('minUnit');
+    const durBtns = document.querySelectorAll('#durChips .chip');
+    durBtns.forEach(b => b.textContent = en ? `${b.dataset.dur}m` : `${b.dataset.dur}분`);
+    document.querySelectorAll('#levelRow .chip')[0].textContent = tr('lvlRx');
+    document.querySelectorAll('#levelRow .chip')[1].textContent = tr('lvlInter');
+    document.querySelectorAll('#levelRow .chip')[2].textContent = tr('lvlScaled');
+    document.querySelectorAll('#focusRow .chip')[0].textContent = tr('focFull');
+    document.querySelectorAll('#focusRow .chip')[1].textContent = tr('focEngine');
+    document.querySelectorAll('#focusRow .chip')[2].textContent = tr('focLower');
+    document.querySelectorAll('#focusRow .chip')[3].textContent = tr('focUpper');
+    document.querySelectorAll('#view-builder .panel-title')[2].textContent = tr('step3');
+    document.querySelector('.upload-label span').textContent = tr('photoBtn');
+    document.querySelector('.ask-ai-link').textContent = tr('aiReq');
+    document.querySelector('.photo-preview-meta span').textContent = tr('photoHint');
+    document.getElementById('clearPhotoBtn').textContent = tr('del');
+    document.getElementById('gearTextInput').placeholder = tr('gearPlaceholder');
+    document.getElementById('parseGearBtn').textContent = tr('parseBtn');
+    document.getElementById('saveCustomPresetBtn').textContent = tr('savePre');
+    document.getElementById('loadCustomPresetBtn').textContent = tr('loadPre');
+    document.querySelectorAll('#presetRow .chip[data-preset]')[0].textContent = tr('preBox');
+    document.querySelectorAll('#presetRow .chip[data-preset]')[1].textContent = tr('preHx');
+    document.querySelectorAll('#presetRow .chip[data-preset]')[2].textContent = tr('preGym');
+    document.querySelectorAll('#presetRow .chip[data-preset]')[3].textContent = tr('preHome');
+    document.querySelector('#generateBtn span:last-child').textContent = tr('genBtn');
+    document.getElementById('timerResetBtn').textContent = tr('timerReset');
+    document.getElementById('timerLogBtn').textContent = tr('timerLog');
+    document.querySelector('#view-timer .panel-title').textContent = tr('timerSettings');
+    document.getElementById('toggleSound').textContent = state.soundOn ? tr('soundOn') : tr('soundOff');
+    document.querySelectorAll('#timerModeChips .chip')[0].textContent = tr('tmFt');
+    document.querySelectorAll('#timerModeChips .chip')[1].textContent = tr('tmAmrap');
+    document.querySelectorAll('#timerModeChips .chip')[2].textContent = tr('tmEmom');
+    document.querySelectorAll('#timerModeChips .chip')[3].textContent = tr('tmE2mom');
+    document.querySelectorAll('#timerModeChips .chip')[4].textContent = tr('tmTabata');
+    document.querySelector('#view-history .panel-title').textContent = tr('logTitle');
+    document.querySelectorAll('#logStats .stat-lbl')[0].textContent = tr('stTotal');
+    document.querySelectorAll('#logStats .stat-lbl')[1].textContent = tr('stMin');
+    document.querySelectorAll('#logStats .stat-lbl')[2].textContent = tr('stWeek');
+    document.querySelectorAll('.tab-btn span:last-child')[0].textContent = tr('tabBuild');
+    document.querySelectorAll('.tab-btn span:last-child')[1].textContent = tr('tabTimer');
+    document.querySelectorAll('.tab-btn span:last-child')[2].textContent = tr('tabLog');
+    document.querySelector('#saveSheet h3').textContent = tr('sheetTitle');
+    document.getElementById('logScoreInput').placeholder = tr('sheetScorePh');
+    document.getElementById('logMemoInput').placeholder = tr('sheetMemoPh');
+    document.getElementById('cancelSaveBtn').textContent = tr('cancel');
+    document.getElementById('confirmSaveBtn').textContent = tr('save');
+    // Update subtle notes inside builder
+    const notes = document.querySelectorAll('#view-builder .panel-note');
+    notes.forEach(n => {
+      const t = n.textContent.trim();
+      if (t.includes('진행 방식') || t.includes('Workout Format')) n.textContent = tr('formatLbl');
+      else if (t.includes('난이도') || t.includes('Scaling')) n.textContent = tr('levelLbl');
+      else if (t.includes('포커스') || t.includes('Focus')) n.textContent = tr('focusLbl');
+      else if (t.includes('빠른 프리셋') || t.includes('Quick Presets')) n.textContent = tr('presetLbl');
+    });
+    const fl = document.querySelectorAll('#saveSheet .field-lbl');
+    if (fl.length === 3) {
+      fl[0].textContent = tr('sheetScore');
+      fl[1].textContent = tr('sheetRpe');
+      fl[2].textContent = tr('sheetMemo');
+    }
+  }
+
   // === RENDERERS ===
   function renderGearGrid() {
     const host = document.getElementById('gearCategories');
@@ -1625,14 +2171,14 @@ body {
     cats.forEach(cat => {
       const grp = document.createElement('div');
       grp.className = 'gear-group';
-      grp.innerHTML = `<div class="gear-group-label">${cat}</div>`;
+      grp.innerHTML = `<div class="gear-group-label">${I18N[state.lang].cats[cat] || cat}</div>`;
       const grid = document.createElement('div');
       grid.className = 'gear-grid';
       GEAR.filter(g => g.cat === cat).forEach(g => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'gear-btn' + (state.gear.has(g.id) ? ' active' : '');
-        btn.innerHTML = `<span>${g.name}</span><span class="chk">✓</span>`;
+        btn.innerHTML = `<span>${gearName(g)}</span><span class="chk">✓</span>`;
         btn.addEventListener('click', () => {
           if (state.gear.has(g.id)) {
             if (state.gear.size > 1) state.gear.delete(g.id);
@@ -1647,8 +2193,8 @@ body {
       grp.appendChild(grid);
       host.appendChild(grp);
     });
-    document.getElementById('topGearCount').textContent = `기구 ${state.gear.size}개`;
-    document.getElementById('gearSelNote').textContent = `${state.gear.size}개 선택됨`;
+    document.getElementById('topGearCount').textContent = tr('gearCount')(state.gear.size);
+    document.getElementById('gearSelNote').textContent = tr('gearSel')(state.gear.size);
     const loadBtn = document.getElementById('loadCustomPresetBtn');
     loadBtn.style.display = state.customPreset ? 'inline-flex' : 'none';
   }
@@ -1662,7 +2208,7 @@ body {
     document.querySelectorAll('#levelRow .chip').forEach(b => b.classList.toggle('active', b.dataset.level === state.level));
     document.querySelectorAll('#focusRow .chip').forEach(b => b.classList.toggle('alt-active', b.dataset.focus === state.focus));
     const wu = document.getElementById('toggleWarmup');
-    wu.textContent = state.includeWarmup ? '웜업·쿨다운 포함 ON' : '웜업·쿨다운 제외 OFF';
+    wu.textContent = state.includeWarmup ? tr('warmupOn') : tr('warmupOff');
     wu.classList.toggle('alt-active', state.includeWarmup);
   }
 
@@ -1670,32 +2216,34 @@ body {
     const out = document.getElementById('wodOutput');
     const w = state.currentWod;
     if (!w) {
-      out.innerHTML = `<div class="empty-state">왼쪽 옵션을 고르고 <strong>맞춤 WOD 생성하기</strong>를 눌러 주세요.</div>`;
+      out.innerHTML = `<div class="empty-state">${tr('emptyWod')}</div>`;
       return;
     }
 
-    const movesHtml = w.moves.map((m, idx) => `
+    const movesHtml = w.moves.map((m, idx) => {
+      const mt = moveText(m);
+      return `
       <div class="move-item">
         <div class="move-main">
           <div>
-            <span class="move-rx">${m.qty}${m.unit}</span>
-            <span class="move-name">${m.name}</span>
+            <span class="move-rx">${m.qty}${mt.unit}</span>
+            <span class="move-name">${mt.name}</span>
           </div>
-          <div class="move-meta">${m.sub ? m.sub + ' · ' : ''}${m.note}</div>
+          <div class="move-meta">${mt.sub ? mt.sub + ' · ' : ''}${mt.note}</div>
         </div>
-        <button type="button" class="swap-btn" data-swap="${idx}" title="다른 동작으로 교체">↻</button>
-      </div>
-    `).join('');
+        <button type="button" class="swap-btn" data-swap="${idx}" title="Swap">↻</button>
+      </div>`;
+    }).join('');
 
     const wuHtml = (w.warmup && w.warmup.length) ? `
       <div class="wod-block">
-        <div class="block-head"><h3 class="block-title">WARM-UP · 준비운동</h3></div>
+        <div class="block-head"><h3 class="block-title">${tr('wuTitle')}</h3></div>
         <ul class="plain-list">${w.warmup.map(t => `<li>${t}</li>`).join('')}</ul>
       </div>` : '';
 
     const cdHtml = (w.cooldown && w.cooldown.length) ? `
       <div class="wod-block">
-        <div class="block-head"><h3 class="block-title">COOL-DOWN · 정리운동</h3></div>
+        <div class="block-head"><h3 class="block-title">${tr('cdTitle')}</h3></div>
         <ul class="plain-list">${w.cooldown.map(t => `<li>${t}</li>`).join('')}</ul>
       </div>` : '';
 
@@ -1710,24 +2258,24 @@ body {
           <h2 class="wod-name">${w.title}</h2>
           <div class="wod-structure">${w.structure}</div>
           <div class="wod-stats">
-            <div class="stat-box"><div class="stat-val">${w.duration}m</div><div class="stat-lbl">총 목표 시간</div></div>
-            <div class="stat-box"><div class="stat-val">${w.workMin}m</div><div class="stat-lbl">본 운동</div></div>
-            <div class="stat-box"><div class="stat-val">~${w.estKcal}</div><div class="stat-lbl">예상 kcal</div></div>
+            <div class="stat-box"><div class="stat-val">${w.duration}m</div><div class="stat-lbl">${tr('totalMin')}</div></div>
+            <div class="stat-box"><div class="stat-val">${w.workMin}m</div><div class="stat-lbl">${tr('workMin')}</div></div>
+            <div class="stat-box"><div class="stat-val">~${w.estKcal}</div><div class="stat-lbl">${tr('estKcal')}</div></div>
           </div>
         </div>
         ${wuHtml}
         <div class="wod-block">
           <div class="block-head">
-            <h3 class="block-title">MAIN WOD · 본 운동</h3>
-            <span class="panel-note">↻ 눌러 동작 교체</span>
+            <h3 class="block-title">${tr('mainTitle')}</h3>
+            <span class="panel-note">${tr('swapHint')}</span>
           </div>
           <div class="move-list">${movesHtml}</div>
           <div class="panel-note" style="margin-top:10px;color:var(--text-dim);">💡 ${w.guideText}</div>
         </div>
         ${cdHtml}
         <div class="wod-actions">
-          <button type="button" class="btn-regen" id="wodRegenBtn">다시 짜기</button>
-          <button type="button" class="btn-start-timer" id="wodStartTimerBtn">⏱ 타이머로 시작</button>
+          <button type="button" class="btn-regen" id="wodRegenBtn">${tr('regen')}</button>
+          <button type="button" class="btn-start-timer" id="wodStartTimerBtn">${tr('startTimerBtn')}</button>
         </div>
       </article>
     `;
@@ -1757,8 +2305,8 @@ body {
       <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--yellow);margin-bottom:8px;">${w.structure}</div>
       <div class="move-list">
         ${w.moves.map(m => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;">
-          <span>${m.name}</span>
-          <strong style="color:var(--yellow);font-family:var(--font-display);font-size:17px;">${m.qty}${m.unit}</strong>
+          <span>${moveText(m).name}</span>
+          <strong style="color:var(--yellow);font-family:var(--font-display);font-size:17px;">${m.qty}${moveText(m).unit}</strong>
         </div>`).join('')}
       </div>
     `;
@@ -1771,13 +2319,13 @@ body {
     const weekAgo = Date.now() - 7 * 86400 * 1000;
     const weekCount = state.logs.filter(l => (l.ts || 0) >= weekAgo).length;
 
-    document.getElementById('logSummary').textContent = `${total}회 완료`;
+    document.getElementById('logSummary').textContent = tr('logCount')(total);
     document.getElementById('statTotal').textContent = total;
     document.getElementById('statMinutes').textContent = totalMin;
     document.getElementById('statWeek').textContent = weekCount;
 
     if (!total) {
-      list.innerHTML = `<div class="empty-state">아직 저장된 운동 기록이 없어요.<br>WOD를 마친 뒤 타이머의 <strong>기록 저장</strong>을 눌러 보세요!</div>`;
+      list.innerHTML = `<div class="empty-state">${tr('logEmpty')}</div>`;
       return;
     }
     list.innerHTML = state.logs.map(l => `
@@ -1788,12 +2336,12 @@ body {
             <div class="wod-badges" style="margin:6px 0 0;">
               <span class="badge yellow">${styleLabel(l.style)}</span>
               <span class="badge cyan">${formatLabel(l.format)}</span>
-              <span class="badge">${l.duration}분</span>
+              <span class="badge">${l.duration}${tr('minUnit')}</span>
             </div>
           </div>
           <div style="text-align:right;">
             <div class="log-date">${l.date}</div>
-            <button type="button" class="log-del" data-del="${l.id}">삭제</button>
+            <button type="button" class="log-del" data-del="${l.id}">${tr('del')}</button>
           </div>
         </div>
         <div class="log-score">${l.score || '완료'}</div>
@@ -1828,10 +2376,10 @@ body {
       state.gear.add('bw');
       saveGear();
       renderGearGrid();
-      toast.textContent = `인식됨 (${found.length}개): ${found.map(f => f.name).join(', ')}`;
+      toast.textContent = tr('parsedOk')(found.length, found.map(f => gearName(f)).join(', '));
       toast.classList.add('show');
     } else {
-      toast.textContent = '기구 키워드를 못 찾았어요. 예: "로잉, 덤벨, 케틀벨, 풀업바"';
+      toast.textContent = tr('parsedNone');
       toast.classList.add('show');
     }
   }
@@ -1851,8 +2399,8 @@ body {
     if (state.prepLeft > 0) {
       digits.classList.add('prep');
       digits.textContent = `00:0${state.prepLeft}`;
-      phase.textContent = '준비!';
-      sub.textContent = '곧 시작합니다';
+      phase.textContent = tr('prep');
+      sub.textContent = tr('prepSub');
       return;
     }
 
@@ -1860,9 +2408,9 @@ body {
       digits.textContent = formatMMSS(state.timerElapsed);
       if (state.timerElapsed >= state.timerLimitSec) {
         digits.classList.add('done');
-        phase.textContent = 'TIME CAP 종료!';
+        phase.textContent = tr('timeCapDone');
       } else {
-        phase.textContent = state.timerRunning ? 'GO! 계속 밀어붙이세요' : '일시정지 / 대기';
+        phase.textContent = state.timerRunning ? tr('goTxt') : tr('pausedTxt');
       }
       sub.textContent = `Time Cap ${limMin}:00`;
     } else if (m === 'amrap') {
@@ -1870,11 +2418,11 @@ body {
       digits.textContent = formatMMSS(rem);
       if (rem === 0) {
         digits.classList.add('done');
-        phase.textContent = 'TIME! 수고하셨습니다';
+        phase.textContent = tr('amrapDone');
       } else {
-        phase.textContent = state.timerRunning ? 'AMRAP 진행 중' : '대기 중';
+        phase.textContent = state.timerRunning ? tr('amrapGo') : tr('standby');
       }
-      sub.textContent = `남은 시간 · 라운드 ${state.rounds}R`;
+      sub.textContent = tr('remRd')(state.rounds);
     } else if (m === 'emom' || m === 'e2mom') {
       const block = m === 'emom' ? 60 : 120;
       const inBlock = state.timerElapsed % block;
@@ -1884,13 +2432,13 @@ body {
       digits.textContent = formatMMSS(state.timerElapsed >= state.timerLimitSec ? 0 : rem);
       if (state.timerElapsed >= state.timerLimitSec) {
         digits.classList.add('done');
-        phase.textContent = '완료! 수고하셨습니다';
+        phase.textContent = tr('doneNice');
       } else {
         const w = state.currentWod;
         const moveName = (w && w.moves.length) ? w.moves[(curMin - 1) % w.moves.length].name : '';
         phase.textContent = `${curMin} / ${totalMin} 라운드${moveName ? ' · ' + moveName : ''}`;
       }
-      sub.textContent = `누적 ${formatMMSS(state.timerElapsed)} / ${limMin}:00`;
+      sub.textContent = tr('cumTxt')(formatMMSS(state.timerElapsed), limMin);
     } else if (m === 'tabata') {
       const cycle = 30; // 20 work / 10 rest
       const pos = state.timerElapsed % cycle;
@@ -1901,14 +2449,14 @@ body {
       digits.textContent = formatMMSS(state.timerElapsed >= state.timerLimitSec ? 0 : rem);
       if (state.timerElapsed >= state.timerLimitSec) {
         digits.classList.add('done');
-        phase.textContent = 'TABATA 완료!';
+        phase.textContent = tr('tabataDone');
       } else if (isWork) {
         phase.textContent = `WORK! (${rNum}/${maxR})`;
       } else {
         digits.classList.add('rest');
         phase.textContent = `REST (${rNum}/${maxR})`;
       }
-      sub.textContent = `20초 운동 / 10초 휴식`;
+      sub.textContent = tr('tabataSub');
     }
   }
 
@@ -1978,6 +2526,17 @@ body {
 
   // === EVENTS ===
   function bindEvents() {
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      safeSet('wod_lang', state.lang);
+      applyStaticLang();
+      renderControls();
+      renderGearGrid();
+      renderWod();
+      renderTimerWodPreview();
+      syncTimerUI();
+      renderLogs();
+    });
     document.querySelectorAll('.tab-btn').forEach(b => {
       b.addEventListener('click', () => switchTab(b.dataset.tab));
     });
@@ -2038,7 +2597,7 @@ body {
       safeSet('wod_custom_preset', state.customPreset);
       renderGearGrid();
       const toast = document.getElementById('parseToast');
-      toast.textContent = `현재 기구 ${state.customPreset.length}개를 '내 기구'로 저장했어요!`;
+      toast.textContent = tr('savedPre')(state.customPreset.length);
       toast.classList.add('show');
     });
     document.getElementById('loadCustomPresetBtn').addEventListener('click', () => {
@@ -2093,7 +2652,7 @@ body {
     });
     document.getElementById('toggleSound').addEventListener('click', (e) => {
       state.soundOn = !state.soundOn;
-      e.target.textContent = state.soundOn ? '🔊 비프음 ON' : '🔇 비프음 OFF';
+      e.target.textContent = state.soundOn ? tr('soundOn') : tr('soundOff');
       e.target.classList.toggle('alt-active', state.soundOn);
     });
     document.querySelectorAll('#timerModeChips .chip').forEach(b => {
@@ -2145,6 +2704,7 @@ body {
 
   // === INIT ===
   loadAll();
+  applyStaticLang();
   renderControls();
   renderGearGrid();
   if (!state.currentWod) {
