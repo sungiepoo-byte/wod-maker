@@ -1102,13 +1102,13 @@ body {
               <span>📷 사진 찍기 / 올리기</span>
               <input type="file" id="gearPhotoInput" accept="image/*" capture="environment">
             </label>
-            <a class="ask-ai-link" href="prompt:WOD 메이커에 기구 사진 올릴게요! 사진 보고 기구 파악해서 내 미니앱에 프로그램 짜 줘.">🤖 사진으로 AI 요청</a>
+            <button type="button" class="ask-ai-link" id="voiceGearBtn" style="border:none;cursor:pointer;font-family:inherit;">🎙️ 기구 말해서 선택</button>
           </div>
 
           <div class="photo-preview-box" id="photoPreviewBox">
             <img id="photoPreviewImg" alt="올린 운동기구 사진">
             <div class="photo-preview-meta">
-              <span>사진을 보며 아래 기구를 터치해 선택하거나, 위 'AI 요청'을 눌러 주세요.</span>
+              <span>사진을 보며 아래 기구를 터치하거나, 위 '기구 말해서 선택'으로 음성 입력해 주세요.</span>
               <button type="button" class="link-clear" id="clearPhotoBtn">삭제</button>
             </div>
           </div>
@@ -1369,8 +1369,8 @@ body {
       warmupOn: '웜업·쿨다운 포함 ON', warmupOff: '웜업·쿨다운 제외 OFF',
       step3: '3. 사용 가능한 기구',
       photoBtn: '📷 사진 찍기 / 올리기',
-      aiReq: '🤖 사진으로 AI 요청',
-      photoHint: "사진을 보며 아래 기구를 터치해 선택하거나, 위 'AI 요청'을 눌러 주세요.",
+      aiReq: '🎙️ 기구 말해서 선택',
+      photoHint: "사진을 보며 아래 기구를 터치하거나, 위 '기구 말해서 선택'으로 음성 입력해 주세요.",
       del: '삭제',
       gearPlaceholder: '예: 로잉, 케틀벨, 덤벨, 풀업바 있어 (음성입력 OK)',
       parseBtn: '자동 선택',
@@ -1429,8 +1429,8 @@ body {
       warmupOn: 'Warm-up / Cool-down ON', warmupOff: 'Warm-up / Cool-down OFF',
       step3: '3. Available Equipment',
       photoBtn: '📷 Take / Upload Photo',
-      aiReq: '🤖 Detect with AI',
-      photoHint: "Tap your gear below while viewing the photo, or tap 'Detect with AI'.",
+      aiReq: '🎙️ Speak Gear',
+      photoHint: "Tap your gear below while viewing the photo, or tap 'Speak Gear'.",
       del: 'Remove',
       gearPlaceholder: 'e.g. rower, kettlebell, dumbbell, pull-up bar (voice OK)',
       parseBtn: 'Auto-Select',
@@ -1488,8 +1488,8 @@ body {
       focFull: 'Total', focEngine: 'Cardio', focLower: 'Piernas', focUpper: 'Superior',
       warmupOn: 'Calentamiento / Estiramiento ON', warmupOff: 'Calentamiento / Estiramiento OFF',
       step3: '3. Equipo Disponible',
-      photoBtn: '📷 Foto / Subir', aiReq: '🤖 Detectar con IA',
-      photoHint: "Toca el equipo abajo mirando tu foto o pulsa 'Detectar con IA'.",
+      photoBtn: '📷 Foto / Subir', aiReq: '🎙️ Decir Equipo',
+      photoHint: "Toca el equipo abajo mirando tu foto o pulsa 'Decir Equipo'.",
       del: 'Borrar',
       gearPlaceholder: 'ej. remo, kettlebell, mancuernas, barra (voz OK)',
       parseBtn: 'Auto', presetLbl: 'Preajustes',
@@ -1543,8 +1543,8 @@ body {
       focFull: '全身', focEngine: '心肺', focLower: '下半身', focUpper: '上半身',
       warmupOn: 'ウォームアップ・クールダウン ON', warmupOff: 'ウォームアップ・クールダウン OFF',
       step3: '3. 使える器具',
-      photoBtn: '📷 写真撮影 / 選択', aiReq: '🤖 AIで認識',
-      photoHint: '写真を見ながら下をタップするか「AIで認識」を押してください。',
+      photoBtn: '📷 写真撮影 / 選択', aiReq: '🎙️ 音声で器具選択',
+      photoHint: '写真を見ながら下をタップするか「音声で器具選択」を押してください。',
       del: '削除',
       gearPlaceholder: '例: ローイング、ケトルベル、ダンベル、懸垂バー',
       parseBtn: '自動選択', presetLbl: 'プリセット',
@@ -1598,8 +1598,8 @@ body {
       focFull: 'Ganzkörper', focEngine: 'Cardio', focLower: 'Beine', focUpper: 'Oberkörper',
       warmupOn: 'Warm-up / Cool-down AN', warmupOff: 'Warm-up / Cool-down AUS',
       step3: '3. Verfügbare Geräte',
-      photoBtn: '📷 Foto / Upload', aiReq: '🤖 KI-Erkennung',
-      photoHint: "Geräte unten antippen oder 'KI-Erkennung' nutzen.",
+      photoBtn: '📷 Foto / Upload', aiReq: '🎙️ Geräte sprechen',
+      photoHint: "Geräte unten antippen oder 'Geräte sprechen' nutzen.",
       del: 'Löschen',
       gearPlaceholder: 'z.B. Rudern, Kettlebell, Kurzhantel, Klimmzug',
       parseBtn: 'Auto', presetLbl: 'Vorlagen',
@@ -1653,8 +1653,8 @@ body {
       focFull: '全身', focEngine: '心肺', focLower: '下肢', focUpper: '上肢',
       warmupOn: '包含热身与拉伸 ON', warmupOff: '包含热身与拉伸 OFF',
       step3: '3. 可用器械',
-      photoBtn: '📷 拍照 / 上传', aiReq: '🤖 AI 识别器械',
-      photoHint: '查看照片并勾选下方器械，或点击「AI 识别器械」。',
+      photoBtn: '📷 拍照 / 上传', aiReq: '🎙️ 语音选器械',
+      photoHint: '查看照片并勾选下方器械，或点击「语音选器械」。',
       del: '删除',
       gearPlaceholder: '例：划船机、壶铃、哑铃、单杠（支持语音）',
       parseBtn: '自动识别', presetLbl: '快速预设',
@@ -2933,6 +2933,52 @@ body {
     document.getElementById('gearTextInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') parseEquipmentText();
     });
+
+    // Voice gear picker (works in Chrome/Android/Web instead of Pickle-only prompt: link)
+    const voiceGearBtn = document.getElementById('voiceGearBtn');
+    if (voiceGearBtn) {
+      voiceGearBtn.addEventListener('click', () => {
+        const inp = document.getElementById('gearTextInput');
+        const toastEl = document.getElementById('parseToast');
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          if (toastEl) {
+            toastEl.textContent = '아래 입력칸을 눌러 키보드 마이크나 텍스트로 기구를 입력한 뒤 [자동 선택]을 눌러 주세요.';
+            toastEl.style.display = 'block';
+          }
+          return;
+        }
+        try {
+          const rec = new SR();
+          const langMap = { ko: 'ko-KR', en: 'en-US', es: 'es-ES', ja: 'ja-JP', de: 'de-DE', zh: 'zh-CN' };
+          rec.lang = langMap[state.lang || 'ko'] || 'ko-KR';
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+          if (toastEl) {
+            toastEl.textContent = '🎙️ 듣고 있어요! 사용 가능한 기구를 말해 주세요...';
+            toastEl.style.display = 'block';
+          }
+          rec.onresult = (ev) => {
+            const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+            if (inp && spoken) {
+              inp.value = spoken;
+              parseEquipmentText();
+            }
+          };
+          rec.onerror = () => {
+            if (inp) inp.focus();
+            if (toastEl) {
+              toastEl.textContent = '음성 인식이 지원되지 않거나 마이크 권한이 없어요. 아래 칸에 직접 입력해 주세요.';
+              toastEl.style.display = 'block';
+            }
+          };
+          rec.start();
+        } catch (err) {
+          if (inp) inp.focus();
+        }
+      });
+    }
 
     // Generate
     document.getElementById('generateBtn').addEventListener('click', () => {
