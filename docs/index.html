@@ -2457,7 +2457,7 @@ body {
   }
 
   function wodGuideText(w) {
-    if (w && w.aiCoachTip) return w.aiCoachTip;
+    if (w && w.aiCoachTip && (!w.aiLang || w.aiLang === state.lang)) return w.aiCoachTip;
     const fmt = w.format;
     const wm = w.workMin || w.duration;
     const L = state.lang;
@@ -2638,7 +2638,7 @@ body {
   }
 
   function wodWarmupLines(w) {
-    if (w && Array.isArray(w.aiWarmup) && w.aiWarmup.length) return w.aiWarmup;
+    if (w && Array.isArray(w.aiWarmup) && w.aiWarmup.length && (!w.aiLang || w.aiLang === state.lang)) return w.aiWarmup;
     if (!w.warmup || !w.warmup.length) return [];
     const diff = Math.max(4, (w.duration || 30) - (w.workMin || 24));
     const wu = Math.round(diff * 0.6);
@@ -2680,7 +2680,7 @@ body {
   }
 
   function wodCooldownLines(w) {
-    if (w && Array.isArray(w.aiCooldown) && w.aiCooldown.length) return w.aiCooldown;
+    if (w && Array.isArray(w.aiCooldown) && w.aiCooldown.length && (!w.aiLang || w.aiLang === state.lang)) return w.aiCooldown;
     if (!w.cooldown || !w.cooldown.length) return [];
     const diff = Math.max(4, (w.duration || 30) - (w.workMin || 24));
     const cd = Math.max(2, diff - Math.round(diff * 0.6));
@@ -2731,7 +2731,7 @@ body {
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="move-rx">${m.qty}${mt.unit}</span>
             <span class="move-name">${mt.name}</span>
-            <span style="font-size:10.5px;font-weight:700;color:#7ce4ff;background:rgba(102,217,239,0.12);border:1px solid rgba(102,217,239,0.3);padding:1px 6px;border-radius:999px;white-space:nowrap;">▶ 상세·영상</span>
+            <span style="font-size:10.5px;font-weight:700;color:#7ce4ff;background:rgba(102,217,239,0.12);border:1px solid rgba(102,217,239,0.3);padding:1px 6px;border-radius:999px;white-space:nowrap;">${({ko:'▶ 상세·영상',en:'▶ Details·Video',es:'▶ Detalle·Video',ja:'▶ 詳細・動画',de:'▶ Details·Video',zh:'▶ 详情·视频'})[state.lang] || '▶ Details·Video'}</span>
           </div>
           <div class="move-meta">${mt.sub ? mt.sub + ' · ' : ''}${mt.note}</div>
         </div>
@@ -2778,8 +2778,8 @@ body {
           <div class="move-list">${movesHtml}</div>
           <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.38);color:var(--text);font-size:13.5px;line-height:1.5;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-              <strong style="color:var(--yellow);">💡 COACH TIP · 전체 전략 분석 ${w.aiLive ? '<span style="font-size:11px;background:rgba(245,197,24,0.2);padding:2px 6px;border-radius:999px;margin-left:4px;">🤖 AI LIVE</span>' : (w.aiLoading ? '<span style="font-size:11px;color:#7ce4ff;margin-left:4px;">⏳ 실시간 분석 중…</span>' : '')}</strong>
-              <span style="font-size:11.5px;color:#b8bec9;">${(() => { const st = Number(localStorage.getItem('wod_ai_trial_started_at') || 0); if (!st) return '1개월 무료 체험'; const left = Math.max(0, 30 - Math.floor((Date.now() - st) / 86400000)); return left > 0 ? '무료 체험 D-' + left : '무료 기간 종료 · 월 1,000원 예정'; })()}</span>
+              <strong style="color:var(--yellow);">💡 ${({ko:'COACH TIP · 전체 전략 분석',en:'COACH TIP · STRATEGY',es:'COACH TIP · ESTRATEGIA',ja:'COACH TIP · 全体戦略',de:'COACH TIP · STRATEGIE',zh:'COACH TIP · 整体策略'})[state.lang] || 'COACH TIP · STRATEGY'} ${w.aiLive && (!w.aiLang || w.aiLang === state.lang) ? '<span style="font-size:11px;background:rgba(245,197,24,0.2);padding:2px 6px;border-radius:999px;margin-left:4px;">🤖 AI LIVE</span>' : (w.aiLoading ? `<span style="font-size:11px;color:#7ce4ff;margin-left:4px;">⏳ ${({ko:'실시간 분석 중…',en:'Analyzing…',es:'Analizando…',ja:'分析中…',de:'Analysiert…',zh:'分析中…'})[state.lang] || 'Analyzing…'}</span>` : '')}</strong>
+              <span style="font-size:11.5px;color:#b8bec9;">${(() => { const st = Number(localStorage.getItem('wod_ai_trial_started_at') || 0); const L = state.lang; if (!st) return ({ko:'1개월 무료 체험',en:'1-Month Free Trial',es:'1 mes gratis',ja:'1ヶ月無料体験',de:'1 Monat gratis',zh:'首月免费体验'})[L] || '1-Month Free Trial'; const left = Math.max(0, 30 - Math.floor((Date.now() - st) / 86400000)); return left > 0 ? (({ko:'무료 체험 D-',en:'Free Trial D-',es:'Gratis D-',ja:'無料体験 D-',de:'Gratis D-',zh:'免费体验 D-'})[L] || 'Free Trial D-') + left : (({ko:'무료 기간 종료 · 월 1,000원 예정',en:'Trial Ended · ₩1,000/mo planned',es:'Prueba finalizada',ja:'無料期間終了',de:'Testzeit beendet',zh:'体验已结束'})[L] || 'Trial Ended'); })()}</span>
             </div>
             ${wodGuideText(w)}
           </div>
@@ -2787,7 +2787,7 @@ body {
         ${cdHtml}
         <div class="wod-actions">
           <button type="button" class="btn-regen" id="wodRegenBtn">${tr('regen')}</button>
-          <button type="button" class="btn-regen" id="wodLogBtn" style="border-color:rgba(126,224,129,0.55);color:#7ee081;">📝 기록 추가</button>
+          <button type="button" class="btn-regen" id="wodLogBtn" style="border-color:rgba(126,224,129,0.55);color:#7ee081;">${({ko:'📝 기록 추가',en:'📝 Log Score',es:'📝 Registrar',ja:'📝 記録追加',de:'📝 Loggen',zh:'📝 添加记录'})[state.lang] || '📝 Log Score'}</button>
           <button type="button" class="btn-regen" id="wodStoryBtn" style="border-color:rgba(245,197,24,0.55);color:var(--yellow);">${tr('storyBtn')}</button>
           <button type="button" class="btn-start-timer" id="wodStartTimerBtn">${tr('startTimerBtn')}</button>
         </div>
@@ -2815,7 +2815,7 @@ body {
       const w = state.currentWod;
       document.getElementById('saveSheetTitle').textContent = w ? `${w.title} · ${formatLabel(w.format)} ${w.duration}${tr('minUnit')}` : tr('freeWod');
       document.getElementById('logScoreInput').value = '';
-      document.getElementById('logScoreInput').placeholder = '예: 12:45 또는 5R + 12회';
+      document.getElementById('logScoreInput').placeholder = ({ko:'예: 12:45 또는 5R + 12회',en:'e.g. 12:45 or 5R + 12',es:'ej. 12:45 o 5R + 12',ja:'例: 12:45 / 5R + 12',de:'z.B. 12:45 oder 5R + 12',zh:'例：12:45 或 5R + 12'})[state.lang] || 'e.g. 12:45 or 5R + 12';
       document.getElementById('logMemoInput').value = '';
       sheet.classList.add('show');
     });
@@ -3076,8 +3076,16 @@ body {
     document.getElementById('langSelect').addEventListener('change', (e) => {
       state.lang = e.target.value;
       safeSet('wod_lang', state.lang);
+      if (state.currentWod && state.currentWod.aiLang && state.currentWod.aiLang !== state.lang) {
+        state.currentWod.aiLive = false;
+        state.currentWod.aiLoading = false;
+        delete state.currentWod.aiCoachTip;
+        delete state.currentWod.aiWarmup;
+        delete state.currentWod.aiCooldown;
+      }
       applyStaticLang();
       renderControls();
+      setTimeout(() => { if (state.currentWod && typeof runWodAiCoachQuiet === 'function') runWodAiCoachQuiet(state.currentWod); }, 200);
       renderGearGrid();
       renderWod();
       renderTimerWodPreview();
@@ -3688,13 +3696,16 @@ body {
           workMin: wodObj.workMin || wodObj.duration,
           rounds: wodObj.rounds,
           repScheme: wodObj.repScheme || '',
-          focus: '개별 동작 자세 팁 대신, 오늘 프로그램 전체 흐름(초·중·후반 페이싱, 동작 전환 시 심박/그립/하체 피로 누적 병목 구간, 세트 분할 및 목표 타임캡 완주 전략)을 크로스핏 코치가 브리핑하듯 3~4문장으로 종합 분석해 주세요.',
+          focus: state.lang === 'ko'
+            ? '개별 동작 자세 팁 대신, 오늘 프로그램 전체 흐름(초·중·후반 페이싱, 동작 전환 시 심박/그립/하체 피로 누적 병목 구간, 세트 분할 및 목표 타임캡 완주 전략)을 크로스핏 코치가 브리핑하듯 3~4문장으로 종합 분석해 주세요.'
+            : `Respond strictly in ${state.lang}. Instead of per-movement form tips, give a holistic CrossFit coach briefing (3–4 crisp sentences covering pacing start-to-finish, transition/fatigue bottlenecks, set-breaking strategy, and time-cap execution).`,
           moves: wodObj.moves.map(m => `${m.name} (${m.qty || ''}${m.unit || ''})`)
         }
       });
       if (state.currentWod === wodObj) wodObj.aiLoading = false;
       if (data && data.ok && data.result && state.currentWod === wodObj) {
         wodCommitAiTrial();
+        wodObj.aiLang = state.lang || 'ko';
         if (data.result.coachTip) wodObj.aiCoachTip = data.result.coachTip;
         if (Array.isArray(data.result.warmup) && data.result.warmup.length) { wodObj.aiWarmup = data.result.warmup; wodObj.warmup = data.result.warmup; }
         if (Array.isArray(data.result.cooldown) && data.result.cooldown.length) { wodObj.aiCooldown = data.result.cooldown; wodObj.cooldown = data.result.cooldown; }
@@ -3711,6 +3722,8 @@ body {
   }
   function openMoveDetailSheet(m) {
     const mt = moveText(m);
+    const L = state.lang || 'ko';
+    const isKo = L === 'ko';
     let sheet = document.getElementById('moveDetailSheet');
     if (!sheet) {
       sheet = document.createElement('div');
@@ -3721,18 +3734,37 @@ body {
     }
     const rawName = mt.name || m.name || '';
     const enHint = (rawName.match(/\(([^)]+)\)/) || [])[1] || '';
-    const cleanKo = rawName.replace(/\([^)]*\)/g, '').trim();
-    const ytEn = `https://www.youtube.com/results?search_query=${encodeURIComponent('CrossFit ' + (enHint || cleanKo) + ' demo form')}`;
-    const ytKo = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanKo + ' 크로스핏 자세 시범')}`;
+    const cleanName = rawName.replace(/\([^)]*\)/g, '').trim();
+    const ytEn = `https://www.youtube.com/results?search_query=${encodeURIComponent('CrossFit ' + (enHint || cleanName) + ' demo form')}`;
+    const ytLocal = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanName + ({ko:' 크로스핏 자세 시범',en:' CrossFit tutorial',es:' CrossFit técnica',ja:' クロスフィット フォーム',de:' CrossFit Technik',zh:' CrossFit 动作教学'}[L] || ' CrossFit tutorial'))}`;
     const nm = rawName.toLowerCase();
     const tips = [];
-    if (/row|로잉|ski|스키/.test(nm)) tips.push('하체 밀기 → 몸통 열기 → 팔 당기기 순서(1:2 리듬)를 지키세요.', '돌아올 때는 팔을 먼저 펴고 상체를 숙인 뒤 무릎을 접어야 호흡이 편해요.');
-    else if (/bike|바이크|run|런|셔틀/.test(nm)) tips.push('전력 질주 대신 다음 동작을 바로 시작할 수 있는 페이스(~80%)로 들어가세요.', '호흡을 코·입으로 길게 내쉬며 어깨 힘을 빼세요.');
-    else if (/burpee|버피|devil|데빌/.test(nm)) tips.push('바닥에서 튕겨 올라올 때 엉덩이를 먼저 접고 발을 손 가까이 착지하세요.', '호흡을 멈추지 말고 내려갈 때 들이마시고 올라올 때 뱉으세요.');
-    else if (/thruster|쓰러스터|wall ball|월볼|squat|스쿼트|lunge|런지/.test(nm)) tips.push('무릎이 안쪽으로 모이지 않게 발끝 방향으로 밀어내고, 가슴을 세워 주세요.', '올라올 때 힙 드라이브를 끝까지 써야 상체 피로가 줄어들어요.');
-    else if (/snatch|스내치|clean|클린|deadlift|데드|swing|스윙/.test(nm)) tips.push('허리가 말리지 않게 복압(브레이싱)을 먼저 잠그고 엉덩이 힌지로 시작하세요.', '바벨·덤벨이 몸 가까이 붙어 수직으로 이동해야 어깨 부담이 적어요.');
-    else if (/pull|풀업|t2b|토투바|muscle|머슬업/.test(nm)) tips.push('반동 전에 어깨를 먼저 내려 견갑을 고정(패킹)하면 부상 위험이 줄어요.', '그립이 터지기 전에 1~2회 남겨 두고 짧게 끊어 가세요.');
-    else tips.push('복압을 유지하고 호흡이 끊기지 않는 일정한 템포로 반복하세요.', '반복 중 자세가 무너지면 잠깐 털고 다음 세트로 넘어가세요.');
+    if (/row|로잉|ski|스키/.test(nm)) {
+      if (isKo) tips.push('하체 밀기 → 몸통 열기 → 팔 당기기 순서(1:2 리듬)를 지키세요.', '돌아올 때는 팔을 먼저 펴고 상체를 숙인 뒤 무릎을 접어야 호흡이 편해요.');
+      else tips.push('Drive legs → open hips → pull arms (1:2 ratio for steady power).', 'On recovery: arms first, hinge torso, then bend knees to save your lower back.');
+    } else if (/bike|바이크|run|런|셔틀|double|더블|jump rope/.test(nm)) {
+      if (isKo) tips.push('전력 질주 대신 다음 동작을 바로 시작할 수 있는 페이스(~80%)로 들어가세요.', '호흡을 길게 내쉬며 어깨와 손목 힘을 빼세요.');
+      else tips.push('Hold a controlled ~80% pace so you can transition straight into the next movement.', 'Keep shoulders relaxed and exhale steadily to lower heart rate.');
+    } else if (/burpee|버피|devil|데빌/.test(nm)) {
+      if (isKo) tips.push('바닥에서 튕겨 올라올 때 엉덩이를 먼저 접고 발을 손 가까이 착지하세요.', '호흡을 멈추지 말고 내려갈 때 들이마시고 올라올 때 뱉으세요.');
+      else tips.push('Snap hips high and land feet close to hands for efficient reps.', 'Never hold your breath—inhale down, exhale on the drive up.');
+    } else if (/thruster|쓰러스터|wall ball|월볼|squat|스쿼트|lunge|런지/.test(nm)) {
+      if (isKo) tips.push('무릎이 안쪽으로 모이지 않게 발끝 방향으로 밀어내고, 가슴을 세워 주세요.', '올라올 때 힙 드라이브를 끝까지 써야 상체 피로가 줄어들어요.');
+      else tips.push('Track knees over toes and keep your chest proud through the bottom.', 'Use full hip drive out of the squat to save your arms and shoulders.');
+    } else if (/snatch|스내치|clean|클린|deadlift|데드|swing|스윙/.test(nm)) {
+      if (isKo) tips.push('허리가 말리지 않게 복압(브레이싱)을 먼저 잠그고 엉덩이 힌지로 시작하세요.', '바벨·덤벨이 몸 가까이 붙어 수직으로 이동해야 어깨 부담이 적어요.');
+      else tips.push('Brace your core and hinge the hips—keep a neutral spine off the floor.', 'Keep the weight close to your body for a vertical, efficient bar path.');
+    } else if (/pull|풀업|t2b|토투바|muscle|머슬업/.test(nm)) {
+      if (isKo) tips.push('반동 전에 어깨를 먼저 내려 견갑을 고정(패킹)하면 부상 위험이 줄어요.', '그립이 터지기 전에 1~2회 남겨 두고 짧게 끊어 가세요.');
+      else tips.push('Pack your lats down before initiating each kip or pull.', 'Break sets 1–2 reps before failure to protect your grip.');
+    } else {
+      if (isKo) tips.push('복압을 유지하고 호흡이 끊기지 않는 일정한 템포로 반복하세요.', '반복 중 자세가 무너지면 잠깐 털고 다음 세트로 넘어가세요.');
+      else tips.push('Stay braced and keep a repeatable, rhythmic tempo throughout.', 'Shake out briefly if form breaks before starting the next set.');
+    }
+    const lblWeight = ({ko:'중량 · 기본 포인트',en:'Weight · Key Cue',es:'Peso · Punto clave',ja:'重量・基本ポイント',de:'Gewicht · Hinweis',zh:'重量 · 动作要点'})[L] || 'Weight · Key Cue';
+    const lblForm = ({ko:'📋 자세 · 호흡 체크',en:'📋 Form · Breathing Check',es:'📋 Técnica · Respiración',ja:'📋 フォーム・呼吸チェック',de:'📋 Technik · Atmung',zh:'📋 姿势 · 呼吸检查'})[L] || '📋 Form · Breathing Check';
+    const lblBtn1 = ({ko:'▶ 한국어 시범 영상',en:'▶ Tutorial Video',es:'▶ Video Tutorial',ja:'▶ 解説動画',de:'▶ Tutorial-Video',zh:'▶ 教学视频'})[L] || '▶ Tutorial Video';
+    const lblBtn2 = ({ko:'▶ 공식 폼 영상',en:'▶ Official Demo',es:'▶ Demo Oficial',ja:'▶ 公式フォーム動画',de:'▶ Offizielle Demo',zh:'▶ 官方演示'})[L] || '▶ Official Demo';
     sheet.innerHTML = `
       <div style="width:100%;max-width:460px;background:#161A22;border:1px solid #2D3442;border-radius:18px;padding:18px 18px 20px;color:#F4F5F7;box-shadow:0 16px 40px rgba(0,0,0,0.45);">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
@@ -3742,14 +3774,14 @@ body {
           </div>
           <button type="button" id="closeMoveDetailBtn" style="border:1px solid #394150;background:#222834;color:#CBD2DF;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer;">✕</button>
         </div>
-        ${(mt.sub || mt.note) ? `<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:#1D232E;border:1px solid #2D3442;font-size:13px;line-height:1.5;color:#DCE1EB;"><strong style="color:#F5C518;">중량 · 기본 포인트</strong><br>${[mt.sub, mt.note].filter(Boolean).join(' · ')}</div>` : ''}
+        ${(mt.sub || mt.note) ? `<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:#1D232E;border:1px solid #2D3442;font-size:13px;line-height:1.5;color:#DCE1EB;"><strong style="color:#F5C518;">${lblWeight}</strong><br>${[mt.sub, mt.note].filter(Boolean).join(' · ')}</div>` : ''}
         <div style="margin-top:10px;padding:11px 12px;border-radius:12px;background:rgba(102,217,239,0.08);border:1px solid rgba(102,217,239,0.28);font-size:13px;line-height:1.55;color:#E5EAF3;">
-          <strong style="color:#7CE4FF;">📋 자세 · 호흡 체크</strong>
+          <strong style="color:#7CE4FF;">${lblForm}</strong>
           <ul style="margin:6px 0 0 18px;padding:0;">${tips.map(t => `<li style="margin-top:3px;">${t}</li>`).join('')}</ul>
         </div>
         <div style="display:flex;gap:8px;margin-top:14px;">
-          <a href="${ytKo}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;padding:11px 10px;border-radius:12px;background:#F5C518;color:#111;font-size:13px;font-weight:900;">▶ 한국어 시범 영상</a>
-          <a href="${ytEn}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;padding:11px 10px;border-radius:12px;background:#232A36;border:1px solid #3B4456;color:#F4F5F7;font-size:13px;font-weight:800;">▶ 공식 폼 영상</a>
+          <a href="${ytLocal}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;padding:11px 10px;border-radius:12px;background:#F5C518;color:#111;font-size:13px;font-weight:900;">${lblBtn1}</a>
+          <a href="${ytEn}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;padding:11px 10px;border-radius:12px;background:#232A36;border:1px solid #3B4456;color:#F4F5F7;font-size:13px;font-weight:800;">${lblBtn2}</a>
         </div>
       </div>`;
     sheet.style.display = 'flex';
