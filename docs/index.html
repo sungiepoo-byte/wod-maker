@@ -958,13 +958,6 @@ body {
   margin-top: 14px;
 }
 </style>
-<meta name="theme-color" content="#101215">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="WOD Maker">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -1021,6 +1014,7 @@ body {
               <button type="button" class="chip" data-format="emom">EMOM</button>
               <button type="button" class="chip" data-format="amrap">AMRAP</button>
               <button type="button" class="chip" data-format="e2mom">E2MOM</button>
+              <button type="button" class="chip" data-format="e3mom">E3MOM</button>
               <button type="button" class="chip" data-format="chipper">Chipper</button>
               <button type="button" class="chip" data-format="tabata">Tabata</button>
             </div>
@@ -1156,6 +1150,7 @@ body {
           <button type="button" class="chip small" data-tmode="amrap">AMRAP (다운)</button>
           <button type="button" class="chip small" data-tmode="emom">EMOM (1분)</button>
           <button type="button" class="chip small" data-tmode="e2mom">E2MOM (2분)</button>
+          <button type="button" class="chip small" data-tmode="e3mom">E3MOM (3분)</button>
           <button type="button" class="chip small" data-tmode="tabata">Tabata (20/10)</button>
         </div>
       </div>
@@ -1342,7 +1337,7 @@ body {
       timerReset: '초기화', timerLog: '기록 저장',
       timerSettings: '타이머 설정',
       soundOn: '🔊 비프음 ON', soundOff: '🔇 비프음 OFF',
-      tmFt: 'For Time (업)', tmAmrap: 'AMRAP (다운)', tmEmom: 'EMOM (1분)', tmE2mom: 'E2MOM (2분)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time (업)', tmAmrap: 'AMRAP (다운)', tmEmom: 'EMOM (1분)', tmE2mom: 'E2MOM (2분)', tmE3mom: 'E3MOM (3분)', tmTabata: 'Tabata (20/10)',
       timerNoWod: '아직 생성된 WOD가 없어요.',
       logTitle: '내 WOD 기록', logCount: n => `${n}회 완료`,
       stTotal: '누적 WOD', stMin: '누적 분', stWeek: '최근 7일',
@@ -1402,7 +1397,7 @@ body {
       timerReset: 'Reset', timerLog: 'Save Log',
       timerSettings: 'Timer Mode',
       soundOn: '🔊 Beeps ON', soundOff: '🔇 Beeps OFF',
-      tmFt: 'For Time (Up)', tmAmrap: 'AMRAP (Down)', tmEmom: 'EMOM (1 min)', tmE2mom: 'E2MOM (2 min)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time (Up)', tmAmrap: 'AMRAP (Down)', tmEmom: 'EMOM (1 min)', tmE2mom: 'E2MOM (2 min)', tmE3mom: 'E3MOM (3 min)', tmTabata: 'Tabata (20/10)',
       timerNoWod: 'No WOD generated yet.',
       logTitle: 'Workout Log', logCount: n => `${n} logged`,
       stTotal: 'Total WODs', stMin: 'Total Min', stWeek: 'Last 7 Days',
@@ -1458,7 +1453,7 @@ body {
       timerReset: 'Reiniciar', timerLog: 'Guardar',
       timerSettings: 'Modo de Timer',
       soundOn: '🔊 Pitidos ON', soundOff: '🔇 Pitidos OFF',
-      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1m)', tmE2mom: 'E2MOM (2m)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1m)', tmE2mom: 'E2MOM (2m)', tmE3mom: 'E3MOM (3m)', tmTabata: 'Tabata (20/10)',
       timerNoWod: 'Aún no hay WOD.',
       logTitle: 'Registro', logCount: n => `${n} hechos`,
       stTotal: 'WODs', stMin: 'Minutos', stWeek: 'Últ. 7 días',
@@ -1513,7 +1508,7 @@ body {
       timerReset: 'リセット', timerLog: '記録保存',
       timerSettings: 'タイマー設定',
       soundOn: '🔊 ビープ ON', soundOff: '🔇 ビープ OFF',
-      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1分)', tmE2mom: 'E2MOM (2分)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1分)', tmE2mom: 'E2MOM (2分)', tmE3mom: 'E3MOM (3分)', tmTabata: 'Tabata (20/10)',
       timerNoWod: 'まだWODがありません。',
       logTitle: 'トレーニング記録', logCount: n => `${n}回完了`,
       stTotal: '累計WOD', stMin: '累計分', stWeek: '直近7日',
@@ -1568,7 +1563,7 @@ body {
       timerReset: 'Reset', timerLog: 'Speichern',
       timerSettings: 'Timer-Modus',
       soundOn: '🔊 Signal AN', soundOff: '🔇 Signal AUS',
-      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1m)', tmE2mom: 'E2MOM (2m)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1m)', tmE2mom: 'E2MOM (2m)', tmE3mom: 'E3MOM (3m)', tmTabata: 'Tabata (20/10)',
       timerNoWod: 'Noch kein WOD erstellt.',
       logTitle: 'Trainingslog', logCount: n => `${n} absolviert`,
       stTotal: 'WODs', stMin: 'Minuten', stWeek: 'Letzte 7 T.',
@@ -1623,7 +1618,7 @@ body {
       timerReset: '重置', timerLog: '保存记录',
       timerSettings: '计时模式',
       soundOn: '🔊 提示音 ON', soundOff: '🔇 提示音 OFF',
-      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1分)', tmE2mom: 'E2MOM (2分)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1分)', tmE2mom: 'E2MOM (2分)', tmE3mom: 'E3MOM (3分)', tmTabata: 'Tabata (20/10)',
       timerNoWod: '尚未生成 WOD。',
       logTitle: '训练记录', logCount: n => `已完成 ${n} 次`,
       stTotal: '累计 WOD', stMin: '累计分钟', stWeek: '近 7 天',
@@ -1866,6 +1861,7 @@ body {
       emom: 'EMOM',
       amrap: 'AMRAP',
       e2mom: 'E2MOM',
+      e3mom: 'E3MOM',
       chipper: 'Chipper',
       tabata: 'Tabata'
     };
@@ -1951,6 +1947,7 @@ body {
     if (fmt === 'chipper') targetCount = dur >= 35 ? 6 : 5;
     else if (fmt === 'emom') targetCount = dur >= 24 ? 4 : 3;
     else if (fmt === 'e2mom') targetCount = 3;
+    else if (fmt === 'e3mom') targetCount = 3;
     else if (fmt === 'tabata') targetCount = 4;
     else if (style === 'hyrox') targetCount = dur >= 30 ? 4 : 3;
     else if (dur >= 30) targetCount = 4;
@@ -2025,6 +2022,12 @@ body {
       scale = 1.1;
       structure = `E2MOM × ${blocks}라운드 (총 ${blocks * 2}분)`;
       guideText = `2분마다 한 세트를 모두 수행하고 남은 시간은 온전히 회복합니다. (권장 휴식 30~45초)`;
+    } else if (fmt === 'e3mom') {
+      const blocks = Math.max(2, Math.floor(workMin / 3));
+      rounds = blocks;
+      scale = 1.3;
+      structure = `E3MOM × ${blocks}라운드 (총 ${blocks * 3}분)`;
+      guideText = `3분마다 한 세트를 끝까지 수행하고 남은 시간은 충분히 회복하세요. (권장 휴식 45~60초)`;
     } else if (fmt === 'amrap') {
       rounds = 0;
       scale = chosen.length >= 4 ? 0.85 : 1.0;
@@ -2152,7 +2155,8 @@ body {
     document.querySelectorAll('#timerModeChips .chip')[1].textContent = tr('tmAmrap');
     document.querySelectorAll('#timerModeChips .chip')[2].textContent = tr('tmEmom');
     document.querySelectorAll('#timerModeChips .chip')[3].textContent = tr('tmE2mom');
-    document.querySelectorAll('#timerModeChips .chip')[4].textContent = tr('tmTabata');
+    document.querySelectorAll('#timerModeChips .chip')[4].textContent = tr('tmE3mom');
+    document.querySelectorAll('#timerModeChips .chip')[5].textContent = tr('tmTabata');
     document.querySelector('#view-history .panel-title').textContent = tr('logTitle');
     document.querySelectorAll('#logStats .stat-lbl')[0].textContent = tr('stTotal');
     document.querySelectorAll('#logStats .stat-lbl')[1].textContent = tr('stMin');
@@ -2245,6 +2249,7 @@ body {
         ft: `${r} ROUNDS FOR TIME (Time Cap ${wm}분)`,
         emom: `EMOM ${wm}분 (${n}개 순환 · 총 ${sets}세트)`,
         e2mom: `E2MOM × ${r}라운드 (총 ${r*2}분)`,
+        e3mom: `E3MOM × ${r}라운드 (총 ${r*3}분)`,
         amrap: `AMRAP ${wm}분`,
         chipper: `FOR TIME CHIPPER (Time Cap ${wm}분)`,
         tabata: `TABATA ${wm}분 (20초 운동 / 10초 휴식 × ${n}동작)`
@@ -2253,6 +2258,7 @@ body {
         ft: `${r} ROUNDS FOR TIME (Time Cap ${wm} min)`,
         emom: `EMOM ${wm} min (${n} movements · ${sets} rounds)`,
         e2mom: `E2MOM × ${r} rounds (${r*2} min total)`,
+        e3mom: `E3MOM × ${r} rounds (${r*3} min total)`,
         amrap: `AMRAP ${wm} min`,
         chipper: `FOR TIME CHIPPER (Time Cap ${wm} min)`,
         tabata: `TABATA ${wm} min (20s Work / 10s Rest × ${n} moves)`
@@ -2261,6 +2267,7 @@ body {
         ft: `${r} RONDAS POR TIEMPO (Límite ${wm} min)`,
         emom: `EMOM ${wm} min (${n} ejercicios · ${sets} rondas)`,
         e2mom: `E2MOM × ${r} rondas (${r*2} min total)`,
+        e3mom: `E3MOM × ${r} rondas (${r*3} min total)`,
         amrap: `AMRAP ${wm} min`,
         chipper: `CHIPPER POR TIEMPO (Límite ${wm} min)`,
         tabata: `TABATA ${wm} min (20s / 10s × ${n} ejercicios)`
@@ -2269,6 +2276,7 @@ body {
         ft: `${r} ラウンド FOR TIME (上限 ${wm}分)`,
         emom: `EMOM ${wm}分 (${n}種目ローテ · 全${sets}セット)`,
         e2mom: `E2MOM × ${r}ラウンド (計${r*2}分)`,
+        e3mom: `E3MOM × ${r}ラウンド (計${r*3}分)`,
         amrap: `AMRAP ${wm}分`,
         chipper: `FOR TIME CHIPPER (上限 ${wm}分)`,
         tabata: `TABATA ${wm}分 (20秒運動 / 10秒休憩 × ${n}種目)`
@@ -2277,6 +2285,7 @@ body {
         ft: `${r} RUNDEN FOR TIME (Time Cap ${wm} Min)`,
         emom: `EMOM ${wm} Min (${n} Übungen · ${sets} Runden)`,
         e2mom: `E2MOM × ${r} Runden (${r*2} Min gesamt)`,
+        e3mom: `E3MOM × ${r} Runden (${r*3} Min gesamt)`,
         amrap: `AMRAP ${wm} Min`,
         chipper: `FOR TIME CHIPPER (Time Cap ${wm} Min)`,
         tabata: `TABATA ${wm} Min (20s / 10s × ${n} Übungen)`
@@ -2285,6 +2294,7 @@ body {
         ft: `${r} 轮 FOR TIME (限时 ${wm} 分钟)`,
         emom: `EMOM ${wm} 分钟 (${n} 个动作循环 · 共 ${sets} 轮)`,
         e2mom: `E2MOM × ${r} 轮 (共 ${r*2} 分钟)`,
+        e3mom: `E3MOM × ${r} 轮 (共 ${r*3} 分钟)`,
         amrap: `AMRAP ${wm} 分钟`,
         chipper: `FOR TIME CHIPPER (限时 ${wm} 分钟)`,
         tabata: `TABATA ${wm} 分钟 (20秒训练 / 10秒休息 × ${n} 动作)`
@@ -2304,6 +2314,7 @@ body {
         ft: '첫 라운드는 75~80% 페이스로 들어가서 마지막 라운드까지 끊지 않는 전략이 좋습니다.',
         emom: '매 분 정각 시작해 40~45초 안에 끝내고 15~20초 휴식을 확보하세요. 시간이 모자라면 렙을 2개씩 줄이세요.',
         e2mom: '2분마다 한 세트를 모두 수행하고 남은 시간은 온전히 회복합니다. (권장 휴식 30~45초)',
+        e3mom: '3분마다 한 세트를 끝까지 수행하고 남은 시간은 충분히 회복하세요. (권장 휴식 45~60초)',
         amrap: `${wm}분 동안 가능한 많은 라운드와 렙을 쌓아 보세요. 라운드마다 + 버튼으로 체크하면 편합니다.`,
         chipper: '위에서 아래로 한 번씩만 깎아 내려갑니다. 처음부터 8~12회 단위로 계획해서 끊어 가세요.',
         tabata: '각 동작을 20초 전력 수행 · 10초 휴식으로 4분씩(8라운드) 돌아갑니다.'
@@ -2313,6 +2324,7 @@ body {
         ft: 'Open round 1 at 75–80% pace so you can stay unbroken through the final round.',
         emom: 'Start at the top of each minute, finish in 40–45s, and rest 15–20s. Drop 2 reps if falling behind.',
         e2mom: 'Complete the full set every 2 minutes and recover fully with the remaining time (aim for 30–45s rest).',
+        e3mom: 'Complete the full set every 3 minutes and recover thoroughly in the remaining time (aim for 45–60s rest).',
         amrap: `Accumulate as many rounds and reps as possible in ${wm} min. Tap + in the Timer to track rounds.`,
         chipper: 'Work straight down once. Break big sets into smart chunks of 8–12 reps from the start.',
         tabata: 'Hit 20s all-out effort / 10s rest for 8 rounds (4 min) per movement.'
@@ -2322,6 +2334,7 @@ body {
         ft: 'Empieza la primera ronda al 75–80% para mantener ritmo sólido hasta el final.',
         emom: 'Inicia cada minuto, termina en 40–45s y descansa 15–20s. Baja 2 reps si vas justo.',
         e2mom: 'Completa el bloque cada 2 minutos y recupera en el tiempo sobrante (30–45s ideal).',
+        e3mom: 'Completa el bloque cada 3 minutos y recupera a fondo en el tiempo sobrante (45–60s ideal).',
         amrap: `Suma tantas rondas y reps como puedas en ${wm} min. Usa + en el Timer.`,
         chipper: 'Haz cada ejercicio una sola vez en orden. Divide en series de 8–12 reps.',
         tabata: '20s a tope / 10s descanso durante 8 rondas (4 min) por ejercicio.'
@@ -2331,6 +2344,7 @@ body {
         ft: '1ラウンド目は75〜80%で入り、最後まで崩れないペース配分がおすすめです。',
         emom: '毎分00秒に開始し40〜45秒で終えて15〜20秒休憩しましょう。きつい時は2回ずつ減らしてください。',
         e2mom: '2分ごとに1セット終え、残り時間をしっかり回復に充てます（目安30〜45秒休憩）。',
+        e3mom: '3分ごとに1セット終え、残り時間でしっかり回復します（目安45〜60秒休憩）。',
         amrap: `${wm}分間でできるだけ多くのラウンドと回数を積み上げましょう。タイマーの＋で管理できます。`,
         chipper: '上から下へ1回ずつ消化します。最初から8〜12回単位で小分けにすると安定します。',
         tabata: '各動作を20秒全力・10秒休憩で8ラウンド（4分）繰り返します。'
@@ -2340,6 +2354,7 @@ body {
         ft: 'Starte Runde 1 bei 75–80% Tempo, um bis zum Schluss konstant durchzuziehen.',
         emom: 'Jede Minute starten, in 40–45s beenden und 15–20s erholen. Bei Bedarf 2 Wdh. weniger.',
         e2mom: 'Alle 2 Minuten einen Satz absolvieren und die Restzeit aktiv erholen (30–45s Ziel).',
+        e3mom: 'Alle 3 Minuten einen Satz absolvieren und die Restzeit gründlich erholen (45–60s Ziel).',
         amrap: `Sammle so viele Runden wie möglich in ${wm} Min. Nutze + im Timer zum Zählen.`,
         chipper: 'Von oben nach unten einmal durcharbeiten. Früh in 8–12er-Sätze aufteilen.',
         tabata: '20s Vollgas / 10s Pause über 8 Runden (4 Min) pro Übung.'
@@ -2349,6 +2364,7 @@ body {
         ft: '第一轮用 75–80% 配速开局，确保后半程依然稳定不断组。',
         emom: '每分钟整点开始，40–45 秒内完成并留出 15–20 秒休息；跟不上可每组减 2 次。',
         e2mom: '每 2 分钟完成一整组，剩余时间充分恢复（建议休息 30–45 秒）。',
+        e3mom: '每 3 分钟完成一整组，剩余时间充分恢复（建议休息 45–60 秒）。',
         amrap: `在 ${wm} 分钟内尽可能完成更多轮数，可使用计时器 + 按钮计数。`,
         chipper: '按顺序从上到下单次完成。从一开始就按每组 8–12 次合理拆组。',
         tabata: '每个动作 20 秒全力训练 / 10 秒休息，循环 8 轮（4 分钟）。'
@@ -2607,8 +2623,8 @@ body {
         phase.textContent = state.timerRunning ? tr('amrapGo') : tr('standby');
       }
       sub.textContent = tr('remRd')(state.rounds);
-    } else if (m === 'emom' || m === 'e2mom') {
-      const block = m === 'emom' ? 60 : 120;
+    } else if (m === 'emom' || m === 'e2mom' || m === 'e3mom') {
+      const block = m === 'emom' ? 60 : (m === 'e2mom' ? 120 : 180);
       const inBlock = state.timerElapsed % block;
       const rem = block - inBlock;
       const curMin = Math.floor(state.timerElapsed / block) + 1;
@@ -2661,8 +2677,8 @@ body {
       syncTimerUI();
       return;
     }
-    if (state.timerMode === 'emom' || state.timerMode === 'e2mom') {
-      const block = state.timerMode === 'emom' ? 60 : 120;
+    if (state.timerMode === 'emom' || state.timerMode === 'e2mom' || state.timerMode === 'e3mom') {
+      const block = state.timerMode === 'emom' ? 60 : (state.timerMode === 'e2mom' ? 120 : 180);
       const rem = block - (state.timerElapsed % block);
       if (rem <= 3) beep(660, 90);
       if (state.timerElapsed % block === 0) beep(980, 220);
@@ -3067,13 +3083,5 @@ body {
   bindEvents();
 })();
 </script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
-</script>
-<script src="ads-config.js"></script>
 </body>
 </html>
