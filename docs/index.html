@@ -2067,6 +2067,7 @@ body {
     state.timerLimitSec = workMin * 60;
     saveCurrentWod();
     renderWod();
+    if (window.onWodGeneratedForAds) window.onWodGeneratedForAds();
     renderTimerWodPreview();
     syncTimerUI();
   }
@@ -2890,5 +2891,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script src="ads-config.js"></script>
 </body>
 </html>
