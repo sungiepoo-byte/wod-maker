@@ -2063,19 +2063,64 @@ body {
     let scale = 1.0;
     let useHyroxUnit = (style === 'hyrox' && fmt === 'for_time' && workMin >= 20);
     let guideText = '';
+    let repScheme = '';
 
     if (fmt === 'for_time') {
       if (style === 'hyrox') {
-        rounds = workMin >= 42 ? 4 : (workMin >= 26 ? 3 : 2);
-        scale = workMin >= 30 ? 0.9 : 0.7;
+        const hxOpts = workMin >= 42 ? [3, 4, 5] : (workMin >= 26 ? [2, 3, 4] : [2, 3]);
+        const prevKey = window._lastFtKey || '';
+        let pick = hxOpts[Math.floor(Math.random() * hxOpts.length)];
+        if (hxOpts.length > 1 && `HX-${pick}` === prevKey) {
+          pick = hxOpts[(hxOpts.indexOf(pick) + 1) % hxOpts.length];
+        }
+        window._lastFtKey = `HX-${pick}`;
+        rounds = pick;
+        scale = Math.max(0.55, Math.min(1.1, workMin / (rounds * 10)));
         structure = `${rounds} ROUNDS FOR TIME (Time Cap ${workMin}분)`;
         guideText = `라운드마다 일정한 심박(존3~4)을 유지하고, 전환 시간(Transition)을 15초 내로 줄여 보세요.`;
       } else {
-        rounds = workMin >= 32 ? 5 : (workMin >= 20 ? 4 : 3);
-        scale = (workMin / (rounds * 5.2));
-        scale = Math.max(0.65, Math.min(1.4, scale));
-        structure = `${rounds} ROUNDS FOR TIME (Time Cap ${workMin}분)`;
-        guideText = `첫 라운드는 75~80% 페이스로 들어가서 마지막 라운드까지 끊지 않는 전략이 좋습니다.`;
+        const templates = workMin <= 18
+          ? [
+              { key: 'R2', rounds: 2, scheme: '', scale: 1.35 },
+              { key: 'R4', rounds: 4, scheme: '', scale: 0.72 },
+              { key: 'R5', rounds: 5, scheme: '', scale: 0.62 },
+              { key: '21-15-9', rounds: 3, scheme: '21-15-9', scale: 0.85 },
+              { key: '15-12-9', rounds: 3, scheme: '15-12-9', scale: 0.75 },
+              { key: '10-8-6-4-2', rounds: 5, scheme: '10-8-6-4-2', scale: 0.55 },
+              { key: 'R3', rounds: 3, scheme: '', scale: 0.95 }
+            ]
+          : (workMin <= 30
+            ? [
+                { key: 'R2', rounds: 2, scheme: '', scale: 1.55 },
+                { key: 'R4', rounds: 4, scheme: '', scale: 0.95 },
+                { key: 'R5', rounds: 5, scheme: '', scale: 0.78 },
+                { key: '21-15-9', rounds: 3, scheme: '21-15-9', scale: 1.0 },
+                { key: '21-18-15-12-9', rounds: 5, scheme: '21-18-15-12-9', scale: 0.8 },
+                { key: '10-20-30-20-10', rounds: 5, scheme: '10-20-30-20-10', scale: 0.85 },
+                { key: '10-to-1', rounds: 10, scheme: '10-9-8-7-6-5-4-3-2-1', scale: 0.48 },
+                { key: 'R3', rounds: 3, scheme: '', scale: 1.2 }
+              ]
+            : [
+                { key: 'R4', rounds: 4, scheme: '', scale: 1.2 },
+                { key: 'R5', rounds: 5, scheme: '', scale: 0.98 },
+                { key: 'R6', rounds: 6, scheme: '', scale: 0.82 },
+                { key: '21-18-15-12-9', rounds: 5, scheme: '21-18-15-12-9', scale: 1.0 },
+                { key: '50-40-30-20-10', rounds: 5, scheme: '50-40-30-20-10', scale: 1.15 },
+                { key: '10-20-30-20-10', rounds: 5, scheme: '10-20-30-20-10', scale: 1.05 }
+              ]);
+        const prevKey = window._lastFtKey || '';
+        const choices = templates.filter(t => t.key !== prevKey);
+        const picked = choices[Math.floor(Math.random() * choices.length)] || templates[0];
+        window._lastFtKey = picked.key;
+        rounds = picked.rounds;
+        repScheme = picked.scheme;
+        scale = Math.max(0.45, Math.min(1.65, picked.scale));
+        structure = repScheme
+          ? `${repScheme} FOR TIME (Time Cap ${workMin}분)`
+          : `${rounds} ROUNDS FOR TIME (Time Cap ${workMin}분)`;
+        guideText = repScheme
+          ? `${repScheme} 래더 구조입니다. 가장 큰 라운드에서 무리하지 말고 호흡을 지켜 후반에 속도를 올리세요.`
+          : `첫 라운드는 75~80% 페이스로 들어가서 마지막 라운드까지 끊지 않는 전략이 좋습니다.`;
       }
     } else if (fmt === 'emom') {
       const em = Math.max(1, Math.min(10, Number(state.emomMin) || 1));
@@ -2143,6 +2188,7 @@ body {
       focus: state.focus,
       structure,
       rounds,
+      repScheme,
       estKcal,
       guideText,
       moves,
@@ -2378,6 +2424,9 @@ body {
       }
     };
     const pack = M[L] || M.en;
+    if (fmt === 'for_time' && w.repScheme) {
+      return `${w.repScheme} FOR TIME (Time Cap ${wm}${L === 'ko' ? '분' : ' min'})`;
+    }
     return fmt === 'for_time' ? pack.ft : (pack[fmt] || w.structure);
   }
 
@@ -2477,6 +2526,8 @@ body {
       const comboTxt = p.names.length ? `[${p.names.join(' · ')}]` : '오늘 동작';
       if (fmt === 'for_time' && w.style === 'hyrox') {
         base = `${rTxt ? rTxt + ' ' : ''}HYROX 페이스(${wm}분) — ${comboTxt} 사이 전환을 15초 내로 줄이고 일정한 심박(존3~4)으로 밀어붙이세요.`;
+      } else if (fmt === 'for_time' && w.repScheme) {
+        base = `${w.repScheme} 래더(${wm}분) — ${comboTxt} 순서로 진행해요. 볼륨이 큰 첫 구간에서 오버페이스를 피하고 라운드가 줄어들수록 속도를 올리세요.`;
       } else if (fmt === 'for_time') {
         base = `${rTxt ? rTxt + ' ' : ''}For Time(${wm}분) — ${comboTxt} 조합에서는 초반 라운드 오버페이스를 피하고 마지막 라운드까지 일정한 속도로 끊지 않는 게 핵심입니다.`;
       } else if (fmt === 'amrap') {
