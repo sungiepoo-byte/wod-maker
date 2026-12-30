@@ -2212,6 +2212,168 @@ body {
     wu.classList.toggle('alt-active', state.includeWarmup);
   }
 
+
+  function wodStructureText(w) {
+    const fmt = w.format;
+    const wm = w.workMin || w.duration;
+    const n = (w.moves && w.moves.length) || 3;
+    const r = w.rounds || (fmt === 'for_time' ? 4 : Math.max(3, Math.floor(wm / 2)));
+    const sets = Math.max(2, Math.floor(wm / n));
+    const L = state.lang;
+    const M = {
+      ko: {
+        ft: `${r} ROUNDS FOR TIME (Time Cap ${wm}분)`,
+        emom: `EMOM ${wm}분 (${n}개 순환 · 총 ${sets}세트)`,
+        e2mom: `E2MOM × ${r}라운드 (총 ${r*2}분)`,
+        amrap: `AMRAP ${wm}분`,
+        chipper: `FOR TIME CHIPPER (Time Cap ${wm}분)`,
+        tabata: `TABATA ${wm}분 (20초 운동 / 10초 휴식 × ${n}동작)`
+      },
+      en: {
+        ft: `${r} ROUNDS FOR TIME (Time Cap ${wm} min)`,
+        emom: `EMOM ${wm} min (${n} movements · ${sets} rounds)`,
+        e2mom: `E2MOM × ${r} rounds (${r*2} min total)`,
+        amrap: `AMRAP ${wm} min`,
+        chipper: `FOR TIME CHIPPER (Time Cap ${wm} min)`,
+        tabata: `TABATA ${wm} min (20s Work / 10s Rest × ${n} moves)`
+      },
+      es: {
+        ft: `${r} RONDAS POR TIEMPO (Límite ${wm} min)`,
+        emom: `EMOM ${wm} min (${n} ejercicios · ${sets} rondas)`,
+        e2mom: `E2MOM × ${r} rondas (${r*2} min total)`,
+        amrap: `AMRAP ${wm} min`,
+        chipper: `CHIPPER POR TIEMPO (Límite ${wm} min)`,
+        tabata: `TABATA ${wm} min (20s / 10s × ${n} ejercicios)`
+      },
+      ja: {
+        ft: `${r} ラウンド FOR TIME (上限 ${wm}分)`,
+        emom: `EMOM ${wm}分 (${n}種目ローテ · 全${sets}セット)`,
+        e2mom: `E2MOM × ${r}ラウンド (計${r*2}分)`,
+        amrap: `AMRAP ${wm}分`,
+        chipper: `FOR TIME CHIPPER (上限 ${wm}分)`,
+        tabata: `TABATA ${wm}分 (20秒運動 / 10秒休憩 × ${n}種目)`
+      },
+      de: {
+        ft: `${r} RUNDEN FOR TIME (Time Cap ${wm} Min)`,
+        emom: `EMOM ${wm} Min (${n} Übungen · ${sets} Runden)`,
+        e2mom: `E2MOM × ${r} Runden (${r*2} Min gesamt)`,
+        amrap: `AMRAP ${wm} Min`,
+        chipper: `FOR TIME CHIPPER (Time Cap ${wm} Min)`,
+        tabata: `TABATA ${wm} Min (20s / 10s × ${n} Übungen)`
+      },
+      zh: {
+        ft: `${r} 轮 FOR TIME (限时 ${wm} 分钟)`,
+        emom: `EMOM ${wm} 分钟 (${n} 个动作循环 · 共 ${sets} 轮)`,
+        e2mom: `E2MOM × ${r} 轮 (共 ${r*2} 分钟)`,
+        amrap: `AMRAP ${wm} 分钟`,
+        chipper: `FOR TIME CHIPPER (限时 ${wm} 分钟)`,
+        tabata: `TABATA ${wm} 分钟 (20秒训练 / 10秒休息 × ${n} 动作)`
+      }
+    };
+    const pack = M[L] || M.en;
+    return fmt === 'for_time' ? pack.ft : (pack[fmt] || w.structure);
+  }
+
+  function wodGuideText(w) {
+    const fmt = w.format;
+    const wm = w.workMin || w.duration;
+    const L = state.lang;
+    const G = {
+      ko: {
+        ft_hx: '라운드마다 일정한 심박(존3~4)을 유지하고, 전환 시간(Transition)을 15초 내로 줄여 보세요.',
+        ft: '첫 라운드는 75~80% 페이스로 들어가서 마지막 라운드까지 끊지 않는 전략이 좋습니다.',
+        emom: '매 분 정각 시작해 40~45초 안에 끝내고 15~20초 휴식을 확보하세요. 시간이 모자라면 렙을 2개씩 줄이세요.',
+        e2mom: '2분마다 한 세트를 모두 수행하고 남은 시간은 온전히 회복합니다. (권장 휴식 30~45초)',
+        amrap: `${wm}분 동안 가능한 많은 라운드와 렙을 쌓아 보세요. 라운드마다 + 버튼으로 체크하면 편합니다.`,
+        chipper: '위에서 아래로 한 번씩만 깎아 내려갑니다. 처음부터 8~12회 단위로 계획해서 끊어 가세요.',
+        tabata: '각 동작을 20초 전력 수행 · 10초 휴식으로 4분씩(8라운드) 돌아갑니다.'
+      },
+      en: {
+        ft_hx: 'Hold steady Zone 3–4 heart rate per round and keep transitions under 15 seconds.',
+        ft: 'Open round 1 at 75–80% pace so you can stay unbroken through the final round.',
+        emom: 'Start at the top of each minute, finish in 40–45s, and rest 15–20s. Drop 2 reps if falling behind.',
+        e2mom: 'Complete the full set every 2 minutes and recover fully with the remaining time (aim for 30–45s rest).',
+        amrap: `Accumulate as many rounds and reps as possible in ${wm} min. Tap + in the Timer to track rounds.`,
+        chipper: 'Work straight down once. Break big sets into smart chunks of 8–12 reps from the start.',
+        tabata: 'Hit 20s all-out effort / 10s rest for 8 rounds (4 min) per movement.'
+      },
+      es: {
+        ft_hx: 'Mantén ritmo constante (Zona 3–4) y reduce las transiciones a menos de 15 segundos.',
+        ft: 'Empieza la primera ronda al 75–80% para mantener ritmo sólido hasta el final.',
+        emom: 'Inicia cada minuto, termina en 40–45s y descansa 15–20s. Baja 2 reps si vas justo.',
+        e2mom: 'Completa el bloque cada 2 minutos y recupera en el tiempo sobrante (30–45s ideal).',
+        amrap: `Suma tantas rondas y reps como puedas en ${wm} min. Usa + en el Timer.`,
+        chipper: 'Haz cada ejercicio una sola vez en orden. Divide en series de 8–12 reps.',
+        tabata: '20s a tope / 10s descanso durante 8 rondas (4 min) por ejercicio.'
+      },
+      ja: {
+        ft_hx: '各ラウンドでゾーン3〜4の一定ペースを維持し、種目間の移動を15秒以内に抑えましょう。',
+        ft: '1ラウンド目は75〜80%で入り、最後まで崩れないペース配分がおすすめです。',
+        emom: '毎分00秒に開始し40〜45秒で終えて15〜20秒休憩しましょう。きつい時は2回ずつ減らしてください。',
+        e2mom: '2分ごとに1セット終え、残り時間をしっかり回復に充てます（目安30〜45秒休憩）。',
+        amrap: `${wm}分間でできるだけ多くのラウンドと回数を積み上げましょう。タイマーの＋で管理できます。`,
+        chipper: '上から下へ1回ずつ消化します。最初から8〜12回単位で小分けにすると安定します。',
+        tabata: '各動作を20秒全力・10秒休憩で8ラウンド（4分）繰り返します。'
+      },
+      de: {
+        ft_hx: 'Halte eine konstante Herzfrequenz (Zone 3–4) und halte Wechsel unter 15 Sekunden.',
+        ft: 'Starte Runde 1 bei 75–80% Tempo, um bis zum Schluss konstant durchzuziehen.',
+        emom: 'Jede Minute starten, in 40–45s beenden und 15–20s erholen. Bei Bedarf 2 Wdh. weniger.',
+        e2mom: 'Alle 2 Minuten einen Satz absolvieren und die Restzeit aktiv erholen (30–45s Ziel).',
+        amrap: `Sammle so viele Runden wie möglich in ${wm} Min. Nutze + im Timer zum Zählen.`,
+        chipper: 'Von oben nach unten einmal durcharbeiten. Früh in 8–12er-Sätze aufteilen.',
+        tabata: '20s Vollgas / 10s Pause über 8 Runden (4 Min) pro Übung.'
+      },
+      zh: {
+        ft_hx: '每轮保持稳定的 3–4 区心率，将换项过渡控制在 15 秒以内。',
+        ft: '第一轮用 75–80% 配速开局，确保后半程依然稳定不断组。',
+        emom: '每分钟整点开始，40–45 秒内完成并留出 15–20 秒休息；跟不上可每组减 2 次。',
+        e2mom: '每 2 分钟完成一整组，剩余时间充分恢复（建议休息 30–45 秒）。',
+        amrap: `在 ${wm} 分钟内尽可能完成更多轮数，可使用计时器 + 按钮计数。`,
+        chipper: '按顺序从上到下单次完成。从一开始就按每组 8–12 次合理拆组。',
+        tabata: '每个动作 20 秒全力训练 / 10 秒休息，循环 8 轮（4 分钟）。'
+      }
+    };
+    const pack = G[L] || G.en;
+    if (fmt === 'for_time' && w.style === 'hyrox') return pack.ft_hx;
+    if (fmt === 'for_time') return pack.ft;
+    return pack[fmt] || w.guideText || '';
+  }
+
+  function wodWarmupLines(w) {
+    if (!w.warmup || !w.warmup.length) return [];
+    const diff = Math.max(4, (w.duration || 30) - (w.workMin || 24));
+    const wu = Math.round(diff * 0.6);
+    const m1 = Math.max(2, Math.floor(wu / 2));
+    const m2 = Math.max(2, Math.ceil(wu / 2));
+    const L = state.lang;
+    const W = {
+      ko: [`관절 가동성 ${m1}분 (어깨 서클 · 힙 90/90 · 발목)`, `심박 올리기 ${m2}분 (가벼운 조깅/점핑잭 + 오늘 메인 동작 가볍게 5~8회씩)`],
+      en: [`Mobility ${m1} min (arm circles · 90/90 hips · ankles)`, `Primer ${m2} min (light jog / jumping jacks + 5–8 easy reps of today's movements)`],
+      es: [`Movilidad ${m1} min (hombros · cadera 90/90 · tobillos)`, `Activación ${m2} min (trote suave / jumping jacks + 5–8 reps suaves)`],
+      ja: [`可動域 ${m1}分 (肩回し・股関節90/90・足首)`, `心拍アップ ${m2}分 (軽いジョグ/ジャンピングジャック + メイン動作5〜8回)`],
+      de: [`Mobility ${m1} Min (Schulterkreisen · 90/90 Hüfte · Sprunggelenke)`, `Aktivierung ${m2} Min (lockeres Joggen / Jumping Jacks + 5–8 lockere Wdh.)`],
+      zh: [`关节活动 ${m1} 分钟 (绕肩 · 90/90 髋关节 · 脚踝)`, `心率激活 ${m2} 分钟 (慢跑/开合跳 + 今日主动作轻松热身 5–8 次)`]
+    };
+    return W[L] || W.en;
+  }
+
+  function wodCooldownLines(w) {
+    if (!w.cooldown || !w.cooldown.length) return [];
+    const diff = Math.max(4, (w.duration || 30) - (w.workMin || 24));
+    const cd = Math.max(2, diff - Math.round(diff * 0.6));
+    const L = state.lang;
+    const C = {
+      ko: [`호흡 진정 ${cd}분 (걷기 · 가슴/둔근/햄스트링 스트레칭 30초씩)`],
+      en: [`Recovery ${cd} min (easy walk · 30s chest / glute / hamstring stretches)`],
+      es: [`Recuperación ${cd} min (caminata suave · estiramientos 30s pecho / glúteos / isquios)`],
+      ja: [`整理運動 ${cd}分 (ウォーキング・胸/お尻/ハムストリング各30秒ストレッチ)`],
+      de: [`Cool-down ${cd} Min (lockeres Gehen · je 30s Brust / Gesäß / Beinbeuger dehnen)`],
+      zh: [`放松恢复 ${cd} 分钟 (慢走 · 胸部/臀部/腘绳肌各拉伸 30 秒)`]
+    };
+    return C[L] || C.en;
+  }
+
   function renderWod() {
     const out = document.getElementById('wodOutput');
     const w = state.currentWod;
@@ -2238,13 +2400,13 @@ body {
     const wuHtml = (w.warmup && w.warmup.length) ? `
       <div class="wod-block">
         <div class="block-head"><h3 class="block-title">${tr('wuTitle')}</h3></div>
-        <ul class="plain-list">${w.warmup.map(t => `<li>${t}</li>`).join('')}</ul>
+        <ul class="plain-list">${wodWarmupLines(w).map(t => `<li>${t}</li>`).join('')}</ul>
       </div>` : '';
 
     const cdHtml = (w.cooldown && w.cooldown.length) ? `
       <div class="wod-block">
         <div class="block-head"><h3 class="block-title">${tr('cdTitle')}</h3></div>
-        <ul class="plain-list">${w.cooldown.map(t => `<li>${t}</li>`).join('')}</ul>
+        <ul class="plain-list">${wodCooldownLines(w).map(t => `<li>${t}</li>`).join('')}</ul>
       </div>` : '';
 
     out.innerHTML = `
@@ -2256,7 +2418,7 @@ body {
             <span class="badge">${levelLabel()}</span>
           </div>
           <h2 class="wod-name">${w.title}</h2>
-          <div class="wod-structure">${w.structure}</div>
+          <div class="wod-structure">${wodStructureText(w)}</div>
           <div class="wod-stats">
             <div class="stat-box"><div class="stat-val">${w.duration}m</div><div class="stat-lbl">${tr('totalMin')}</div></div>
             <div class="stat-box"><div class="stat-val">${w.workMin}m</div><div class="stat-lbl">${tr('workMin')}</div></div>
@@ -2270,7 +2432,7 @@ body {
             <span class="panel-note">${tr('swapHint')}</span>
           </div>
           <div class="move-list">${movesHtml}</div>
-          <div class="panel-note" style="margin-top:10px;color:var(--text-dim);">💡 ${w.guideText}</div>
+          <div class="panel-note" style="margin-top:10px;color:var(--text-dim);">💡 ${wodGuideText(w)}</div>
         </div>
         ${cdHtml}
         <div class="wod-actions">
@@ -2302,7 +2464,7 @@ body {
         <h3 class="panel-title">${w.title}</h3>
         <span class="badge cyan">${formatLabel(w.format)}</span>
       </div>
-      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--yellow);margin-bottom:8px;">${w.structure}</div>
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--yellow);margin-bottom:8px;">${wodStructureText(w)}</div>
       <div class="move-list">
         ${w.moves.map(m => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;">
           <span>${moveText(m).name}</span>
