@@ -3673,6 +3673,9 @@ body {
           duration: state.duration || 20,
           workMin: state.duration || 20,
           level: state.level || 'rx',
+          note: L === 'ko'
+            ? 'moves[].name에는 절대 맨몸·바벨·덤벨·박스·풀업바 같은 기구 이름만 쓰지 말고, 반드시 바벨 쓰러스터·덤벨 스내치·버피 박스 점프 오버·풀업·토투바·케틀벨 스윙·월볼 샷 같은 구체적인 실제 운동 동작 이름을 쓰세요.'
+            : 'NEVER use bare equipment words (Barbell, Dumbbell, Bodyweight, Box, Pull-up Bar) in moves[].name. Always output specific exercise names (e.g., Barbell Thrusters, DB Snatch, Burpee Box Jump Over, Pull-Ups, Toes-to-Bar, KB Swings, Wall Ball Shots).',
           equipment: equip.length ? equip : (L === 'ko' ? ['맨몸', '바벨', '로잉 머신', '덤벨'] : ['Bodyweight', 'Barbell', 'Rowing Machine', 'Dumbbells'])
         }
       });
@@ -3689,7 +3692,25 @@ body {
         wObj.style = state.style || wObj.style || 'crossfit';
         wObj.rounds = Number(r.rounds) || wObj.rounds || 3;
         wObj.repScheme = r.repScheme || '';
-        wObj.moves = r.moves.map(m => ({ name: m.name, qty: String(m.qty || ''), unit: m.unit || '', note: m.note || '' }));
+        const bareMapKo = {
+          '맨몸': '버피 (Burpee)', '바벨': '바벨 쓰러스터 (Thruster)', '바벨 · 원판': '바벨 쓰러스터 (Thruster)',
+          '덤벨': '덤벨 스내치 (DB Snatch)', '케틀벨': '케틀벨 스윙 (KB Swing)', '플라이오박스': '박스 점프 오버 (Box Jump Over)',
+          '박스': '박스 점프 오버 (Box Jump Over)', '풀업바': '풀업 (Pull-Up)', '풀업바 / 리그': '풀업 (Pull-Up)',
+          '월볼': '월볼 샷 (Wall Ball)', '월볼 / 메디신볼': '월볼 샷 (Wall Ball)', '로잉 머신': '로잉 (Row)',
+          '로잉머신': '로잉 (Row)', '스키에르그': '스키에르그 (SkiErg)', '줄넘기': '더블언더 (Double-Unders)'
+        };
+        const bareMapEn = {
+          'Bodyweight': 'Burpees', 'Barbell': 'Barbell Thrusters', 'Dumbbells': 'DB Snatch',
+          'Dumbbell': 'DB Snatch', 'Kettlebell': 'KB Swings', 'Box': 'Box Jump Overs',
+          'Plyo Box': 'Box Jump Overs', 'Pull-Up Bar': 'Pull-Ups', 'Pull-up Bar': 'Pull-Ups',
+          'Wall Ball': 'Wall Ball Shots', 'Rowing Machine': 'Row', 'Rower': 'Row'
+        };
+        wObj.moves = r.moves.map(m => {
+          let nm = String(m.name || '').trim();
+          if (L === 'ko' && bareMapKo[nm]) nm = bareMapKo[nm];
+          else if (L !== 'ko' && bareMapEn[nm]) nm = bareMapEn[nm];
+          return { name: nm, qty: String(m.qty || ''), unit: m.unit || '', note: m.note || '' };
+        });
         wObj.aiLang = L;
         wObj.aiCoachTip = r.coachTip || '';
         wObj.aiWarmup = Array.isArray(r.warmup) ? r.warmup : [];
