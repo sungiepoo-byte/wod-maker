@@ -3352,76 +3352,134 @@ body {
     ctx.strokeStyle = 'rgba(245, 197, 24, 0.65)';
     ctx.lineWidth = 3;
     const tagTxt = tr('storyTag') || "TODAY'S WOD";
+    ctx.font = '800 30px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    const tagW = Math.min(540, Math.max(300, ctx.measureText(tagTxt).width + 72));
     ctx.beginPath();
-    ctx.roundRect(84, 210, 480, 68, 34);
+    ctx.roundRect(84, 210, tagW, 68, 34);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#F5C518';
-    ctx.font = '800 30px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.fillText(tagTxt, 118, 255);
 
+    const lvlRaw = (state.level || 'rx').toLowerCase();
+    const lvlTxt = lvlRaw === 'rx' ? "🔥 Rx'd" : (lvlRaw === 'intermediate' || lvlRaw === 'int' ? '⚡ INTERMEDIATE' : '🌱 BEGINNER');
+    const lvlColor = lvlRaw === 'rx' ? '#FF6B4A' : (lvlRaw === 'intermediate' || lvlRaw === 'int' ? '#58D5FF' : '#7EE081');
+    const lvlBg = lvlRaw === 'rx' ? 'rgba(255, 107, 74, 0.16)' : (lvlRaw === 'intermediate' || lvlRaw === 'int' ? 'rgba(88, 213, 255, 0.15)' : 'rgba(126, 224, 129, 0.15)');
+    const lvlW = Math.max(200, ctx.measureText(lvlTxt).width + 64);
+    const lvlX = 84 + tagW + 20;
+    ctx.fillStyle = lvlBg;
+    ctx.strokeStyle = lvlColor;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(lvlX, 210, lvlW, 68, 34);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = lvlColor;
+    ctx.fillText(lvlTxt, lvlX + 32, 255);
+
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '900 84px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.fillText((w ? w.title : 'CUSTOM WOD').slice(0, 20), 84, 410);
+    ctx.font = '900 80px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText((w ? w.title : 'CUSTOM WOD').slice(0, 20), 84, 392);
 
     ctx.fillStyle = '#F5C518';
-    ctx.font = '800 40px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.fillText((w ? wodStructureText(w) : 'FREESTYLE').slice(0, 40), 84, 485);
+    ctx.font = '800 38px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText((w ? wodStructureText(w) : 'FREESTYLE').slice(0, 42), 84, 462);
 
     const stats = [
       { k: (w ? formatLabel(w.format) : 'FREE').toUpperCase(), sub: 'FORMAT' },
-      { k: w ? `${w.duration}m` : '--', sub: 'TIME' },
-      { k: customScore || (w && w.estKcal != null ? `~${w.estKcal}` : 'DONE'), sub: customScore ? 'SCORE' : 'EST. KCAL' }
+      { k: w ? `${w.duration}m` : '--', sub: 'TIME CAP' },
+      { k: customScore || (w && w.estKcal != null ? `~${w.estKcal}` : 'DONE'), sub: customScore ? 'SCORE' : 'EST. KCAL' },
+      { k: lvlRaw === 'rx' ? "Rx'd" : levelLabel(), sub: 'LEVEL' }
     ];
     stats.forEach((st, i) => {
-      const x = 84 + i * 310;
+      const x = 84 + i * 234;
       ctx.fillStyle = '#181C24';
-      ctx.strokeStyle = '#2B313E';
+      ctx.strokeStyle = i === 3 ? lvlColor : '#2B313E';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(x, 540, 286, 154, 24);
+      ctx.roundRect(x, 514, 214, 146, 22);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = i === 2 && customScore ? '#F5C518' : '#FFFFFF';
-      ctx.font = '900 42px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-      ctx.fillText(String(st.k).slice(0, 10), x + 28, 618);
+      ctx.fillStyle = (i === 2 && customScore) ? '#F5C518' : (i === 3 ? lvlColor : '#FFFFFF');
+      ctx.font = '900 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText(String(st.k).slice(0, 9), x + 20, 588);
       ctx.fillStyle = '#8C96A7';
-      ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-      ctx.fillText(st.sub, x + 28, 662);
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText(st.sub, x + 20, 632);
     });
 
     ctx.strokeStyle = '#2B313E';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(84, 750);
-    ctx.lineTo(996, 750);
+    ctx.moveTo(84, 704);
+    ctx.lineTo(996, 704);
     ctx.stroke();
 
     ctx.fillStyle = '#8C96A7';
-    ctx.font = '800 28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.fillText('WORKOUT BREAKDOWN', 84, 818);
+    ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('WORKOUT BREAKDOWN', 84, 762);
 
-    const moves = w ? w.moves.slice(0, 7) : [];
+    const moves = w ? w.moves.slice(0, 5) : [];
     moves.forEach((m, idx) => {
-      const y = 890 + idx * 116;
+      const y = 804 + idx * 124;
       const mt = moveText(m);
       ctx.fillStyle = '#151820';
+      ctx.strokeStyle = '#242A36';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(84, y - 48, 912, 92, 18);
+      ctx.roundRect(84, y, 912, 108, 18);
       ctx.fill();
+      ctx.stroke();
       ctx.fillStyle = '#F5C518';
       ctx.beginPath();
-      ctx.roundRect(84, y - 48, 10, 92, 6);
+      ctx.roundRect(84, y, 10, 108, 6);
       ctx.fill();
       ctx.fillStyle = '#F5C518';
-      ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       const doseStr = `${m.qty != null ? m.qty : ''}${mt.unit || ''}`;
-      ctx.fillText(doseStr, 120, y + 8);
-      ctx.fillStyle = '#F4F5F7';
-      ctx.font = '700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-      const nameX = 120 + Math.min(260, ctx.measureText(doseStr).width + 32);
-      ctx.fillText(mt.name.slice(0, 28), nameX, y + 8);
+      ctx.fillText(doseStr, 118, y + 48);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      const nameX = 118 + Math.min(250, ctx.measureText(doseStr).width + 28);
+      ctx.fillText(mt.name.slice(0, 26), nameX, y + 48);
+      const metaStr = [mt.sub, mt.note].filter(Boolean).join(' · ');
+      if (metaStr) {
+        ctx.fillStyle = '#9BA3B4';
+        ctx.font = '600 23px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText(metaStr.slice(0, 50), 118, y + 86);
+      }
     });
+
+    const coachY = Math.max(1430, 804 + moves.length * 124 + 18);
+    if (w && coachY < 1630) {
+      const rawTip = (typeof wodGuideText === 'function' ? wodGuideText(w) : '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (rawTip) {
+        ctx.fillStyle = 'rgba(245, 197, 24, 0.08)';
+        ctx.strokeStyle = 'rgba(245, 197, 24, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(84, coachY, 912, 192, 22);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#F5C518';
+        ctx.font = '800 25px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillText('💡 COACH STRATEGY', 118, coachY + 46);
+        ctx.fillStyle = '#E5E8EE';
+        ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const lines = [];
+        let cur = '';
+        for (const ch of rawTip.slice(0, 145)) {
+          if (ctx.measureText(cur + ch).width > 840) { lines.push(cur); cur = ch; if (lines.length === 3) break; }
+          else cur += ch;
+        }
+        if (cur && lines.length < 3) lines.push(cur);
+        lines.forEach((ln, li) => ctx.fillText(ln + (li === 2 && rawTip.length > 120 ? '…' : ''), 118, coachY + 90 + li * 38));
+      }
+    }
+
+    ctx.fillStyle = '#8C96A7';
+    ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText(`#오운완  #크로스핏  #${lvlRaw === 'rx' ? 'Rxd' : 'Scaled'}  #WODMAKER`, 84, 1692);
 
     ctx.fillStyle = '#181C24';
     ctx.beginPath();
