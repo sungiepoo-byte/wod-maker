@@ -2777,7 +2777,7 @@ body {
           <div class="move-list">${movesHtml}</div>
           <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.38);color:var(--text);font-size:13.5px;line-height:1.5;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-              <strong style="color:var(--yellow);">💡 COACH TIP · 진행 가이드 ${w.aiLive ? '<span style="font-size:11px;background:rgba(245,197,24,0.2);padding:2px 6px;border-radius:999px;margin-left:4px;">🤖 AI LIVE</span>' : ''}</strong>
+              <strong style="color:var(--yellow);">💡 COACH TIP · 전체 전략 분석 ${w.aiLive ? '<span style="font-size:11px;background:rgba(245,197,24,0.2);padding:2px 6px;border-radius:999px;margin-left:4px;">🤖 AI LIVE</span>' : (w.aiLoading ? '<span style="font-size:11px;color:#7ce4ff;margin-left:4px;">⏳ 실시간 분석 중…</span>' : '')}</strong>
               <span style="font-size:11.5px;color:#b8bec9;">${(() => { const st = Number(localStorage.getItem('wod_ai_trial_started_at') || 0); if (!st) return '1개월 무료 체험'; const left = Math.max(0, 30 - Math.floor((Date.now() - st) / 86400000)); return left > 0 ? '무료 체험 D-' + left : '무료 기간 종료 · 월 1,000원 예정'; })()}</span>
             </div>
             ${wodGuideText(w)}
@@ -2794,7 +2794,10 @@ body {
     `;
 
     out.querySelectorAll('.swap-btn').forEach(b => {
-      b.addEventListener('click', () => swapMove(Number(b.dataset.swap)));
+      b.addEventListener('click', () => {
+        swapMove(Number(b.dataset.swap));
+        if (typeof runWodAiCoachQuiet === 'function') runWodAiCoachQuiet(state.currentWod);
+      });
     });
     document.getElementById('wodRegenBtn').addEventListener('click', () => {
       generateWod();
@@ -3666,6 +3669,9 @@ body {
   async function runWodAiCoachQuiet(wodObj) {
     if (!wodObj || !wodObj.moves || !wodObj.moves.length) return;
     if (wodTrialDaysLeft() <= 0) return;
+    if (wodObj.aiLoading) return;
+    wodObj.aiLoading = true;
+    renderWod();
     try {
       const data = await fetchWodProxyWithRetry({
         task: 'wod_coach',
@@ -3675,9 +3681,11 @@ body {
           workMin: wodObj.workMin || wodObj.duration,
           rounds: wodObj.rounds,
           repScheme: wodObj.repScheme || '',
+          focus: '개별 동작 자세 팁 대신, 오늘 프로그램 전체 흐름(초·중·후반 페이싱, 동작 전환 시 심박/그립/하체 피로 누적 병목 구간, 세트 분할 및 목표 타임캡 완주 전략)을 크로스핏 코치가 브리핑하듯 3~4문장으로 종합 분석해 주세요.',
           moves: wodObj.moves.map(m => `${m.name} (${m.qty || ''}${m.unit || ''})`)
         }
       });
+      if (state.currentWod === wodObj) wodObj.aiLoading = false;
       if (data && data.ok && data.result && state.currentWod === wodObj) {
         wodCommitAiTrial();
         if (data.result.coachTip) wodObj.aiCoachTip = data.result.coachTip;
@@ -3685,9 +3693,14 @@ body {
         if (Array.isArray(data.result.cooldown) && data.result.cooldown.length) { wodObj.aiCooldown = data.result.cooldown; wodObj.cooldown = data.result.cooldown; }
         wodObj.aiLive = true;
         saveCurrentWod();
-        renderWod();
       }
-    } catch (_) {}
+    } catch (_) {
+      if (state.currentWod === wodObj) wodObj.aiLoading = false;
+    }
+    if (state.currentWod === wodObj) renderWod();
+  }
+  if (state.currentWod && !state.currentWod.aiLive) {
+    setTimeout(() => runWodAiCoachQuiet(state.currentWod), 300);
   }
   document.addEventListener('click', ev => {
     if (ev.target && ev.target.id === 'aiAnalyzeCoachBtn') runWodAiCoach(state.currentWod, ev.target);
