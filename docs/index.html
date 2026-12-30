@@ -2230,6 +2230,10 @@ body {
     renderWod();
     renderTimerWodPreview();
     syncTimerUI();
+    clearTimeout(window._wodAutoAiTimer);
+    window._wodAutoAiTimer = setTimeout(() => {
+      if (typeof runWodAiCoachQuiet === 'function' && state.currentWod) runWodAiCoachQuiet(state.currentWod);
+    }, 350);
   }
 
   function swapMove(idx) {
@@ -2562,41 +2566,27 @@ body {
       } else if (fmt === 'chipper') {
         base = `Chipper(${wm}분) — ${comboTxt}를 위에서 아래로 한 번씩 깎아 내려갑니다. 처음부터 8~12회 단위로 계획해서 끊어 가세요.`;
       }
-      if (p.rowErgNames.length) {
-        tips.push(`${p.rowErgNames.join(' · ')}: 팔로 당기기보다 하체로 먼저 밀고, 돌아올 때 호흡을 길게 고르세요.`);
-      }
-      if (p.gymPullNames.length) {
-        tips.push(`${p.gymPullNames.join(' · ')}: 광배로 견갑을 먼저 눌러 주고, 자세·리듬이 무너지기 전에 세트를 짧게 끊으세요.`);
-      }
       if (p.gymPullNames.length && (p.carryNames.length || p.hingeNames.length)) {
-        const gripGroup = [...p.gymPullNames, ...p.carryNames, ...p.hingeNames].join(' · ');
-        tips.push(`악력 관리([${gripGroup}]): 초중반부터 세트를 미리 끊고 전환 때 손목을 털어 주세요.`);
+        tips.push(`피로 병목: 전완·그립 피로가 후반으로 누적되는 구성이에요. 첫 세트부터 여유 있게 끊어 전환을 살리세요.`);
+      } else if (p.rowErgNames.length && p.cardioNames.length) {
+        tips.push(`심박 전략: 유산소 구간 전환 시 심박이 급상승하지 않도록 초반 1/3은 80% 페이스로 눌러 주세요.`);
+      } else if (p.compoundNames.length) {
+        tips.push(`호흡·페이스: 복합 동작이 심박을 가장 크게 올리는 구간이니 휴식을 짧게, 세트를 일정하게 유지하세요.`);
+      } else {
+        tips.push(`전환 전략: 동작 사이 쉬는 시간을 10~15초 이내로 고정하면 전체 기록이 가장 안정적으로 나옵니다.`);
       }
-      if (p.compoundNames.length) {
-        tips.push(`${p.compoundNames.join(' · ')}: 앉았다 일어설 때 숨을 강하게 내쉬며 하체 반동으로 상체 힘을 아끼세요.`);
-      } else if (p.pushNames.length) {
-        tips.push(`${p.pushNames.join(' · ')}: 어깨·삼두 펌핑을 막기 위해 실패 지점 2~3회 전에 짧게 쉬어 가세요.`);
-      }
-      if (p.hingeNames.length) {
-        tips.push(`${p.hingeNames.join(' · ')}: 허리가 말리지 않게 복압을 먼저 잠그고 엉덩이 힌지에 집중하세요.`);
-      }
-      if (p.cardioNames.length) {
-        tips.push(`${p.cardioNames.join(' · ')}: 전력 질주 대신 전환 직후 바로 다음 동작을 시작할 수 있는 페이스(~80%)로 유지하세요.`);
-      }
-      if (p.coreNames.length) {
-        tips.push(`${p.coreNames.join(' · ')}: 허리 아치가 뜨지 않게 갈비뼈를 골반 쪽으로 말아 코어 긴장을 유지하세요.`);
-      }
+      tips.push(`마무리 목표: 마지막 ${Math.max(2, Math.round(wm * 0.2))}분에 스퍼트를 낼 수 있는 여력을 남겨 두고 진입하세요.`);
     } else {
-      if (p.names.length >= 2) tips.push(`Today's WOD: [${p.names.join(' · ')}].`);
-      if (p.rowErgNames.length) tips.push(`${p.rowErgNames.join(' · ')}: drive with your legs first and exhale smoothly on the recovery.`);
-      if (p.gymPullNames.length) tips.push(`${p.gymPullNames.join(' · ')}: initiate through the lats and break sets before form slips.`);
       if (p.gymPullNames.length && (p.carryNames.length || p.hingeNames.length)) {
-        tips.push(`Grip management: break sets early and shake out forearms between transitions.`);
+        tips.push(`Fatigue bottleneck: grip accumulates across movements—break sets early to keep transitions crisp.`);
+      } else if (p.rowErgNames.length && p.cardioNames.length) {
+        tips.push(`Heart-rate strategy: hold ~80% effort through the first third so transitions stay controlled.`);
+      } else if (p.compoundNames.length) {
+        tips.push(`Pacing cue: treat the compound work as your anchor—short, repeatable rests beat redlining early.`);
+      } else {
+        tips.push(`Transition strategy: cap rests at 10–15s between stations for the cleanest overall time.`);
       }
-      if (p.compoundNames.length) tips.push(`${p.compoundNames.join(' · ')}: exhale strongly driving out of the squat to spare your shoulders.`);
-      else if (p.pushNames.length) tips.push(`${p.pushNames.join(' · ')}: stop 2–3 reps shy of failure to avoid hitting a wall.`);
-      if (p.hingeNames.length) tips.push(`${p.hingeNames.join(' · ')}: brace your core first and hinge from the hips with a neutral spine.`);
-      if (p.cardioNames.length) tips.push(`${p.cardioNames.join(' · ')}: pace at ~80% so you can transition smoothly right into the next movement.`);
+      tips.push(`Finish strong: save a gear for the final ${Math.max(2, Math.round(wm * 0.2))} minutes.`);
       if (p.coreNames.length) tips.push(`${p.coreNames.join(' · ')}: keep ribs down and pelvis tucked to keep load in the abs.`);
     }
     return [base, ...tips].filter(Boolean).join('<br>');
