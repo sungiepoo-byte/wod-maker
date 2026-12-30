@@ -3005,10 +3005,11 @@ body {
       ctx.fill();
       ctx.fillStyle = '#F5C518';
       ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-      ctx.fillText(`${m.dose}`, 120, y + 8);
+      const doseStr = `${m.qty != null ? m.qty : ''}${mt.unit || ''}`;
+      ctx.fillText(doseStr, 120, y + 8);
       ctx.fillStyle = '#F4F5F7';
       ctx.font = '700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-      const nameX = 120 + Math.min(260, ctx.measureText(String(m.dose)).width + 32);
+      const nameX = 120 + Math.min(260, ctx.measureText(doseStr).width + 32);
       ctx.fillText(mt.name.slice(0, 28), nameX, y + 8);
     });
 
