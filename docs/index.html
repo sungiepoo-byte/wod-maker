@@ -2961,7 +2961,7 @@ body {
     const stats = [
       { k: (w ? formatLabel(w.format) : 'FREE').toUpperCase(), sub: 'FORMAT' },
       { k: w ? `${w.duration}m` : '--', sub: 'TIME' },
-      { k: customScore || (w ? `~${w.kcal}` : 'DONE'), sub: customScore ? 'SCORE' : 'EST. KCAL' }
+      { k: customScore || (w && w.estKcal != null ? `~${w.estKcal}` : 'DONE'), sub: customScore ? 'SCORE' : 'EST. KCAL' }
     ];
     stats.forEach((st, i) => {
       const x = 84 + i * 310;
