@@ -1213,6 +1213,7 @@ body {
     <input type="text" class="text-input" id="logMemoInput" placeholder="예: 덤벨 22.5kg Rx, 로잉 페이스 좋았음">
     <div class="sheet-actions">
       <button type="button" class="btn-secondary" id="cancelSaveBtn">취소</button>
+      <button type="button" class="btn-secondary" id="sheetStoryBtn" style="border-color:rgba(245,197,24,0.55);color:var(--yellow);">📸 스토리 카드</button>
       <button type="button" class="cta-generate" style="margin:0;min-height:46px;font-size:15px;" id="confirmSaveBtn">저장하기</button>
     </div>
   </div>
@@ -1332,7 +1333,10 @@ body {
       totalMin: '총 목표 시간', workMin: '본 운동', estKcal: '예상 kcal',
       wuTitle: 'WARM-UP · 준비운동', cdTitle: 'COOL-DOWN · 정리운동', mainTitle: 'MAIN WOD · 본 운동',
       swapHint: '↻ 눌러 동작 교체',
-      regen: '다시 짜기', startTimerBtn: '⏱ 타이머로 시작',
+      regen: '다시 짜기',
+      storyBtn: '📸 스토리 카드',
+      storySaved: '스토리 카드 이미지 저장 완료!',
+      storyTag: '오운완 · TODAY\'S WOD', startTimerBtn: '⏱ 타이머로 시작',
       timerReady: '준비되면 START를 눌러 주세요',
       timerSubReady: '3-2-1 카운트다운 후 바로 시작됩니다',
       timerReset: '초기화', timerLog: '기록 저장',
@@ -1389,7 +1393,10 @@ body {
       totalMin: 'Total Time', workMin: 'Work Time', estKcal: 'Est. kcal',
       wuTitle: 'WARM-UP', cdTitle: 'COOL-DOWN', mainTitle: 'MAIN WOD',
       swapHint: '↻ Tap to swap',
-      regen: 'Shuffle WOD', startTimerBtn: '⏱ Start Timer',
+      regen: 'Shuffle WOD',
+      storyBtn: '📸 Story Card',
+      storySaved: 'Story card saved!',
+      storyTag: 'TODAY\'S WOD · DONE', startTimerBtn: '⏱ Start Timer',
       timerReady: 'Hit START when ready',
       timerSubReady: '3-2-1 countdown before start',
       timerReset: 'Reset', timerLog: 'Save Log',
@@ -1443,7 +1450,10 @@ body {
       emptyWod: 'Elige tus opciones y pulsa <strong>Generar WOD</strong>.',
       totalMin: 'Total', workMin: 'Trabajo', estKcal: 'kcal est.',
       wuTitle: 'CALENTAMIENTO', cdTitle: 'ENFRIAMIENTO', mainTitle: 'WOD PRINCIPAL',
-      swapHint: '↻ Cambiar', regen: 'Otro WOD', startTimerBtn: '⏱ Iniciar Timer',
+      swapHint: '↻ Cambiar', regen: 'Otro WOD',
+      storyBtn: '📸 Tarjeta Story',
+      storySaved: '¡Tarjeta guardada!',
+      storyTag: 'WOD DE HOY · HECHO', startTimerBtn: '⏱ Iniciar Timer',
       timerReady: 'Pulsa START para empezar', timerSubReady: 'Cuenta atrás 3-2-1',
       timerReset: 'Reiniciar', timerLog: 'Guardar',
       timerSettings: 'Modo de Timer',
@@ -1495,7 +1505,10 @@ body {
       emptyWod: '条件を選んで <strong>カスタムWOD作成</strong> を押してください。',
       totalMin: '合計時間', workMin: 'メイン', estKcal: '推定 kcal',
       wuTitle: 'ウォームアップ', cdTitle: 'クールダウン', mainTitle: 'メインWOD',
-      swapHint: '↻ 種目を変更', regen: '作り直す', startTimerBtn: '⏱ タイマー開始',
+      swapHint: '↻ 種目を変更', regen: '作り直す',
+      storyBtn: '📸 ストーリー画像',
+      storySaved: 'ストーリー画像を保存しました！',
+      storyTag: 'TODAY\'S WOD · 完了', startTimerBtn: '⏱ タイマー開始',
       timerReady: 'STARTを押して開始', timerSubReady: '3-2-1カウントダウン後に開始',
       timerReset: 'リセット', timerLog: '記録保存',
       timerSettings: 'タイマー設定',
@@ -1547,7 +1560,10 @@ body {
       emptyWod: 'Optionen wählen und <strong>WOD erstellen</strong> tippen.',
       totalMin: 'Gesamtzeit', workMin: 'Workout', estKcal: 'ca. kcal',
       wuTitle: 'WARM-UP', cdTitle: 'COOL-DOWN', mainTitle: 'MAIN WOD',
-      swapHint: '↻ Tauschen', regen: 'Neu würfeln', startTimerBtn: '⏱ Timer starten',
+      swapHint: '↻ Tauschen', regen: 'Neu würfeln',
+      storyBtn: '📸 Story-Karte',
+      storySaved: 'Story-Karte gespeichert!',
+      storyTag: 'HEUTIGES WOD · FERTIG', startTimerBtn: '⏱ Timer starten',
       timerReady: 'START drücken', timerSubReady: '3-2-1 Countdown vor Start',
       timerReset: 'Reset', timerLog: 'Speichern',
       timerSettings: 'Timer-Modus',
@@ -1599,7 +1615,10 @@ body {
       emptyWod: '选择条件后点击 <strong>生成专属 WOD</strong>。',
       totalMin: '总时长', workMin: '主训练', estKcal: '预计 kcal',
       wuTitle: 'WARM-UP · 热身', cdTitle: 'COOL-DOWN · 放松', mainTitle: 'MAIN WOD · 主训练',
-      swapHint: '↻ 点击替换动作', regen: '重新生成', startTimerBtn: '⏱ 启动计时器',
+      swapHint: '↻ 点击替换动作', regen: '重新生成',
+      storyBtn: '📸 分享卡片',
+      storySaved: '已保存分享卡片！',
+      storyTag: '今日训练 · 打卡完成', startTimerBtn: '⏱ 启动计时器',
       timerReady: '点击 START 开始', timerSubReady: '3-2-1 倒计时后开始',
       timerReset: '重置', timerLog: '保存记录',
       timerSettings: '计时模式',
@@ -2067,7 +2086,6 @@ body {
     state.timerLimitSec = workMin * 60;
     saveCurrentWod();
     renderWod();
-    if (window.onWodGeneratedForAds) window.onWodGeneratedForAds();
     renderTimerWodPreview();
     syncTimerUI();
   }
@@ -2143,6 +2161,7 @@ body {
     document.querySelectorAll('.tab-btn span:last-child')[1].textContent = tr('tabTimer');
     document.querySelectorAll('.tab-btn span:last-child')[2].textContent = tr('tabLog');
     document.querySelector('#saveSheet h3').textContent = tr('sheetTitle');
+    const ssb = document.getElementById('sheetStoryBtn'); if (ssb) ssb.textContent = tr('storyBtn');
     document.getElementById('logScoreInput').placeholder = tr('sheetScorePh');
     document.getElementById('logMemoInput').placeholder = tr('sheetMemoPh');
     document.getElementById('cancelSaveBtn').textContent = tr('cancel');
@@ -2438,6 +2457,7 @@ body {
         ${cdHtml}
         <div class="wod-actions">
           <button type="button" class="btn-regen" id="wodRegenBtn">${tr('regen')}</button>
+          <button type="button" class="btn-regen" id="wodStoryBtn" style="border-color:rgba(245,197,24,0.55);color:var(--yellow);">${tr('storyBtn')}</button>
           <button type="button" class="btn-start-timer" id="wodStartTimerBtn">${tr('startTimerBtn')}</button>
         </div>
       </article>
@@ -2447,6 +2467,7 @@ body {
       b.addEventListener('click', () => swapMove(Number(b.dataset.swap)));
     });
     document.getElementById('wodRegenBtn').addEventListener('click', generateWod);
+    document.getElementById('wodStoryBtn').addEventListener('click', () => generateStoryCard(null));
     document.getElementById('wodStartTimerBtn').addEventListener('click', () => {
       switchTab('timer');
       resetTimer();
@@ -2843,6 +2864,7 @@ body {
       document.getElementById('logRpeVal').textContent = e.target.value;
     });
     document.getElementById('cancelSaveBtn').addEventListener('click', () => sheet.classList.remove('show'));
+    document.getElementById('sheetStoryBtn').addEventListener('click', () => generateStoryCard(document.getElementById('logScoreInput').value.trim() || null));
     document.getElementById('confirmSaveBtn').addEventListener('click', () => {
       const w = state.currentWod;
       const id = String(Date.now());
@@ -2864,6 +2886,166 @@ body {
       renderLogs();
       switchTab('history');
     });
+  }
+
+  // === 9:16 INSTAGRAM STORY CARD GENERATOR (1080x1920 PNG) ===
+  function generateStoryCard(customScore) {
+    const w = state.currentWod;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1920;
+    const ctx = canvas.getContext('2d');
+
+    const bg = ctx.createLinearGradient(0, 0, 0, 1920);
+    bg.addColorStop(0, '#14171D');
+    bg.addColorStop(0.55, '#0D0F13');
+    bg.addColorStop(1, '#08090C');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    const glow = ctx.createRadialGradient(900, 180, 40, 900, 180, 620);
+    glow.addColorStop(0, 'rgba(245, 197, 24, 0.24)');
+    glow.addColorStop(1, 'rgba(245, 197, 24, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 1080, 900);
+
+    ctx.fillStyle = '#F5C518';
+    ctx.fillRect(0, 0, 1080, 22);
+
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.fillStyle = '#F5C518';
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.moveTo(760 + i * 64, 22);
+      ctx.lineTo(800 + i * 64, 22);
+      ctx.lineTo(680 + i * 64, 240);
+      ctx.lineTo(640 + i * 64, 240);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+    ctx.fillStyle = '#F5C518';
+    ctx.font = '900 44px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('WOD MAKER', 84, 130);
+
+    ctx.fillStyle = '#9BA3B4';
+    ctx.font = '600 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(dateStr, 996, 128);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = 'rgba(245, 197, 24, 0.14)';
+    ctx.strokeStyle = 'rgba(245, 197, 24, 0.65)';
+    ctx.lineWidth = 3;
+    const tagTxt = tr('storyTag') || "TODAY'S WOD";
+    ctx.beginPath();
+    ctx.roundRect(84, 210, 480, 68, 34);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#F5C518';
+    ctx.font = '800 30px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText(tagTxt, 118, 255);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 84px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText((w ? w.title : 'CUSTOM WOD').slice(0, 20), 84, 410);
+
+    ctx.fillStyle = '#F5C518';
+    ctx.font = '800 40px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText((w ? wodStructureText(w) : 'FREESTYLE').slice(0, 40), 84, 485);
+
+    const stats = [
+      { k: (w ? formatLabel(w.format) : 'FREE').toUpperCase(), sub: 'FORMAT' },
+      { k: w ? `${w.duration}m` : '--', sub: 'TIME' },
+      { k: customScore || (w ? `~${w.kcal}` : 'DONE'), sub: customScore ? 'SCORE' : 'EST. KCAL' }
+    ];
+    stats.forEach((st, i) => {
+      const x = 84 + i * 310;
+      ctx.fillStyle = '#181C24';
+      ctx.strokeStyle = '#2B313E';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(x, 540, 286, 154, 24);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = i === 2 && customScore ? '#F5C518' : '#FFFFFF';
+      ctx.font = '900 42px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText(String(st.k).slice(0, 10), x + 28, 618);
+      ctx.fillStyle = '#8C96A7';
+      ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText(st.sub, x + 28, 662);
+    });
+
+    ctx.strokeStyle = '#2B313E';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(84, 750);
+    ctx.lineTo(996, 750);
+    ctx.stroke();
+
+    ctx.fillStyle = '#8C96A7';
+    ctx.font = '800 28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('WORKOUT BREAKDOWN', 84, 818);
+
+    const moves = w ? w.moves.slice(0, 7) : [];
+    moves.forEach((m, idx) => {
+      const y = 890 + idx * 116;
+      const mt = moveText(m);
+      ctx.fillStyle = '#151820';
+      ctx.beginPath();
+      ctx.roundRect(84, y - 48, 912, 92, 18);
+      ctx.fill();
+      ctx.fillStyle = '#F5C518';
+      ctx.beginPath();
+      ctx.roundRect(84, y - 48, 10, 92, 6);
+      ctx.fill();
+      ctx.fillStyle = '#F5C518';
+      ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText(`${m.dose}`, 120, y + 8);
+      ctx.fillStyle = '#F4F5F7';
+      ctx.font = '700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      const nameX = 120 + Math.min(260, ctx.measureText(String(m.dose)).width + 32);
+      ctx.fillText(mt.name.slice(0, 28), nameX, y + 8);
+    });
+
+    ctx.fillStyle = '#181C24';
+    ctx.beginPath();
+    ctx.roundRect(84, 1730, 912, 106, 28);
+    ctx.fill();
+    ctx.fillStyle = '#F5C518';
+    ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText('⚡ WOD MAKER', 124, 1795);
+    ctx.fillStyle = '#9BA3B4';
+    ctx.font = '600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('CrossFit & HYROX · Free · No Login', 956, 1794);
+    ctx.textAlign = 'left';
+
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const file = new File([blob], `wod-story-${dateStr.replace(/\./g, '')}.png`, { type: 'image/png' });
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: w ? w.title : 'WOD Maker' });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      if (typeof toast === 'function') toast(tr('storySaved') || 'Story card saved!');
+    }, 'image/png');
   }
 
   // === INIT ===
