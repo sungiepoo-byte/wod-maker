@@ -2473,8 +2473,16 @@ body {
     const p = analyzeWodPatterns(w);
     const tips = [];
     if (L === 'ko') {
-      if (p.names.length >= 2) {
-        tips.push(`오늘 조합은 [${p.names.join(' · ')}]입니다.`);
+      const rTxt = w.rounds > 1 ? `${w.rounds}라운드` : '';
+      const comboTxt = p.names.length ? `[${p.names.join(' · ')}]` : '오늘 동작';
+      if (fmt === 'for_time' && w.style === 'hyrox') {
+        base = `${rTxt ? rTxt + ' ' : ''}HYROX 페이스(${wm}분) — ${comboTxt} 사이 전환을 15초 내로 줄이고 일정한 심박(존3~4)으로 밀어붙이세요.`;
+      } else if (fmt === 'for_time') {
+        base = `${rTxt ? rTxt + ' ' : ''}For Time(${wm}분) — ${comboTxt} 조합에서는 초반 라운드 오버페이스를 피하고 마지막 라운드까지 일정한 속도로 끊지 않는 게 핵심입니다.`;
+      } else if (fmt === 'amrap') {
+        base = `AMRAP ${wm}분 — ${comboTxt} 사이 휴식을 짧게 유지하며 같은 라운드 페이스(±15초)로 쌓아 가세요.`;
+      } else if (fmt === 'chipper') {
+        base = `Chipper(${wm}분) — ${comboTxt}를 위에서 아래로 한 번씩 깎아 내려갑니다. 처음부터 8~12회 단위로 계획해서 끊어 가세요.`;
       }
       if (p.rowErgNames.length) {
         tips.push(`${p.rowErgNames.join(' · ')}: 팔로 당기기보다 하체로 먼저 밀고, 돌아올 때 호흡을 길게 고르세요.`);
