@@ -3224,10 +3224,18 @@ body {
     }
 
     // Generate
-    document.getElementById('generateBtn').addEventListener('click', () => {
-      generateWod();
+    document.getElementById('generateBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
       const out = document.getElementById('wodOutput');
-      if (window.innerWidth < 860) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (typeof runWodAiGenerate === 'function' && wodTrialDaysLeft() > 0) {
+        const lbl = btn.querySelector('span:last-child') || btn;
+        runWodAiGenerate(lbl, true).then(() => {
+          if (window.innerWidth < 860) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else {
+        generateWod();
+        if (window.innerWidth < 860) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
 
     // Timer
