@@ -30,6 +30,7 @@ jobs:
         run: |
           if [ ! -d "android" ]; then npx cap add android; fi
           npx cap sync android
+          sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9335705370466183~4833314103"/>\n    </application>|' android/app/src/main/AndroidManifest.xml
 
       - name: Build Debug APK & Release AAB
         working-directory: android
