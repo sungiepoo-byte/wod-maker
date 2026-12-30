@@ -1013,10 +1013,37 @@ body {
               <button type="button" class="chip active" data-format="for_time">For Time</button>
               <button type="button" class="chip" data-format="emom">EMOM</button>
               <button type="button" class="chip" data-format="amrap">AMRAP</button>
-              <button type="button" class="chip" data-format="e2mom">E2MOM</button>
-              <button type="button" class="chip" data-format="e3mom">E3MOM</button>
               <button type="button" class="chip" data-format="chipper">Chipper</button>
               <button type="button" class="chip" data-format="tabata">Tabata</button>
+            </div>
+            <div id="emomOpts" style="display:none; margin-top:10px; padding:10px 12px; background:var(--panel-2,#181c24); border:1px solid var(--border,#2b313e); border-radius:12px;">
+              <div class="panel-note" id="emomOptsLbl" style="margin-bottom:6px;">EMOM 간격 (몇 분마다)</div>
+              <div class="chip-wrap" id="emomIntChips">
+                <button type="button" class="chip small active" data-emom="1">1분마다</button>
+                <button type="button" class="chip small" data-emom="2">2분마다</button>
+                <button type="button" class="chip small" data-emom="3">3분마다</button>
+                <button type="button" class="chip small" data-emom="4">4분마다</button>
+                <button type="button" class="chip small" data-emom="5">5분마다</button>
+              </div>
+            </div>
+            <div id="tabataOpts" style="display:none; margin-top:10px; padding:10px 12px; background:var(--panel-2,#181c24); border:1px solid var(--border,#2b313e); border-radius:12px;">
+              <div class="panel-note" id="tabataOptsLbl" style="margin-bottom:6px;">Tabata 동작 / 휴식 (초)</div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <label style="flex:1; font-size:12px; color:var(--muted,#8c96a7);">
+                  <span id="tabataWorkLbl">동작(초)</span>
+                  <input type="number" id="tabataWorkInput" min="5" max="180" step="5" value="20" style="width:100%; margin-top:4px; background:#0f1218; color:#fff; border:1px solid #2b313e; border-radius:8px; padding:7px 10px; font-weight:700;">
+                </label>
+                <label style="flex:1; font-size:12px; color:var(--muted,#8c96a7);">
+                  <span id="tabataRestLbl">휴식(초)</span>
+                  <input type="number" id="tabataRestInput" min="5" max="180" step="5" value="10" style="width:100%; margin-top:4px; background:#0f1218; color:#fff; border:1px solid #2b313e; border-radius:8px; padding:7px 10px; font-weight:700;">
+                </label>
+              </div>
+              <div class="chip-wrap" id="tabataPresetChips">
+                <button type="button" class="chip small active" data-tw="20" data-tr="10">20 / 10</button>
+                <button type="button" class="chip small" data-tw="30" data-tr="15">30 / 15</button>
+                <button type="button" class="chip small" data-tw="40" data-tr="20">40 / 20</button>
+                <button type="button" class="chip small" data-tw="45" data-tr="15">45 / 15</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1148,10 +1175,37 @@ body {
         <div class="chip-wrap" id="timerModeChips">
           <button type="button" class="chip small active" data-tmode="for_time">For Time (업)</button>
           <button type="button" class="chip small" data-tmode="amrap">AMRAP (다운)</button>
-          <button type="button" class="chip small" data-tmode="emom">EMOM (1분)</button>
-          <button type="button" class="chip small" data-tmode="e2mom">E2MOM (2분)</button>
-          <button type="button" class="chip small" data-tmode="e3mom">E3MOM (3분)</button>
-          <button type="button" class="chip small" data-tmode="tabata">Tabata (20/10)</button>
+          <button type="button" class="chip small" data-tmode="emom">EMOM</button>
+          <button type="button" class="chip small" data-tmode="tabata">Tabata</button>
+        </div>
+        <div id="timerEmomOpts" style="display:none; margin-top:10px;">
+          <div class="panel-note" id="tEmomOptsLbl" style="margin-bottom:6px;">EMOM 간격 (몇 분마다)</div>
+          <div class="chip-wrap" id="tEmomIntChips">
+            <button type="button" class="chip small active" data-emom="1">1분</button>
+            <button type="button" class="chip small" data-emom="2">2분</button>
+            <button type="button" class="chip small" data-emom="3">3분</button>
+            <button type="button" class="chip small" data-emom="4">4분</button>
+            <button type="button" class="chip small" data-emom="5">5분</button>
+          </div>
+        </div>
+        <div id="timerTabataOpts" style="display:none; margin-top:10px;">
+          <div class="panel-note" id="tTabataOptsLbl" style="margin-bottom:6px;">Tabata 동작 / 휴식 (초)</div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <label style="flex:1; font-size:12px; color:var(--muted,#8c96a7);">
+              <span id="tTabataWorkLbl">동작(초)</span>
+              <input type="number" id="tTabataWork" min="5" max="180" step="5" value="20" style="width:100%; margin-top:4px; background:#0f1218; color:#fff; border:1px solid #2b313e; border-radius:8px; padding:7px 10px; font-weight:700;">
+            </label>
+            <label style="flex:1; font-size:12px; color:var(--muted,#8c96a7);">
+              <span id="tTabataRestLbl">휴식(초)</span>
+              <input type="number" id="tTabataRest" min="5" max="180" step="5" value="10" style="width:100%; margin-top:4px; background:#0f1218; color:#fff; border:1px solid #2b313e; border-radius:8px; padding:7px 10px; font-weight:700;">
+            </label>
+          </div>
+          <div class="chip-wrap" id="tTabataPresetChips">
+            <button type="button" class="chip small active" data-tw="20" data-tr="10">20 / 10</button>
+            <button type="button" class="chip small" data-tw="30" data-tr="15">30 / 15</button>
+            <button type="button" class="chip small" data-tw="40" data-tr="20">40 / 20</button>
+            <button type="button" class="chip small" data-tw="45" data-tr="15">45 / 15</button>
+          </div>
         </div>
       </div>
 
@@ -1337,7 +1391,7 @@ body {
       timerReset: '초기화', timerLog: '기록 저장',
       timerSettings: '타이머 설정',
       soundOn: '🔊 비프음 ON', soundOff: '🔇 비프음 OFF',
-      tmFt: 'For Time (업)', tmAmrap: 'AMRAP (다운)', tmEmom: 'EMOM (1분)', tmE2mom: 'E2MOM (2분)', tmE3mom: 'E3MOM (3분)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time (업)', tmAmrap: 'AMRAP (다운)', tmEmom: 'EMOM', tmTabata: 'Tabata', emomIntLbl: 'EMOM 간격 (몇 분마다)', emomMinChip: n => `${n}분마다`, tabataSetLbl: 'Tabata 동작 / 휴식 (초)', workSecLbl: '동작(초)', restSecLbl: '휴식(초)',
       timerNoWod: '아직 생성된 WOD가 없어요.',
       logTitle: '내 WOD 기록', logCount: n => `${n}회 완료`,
       stTotal: '누적 WOD', stMin: '누적 분', stWeek: '최근 7일',
@@ -1353,7 +1407,7 @@ body {
       prep: '준비!', prepSub: '곧 시작합니다',
       timeCapDone: 'TIME CAP 종료!', goTxt: 'GO! 계속 밀어붙이세요', pausedTxt: '일시정지 / 대기',
       amrapDone: 'TIME! 수고하셨습니다', amrapGo: 'AMRAP 진행 중', standby: '대기 중',
-      doneNice: '완료! 수고하셨습니다', tabataDone: 'TABATA 완료!', tabataSub: '20초 운동 / 10초 휴식',
+      doneNice: '완료! 수고하셨습니다', tabataDone: 'TABATA 완료!', tabataSub: (w,r) => `${w}초 운동 / ${r}초 휴식`,
       emomRd: (c, t, mv) => `${c} / ${t} 라운드${mv ? ' · ' + mv : ''}`,
       cumTxt: (e, l) => `누적 ${e} / ${l}:00`,
       remRd: r => `남은 시간 · 라운드 ${r}R`,
@@ -1397,7 +1451,7 @@ body {
       timerReset: 'Reset', timerLog: 'Save Log',
       timerSettings: 'Timer Mode',
       soundOn: '🔊 Beeps ON', soundOff: '🔇 Beeps OFF',
-      tmFt: 'For Time (Up)', tmAmrap: 'AMRAP (Down)', tmEmom: 'EMOM (1 min)', tmE2mom: 'E2MOM (2 min)', tmE3mom: 'E3MOM (3 min)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time (Up)', tmAmrap: 'AMRAP (Down)', tmEmom: 'EMOM', tmTabata: 'Tabata', emomIntLbl: 'EMOM Interval (every N min)', emomMinChip: n => `Every ${n}m`, tabataSetLbl: 'Tabata Work / Rest (sec)', workSecLbl: 'Work (s)', restSecLbl: 'Rest (s)',
       timerNoWod: 'No WOD generated yet.',
       logTitle: 'Workout Log', logCount: n => `${n} logged`,
       stTotal: 'Total WODs', stMin: 'Total Min', stWeek: 'Last 7 Days',
@@ -1413,7 +1467,7 @@ body {
       prep: 'GET READY!', prepSub: 'Starting now',
       timeCapDone: 'TIME CAP!', goTxt: 'GO! Keep pushing', pausedTxt: 'Paused / Ready',
       amrapDone: 'TIME! Great work', amrapGo: 'AMRAP in progress', standby: 'Ready',
-      doneNice: 'DONE! Great work', tabataDone: 'TABATA DONE!', tabataSub: '20s Work / 10s Rest',
+      doneNice: 'DONE! Great work', tabataDone: 'TABATA DONE!', tabataSub: (w,r) => `${w}s Work / ${r}s Rest`,
       emomRd: (c, t, mv) => `Round ${c} / ${t}${mv ? ' · ' + mv : ''}`,
       cumTxt: (e, l) => `Elapsed ${e} / ${l}:00`,
       remRd: r => `Time Left · ${r}R`,
@@ -1453,7 +1507,7 @@ body {
       timerReset: 'Reiniciar', timerLog: 'Guardar',
       timerSettings: 'Modo de Timer',
       soundOn: '🔊 Pitidos ON', soundOff: '🔇 Pitidos OFF',
-      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1m)', tmE2mom: 'E2MOM (2m)', tmE3mom: 'E3MOM (3m)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM', tmTabata: 'Tabata', emomIntLbl: 'Intervalo EMOM (cada N min)', emomMinChip: n => `Cada ${n}m`, tabataSetLbl: 'Tabata Trabajo / Descanso (s)', workSecLbl: 'Trabajo (s)', restSecLbl: 'Descanso (s)',
       timerNoWod: 'Aún no hay WOD.',
       logTitle: 'Registro', logCount: n => `${n} hechos`,
       stTotal: 'WODs', stMin: 'Minutos', stWeek: 'Últ. 7 días',
@@ -1469,7 +1523,7 @@ body {
       prep: '¡LISTOS!', prepSub: 'Empezando',
       timeCapDone: '¡TIME CAP!', goTxt: '¡VAMOS!', pausedTxt: 'Pausa / Listo',
       amrapDone: '¡TIEMPO!', amrapGo: 'AMRAP activo', standby: 'Listo',
-      doneNice: '¡HECHO!', tabataDone: '¡TABATA LISTO!', tabataSub: '20s Trabajo / 10s Descanso',
+      doneNice: '¡HECHO!', tabataDone: '¡TABATA LISTO!', tabataSub: (w,r) => `${w}s Trabajo / ${r}s Descanso`,
       emomRd: (c, t, mv) => `Ronda ${c} / ${t}${mv ? ' · ' + mv : ''}`,
       cumTxt: (e, l) => `Tiempo ${e} / ${l}:00`,
       remRd: r => `Restante · ${r}R`,
@@ -1508,7 +1562,7 @@ body {
       timerReset: 'リセット', timerLog: '記録保存',
       timerSettings: 'タイマー設定',
       soundOn: '🔊 ビープ ON', soundOff: '🔇 ビープ OFF',
-      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1分)', tmE2mom: 'E2MOM (2分)', tmE3mom: 'E3MOM (3分)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM', tmTabata: 'Tabata', emomIntLbl: 'EMOM 間隔（何分ごと）', emomMinChip: n => `${n}分ごと`, tabataSetLbl: 'Tabata 運動 / 休憩（秒）', workSecLbl: '運動(秒)', restSecLbl: '休憩(秒)',
       timerNoWod: 'まだWODがありません。',
       logTitle: 'トレーニング記録', logCount: n => `${n}回完了`,
       stTotal: '累計WOD', stMin: '累計分', stWeek: '直近7日',
@@ -1524,7 +1578,7 @@ body {
       prep: '準備！', prepSub: 'まもなく開始',
       timeCapDone: 'TIME CAP 終了！', goTxt: 'GO! 続けよう', pausedTxt: '一時停止 / 待機',
       amrapDone: '終了！お疲れさま', amrapGo: 'AMRAP 進行中', standby: '待機中',
-      doneNice: '完了！お疲れさま', tabataDone: 'TABATA 完了！', tabataSub: '20秒運動 / 10秒休憩',
+      doneNice: '完了！お疲れさま', tabataDone: 'TABATA 完了！', tabataSub: (w,r) => `${w}秒運動 / ${r}秒休憩`,
       emomRd: (c, t, mv) => `${c} / ${t} ラウンド${mv ? ' · ' + mv : ''}`,
       cumTxt: (e, l) => `経過 ${e} / ${l}:00`,
       remRd: r => `残り時間 · ${r}R`,
@@ -1563,7 +1617,7 @@ body {
       timerReset: 'Reset', timerLog: 'Speichern',
       timerSettings: 'Timer-Modus',
       soundOn: '🔊 Signal AN', soundOff: '🔇 Signal AUS',
-      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1m)', tmE2mom: 'E2MOM (2m)', tmE3mom: 'E3MOM (3m)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM', tmTabata: 'Tabata', emomIntLbl: 'EMOM-Intervall (alle N Min)', emomMinChip: n => `Alle ${n}m`, tabataSetLbl: 'Tabata Arbeit / Pause (Sek)', workSecLbl: 'Arbeit (s)', restSecLbl: 'Pause (s)',
       timerNoWod: 'Noch kein WOD erstellt.',
       logTitle: 'Trainingslog', logCount: n => `${n} absolviert`,
       stTotal: 'WODs', stMin: 'Minuten', stWeek: 'Letzte 7 T.',
@@ -1579,7 +1633,7 @@ body {
       prep: 'BEREIT!', prepSub: 'Startet gleich',
       timeCapDone: 'TIME CAP!', goTxt: 'LOS! Dranbleiben', pausedTxt: 'Pause / Bereit',
       amrapDone: 'ZEIT! Stark gemacht', amrapGo: 'AMRAP läuft', standby: 'Bereit',
-      doneNice: 'FERTIG!', tabataDone: 'TABATA FERTIG!', tabataSub: '20s Arbeit / 10s Pause',
+      doneNice: 'FERTIG!', tabataDone: 'TABATA FERTIG!', tabataSub: (w,r) => `${w}s Arbeit / ${r}s Pause`,
       emomRd: (c, t, mv) => `Runde ${c} / ${t}${mv ? ' · ' + mv : ''}`,
       cumTxt: (e, l) => `Vergangen ${e} / ${l}:00`,
       remRd: r => `Restzeit · ${r}R`,
@@ -1618,7 +1672,7 @@ body {
       timerReset: '重置', timerLog: '保存记录',
       timerSettings: '计时模式',
       soundOn: '🔊 提示音 ON', soundOff: '🔇 提示音 OFF',
-      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM (1分)', tmE2mom: 'E2MOM (2分)', tmE3mom: 'E3MOM (3分)', tmTabata: 'Tabata (20/10)',
+      tmFt: 'For Time', tmAmrap: 'AMRAP', tmEmom: 'EMOM', tmTabata: 'Tabata', emomIntLbl: 'EMOM 间隔（每几分钟）', emomMinChip: n => `每${n}分钟`, tabataSetLbl: 'Tabata 训练 / 休息（秒）', workSecLbl: '训练(秒)', restSecLbl: '休息(秒)',
       timerNoWod: '尚未生成 WOD。',
       logTitle: '训练记录', logCount: n => `已完成 ${n} 次`,
       stTotal: '累计 WOD', stMin: '累计分钟', stWeek: '近 7 天',
@@ -1634,7 +1688,7 @@ body {
       prep: '准备！', prepSub: '马上开始',
       timeCapDone: '时间到 (TIME CAP)！', goTxt: '加油！继续保持', pausedTxt: '暂停 / 就绪',
       amrapDone: '时间到！辛苦了', amrapGo: 'AMRAP 进行中', standby: '就绪',
-      doneNice: '完成！辛苦了', tabataDone: 'TABATA 完成！', tabataSub: '20秒训练 / 10秒休息',
+      doneNice: '完成！辛苦了', tabataDone: 'TABATA 完成！', tabataSub: (w,r) => `${w}秒训练 / ${r}秒休息`,
       emomRd: (c, t, mv) => `第 ${c} / ${t} 轮${mv ? ' · ' + mv : ''}`,
       cumTxt: (e, l) => `已用 ${e} / ${l}:00`,
       remRd: r => `剩余时间 · ${r}R`,
@@ -1718,6 +1772,9 @@ body {
     lang: 'ko',
     style: 'crossfit',
     format: 'for_time',
+    emomMin: 1,
+    tabataWork: 20,
+    tabataRest: 10,
     duration: 30,
     level: 'inter',
     focus: 'full',
@@ -1765,6 +1822,11 @@ body {
     if (cfg) {
       state.style = cfg.style || 'crossfit';
       state.format = cfg.format || 'for_time';
+      if (state.format === 'e2mom') { state.format = 'emom'; state.emomMin = 2; }
+      else if (state.format === 'e3mom') { state.format = 'emom'; state.emomMin = 3; }
+      else { state.emomMin = Math.max(1, Math.min(10, Number(cfg.emomMin) || 1)); }
+      state.tabataWork = Math.max(5, Math.min(180, Number(cfg.tabataWork) || 20));
+      state.tabataRest = Math.max(5, Math.min(180, Number(cfg.tabataRest) || 10));
       state.duration = Number(cfg.duration) || 30;
       state.level = cfg.level || 'inter';
       state.focus = cfg.focus || 'full';
@@ -1801,6 +1863,9 @@ body {
     safeSet('wod_cfg', {
       style: state.style,
       format: state.format,
+      emomMin: state.emomMin,
+      tabataWork: state.tabataWork,
+      tabataRest: state.tabataRest,
       duration: state.duration,
       level: state.level,
       focus: state.focus,
@@ -1856,12 +1921,15 @@ body {
     return state.level === 'rx' ? tr('lvlRx') : (state.level === 'inter' ? tr('lvlInter') : tr('lvlScaledLong'));
   }
   function formatLabel(fmt) {
+    if (fmt === 'emom') {
+      const m = Number(state.emomMin) || 1;
+      return m === 1 ? 'EMOM' : `E${m}MOM`;
+    }
+    if (fmt === 'e2mom') return 'E2MOM';
+    if (fmt === 'e3mom') return 'E3MOM';
     const map = {
       for_time: 'For Time',
-      emom: 'EMOM',
       amrap: 'AMRAP',
-      e2mom: 'E2MOM',
-      e3mom: 'E3MOM',
       chipper: 'Chipper',
       tabata: 'Tabata'
     };
@@ -2010,24 +2078,18 @@ body {
         guideText = `첫 라운드는 75~80% 페이스로 들어가서 마지막 라운드까지 끊지 않는 전략이 좋습니다.`;
       }
     } else if (fmt === 'emom') {
-      rounds = workMin;
+      const em = Math.max(1, Math.min(10, Number(state.emomMin) || 1));
+      const blocks = Math.max(2, Math.floor(workMin / em));
+      rounds = blocks;
       const minsPerRound = chosen.length;
-      const sets = Math.max(2, Math.floor(workMin / minsPerRound));
-      scale = 0.72;
-      structure = `EMOM ${workMin}분 (${minsPerRound}개 순환 · 총 ${sets}세트)`;
-      guideText = `매 분 정각 시작해 40~45초 안에 끝내고 15~20초 휴식을 확보하세요. 시간이 모자라면 렙을 2개씩 줄이세요.`;
-    } else if (fmt === 'e2mom') {
-      const blocks = Math.max(3, Math.floor(workMin / 2));
-      rounds = blocks;
-      scale = 1.1;
-      structure = `E2MOM × ${blocks}라운드 (총 ${blocks * 2}분)`;
-      guideText = `2분마다 한 세트를 모두 수행하고 남은 시간은 온전히 회복합니다. (권장 휴식 30~45초)`;
-    } else if (fmt === 'e3mom') {
-      const blocks = Math.max(2, Math.floor(workMin / 3));
-      rounds = blocks;
-      scale = 1.3;
-      structure = `E3MOM × ${blocks}라운드 (총 ${blocks * 3}분)`;
-      guideText = `3분마다 한 세트를 끝까지 수행하고 남은 시간은 충분히 회복하세요. (권장 휴식 45~60초)`;
+      const sets = Math.max(1, Math.floor(blocks / minsPerRound));
+      scale = em === 1 ? 0.72 : (em === 2 ? 1.1 : Math.min(1.6, 1.0 + em * 0.15));
+      structure = em === 1
+        ? `EMOM ${workMin}분 (${minsPerRound}개 순환 · 총 ${sets}세트)`
+        : `E${em}MOM × ${blocks}라운드 (${em}분마다 · 총 ${blocks * em}분)`;
+      guideText = em === 1
+        ? `매 분 정각 시작해 40~45초 안에 끝내고 15~20초 휴식을 확보하세요. 시간이 모자라면 렙을 2개씩 줄이세요.`
+        : `${em}분마다 한 세트를 끝까지 수행하고 남은 시간은 충분히 회복하세요.`;
     } else if (fmt === 'amrap') {
       rounds = 0;
       scale = chosen.length >= 4 ? 0.85 : 1.0;
@@ -2039,11 +2101,13 @@ body {
       structure = `FOR TIME CHIPPER (Time Cap ${workMin}분)`;
       guideText = `위에서 아래로 한 번씩만 깎아 내려갑니다. 처음부터 8~12회 단위로 계획해서 끊어 가세요.`;
     } else if (fmt === 'tabata') {
-      const tabBlocks = Math.max(2, Math.floor(workMin / 4));
-      rounds = tabBlocks * 8;
-      scale = 0.5;
-      structure = `TABATA ${workMin}분 (20초 운동 / 10초 휴식 × ${chosen.length}동작)`;
-      guideText = `각 동작을 20초 전력 수행 · 10초 휴식으로 4분씩(8라운드) 돌아갑니다.`;
+      const tw = Math.max(5, Math.min(180, Number(state.tabataWork) || 20));
+      const trs = Math.max(5, Math.min(180, Number(state.tabataRest) || 10));
+      const cycle = tw + trs;
+      rounds = Math.max(4, Math.floor((workMin * 60) / cycle));
+      scale = tw >= 40 ? 0.75 : (tw >= 30 ? 0.65 : 0.5);
+      structure = `TABATA ${workMin}분 (${tw}초 운동 / ${trs}초 휴식 × ${chosen.length}동작)`;
+      guideText = `각 동작을 ${tw}초 전력 수행 · ${trs}초 휴식으로 총 ${rounds}라운드 돌아갑니다.`;
     }
 
     const moves = chosen.map(m => makeMoveEntry(m, scale, useHyroxUnit));
@@ -2072,6 +2136,9 @@ body {
       format: fmt,
       duration: dur,
       workMin,
+      emomMin: state.emomMin,
+      tabataWork: state.tabataWork,
+      tabataRest: state.tabataRest,
       level: state.level,
       focus: state.focus,
       structure,
@@ -2154,9 +2221,17 @@ body {
     document.querySelectorAll('#timerModeChips .chip')[0].textContent = tr('tmFt');
     document.querySelectorAll('#timerModeChips .chip')[1].textContent = tr('tmAmrap');
     document.querySelectorAll('#timerModeChips .chip')[2].textContent = tr('tmEmom');
-    document.querySelectorAll('#timerModeChips .chip')[3].textContent = tr('tmE2mom');
-    document.querySelectorAll('#timerModeChips .chip')[4].textContent = tr('tmE3mom');
-    document.querySelectorAll('#timerModeChips .chip')[5].textContent = tr('tmTabata');
+    document.querySelectorAll('#timerModeChips .chip')[3].textContent = tr('tmTabata');
+    const el1 = document.getElementById('emomOptsLbl'); if (el1) el1.textContent = tr('emomIntLbl');
+    const el2 = document.getElementById('tEmomOptsLbl'); if (el2) el2.textContent = tr('emomIntLbl');
+    document.querySelectorAll('#emomIntChips .chip').forEach(c => { c.textContent = tr('emomMinChip')(c.dataset.emom); });
+    document.querySelectorAll('#tEmomIntChips .chip').forEach(c => { c.textContent = tr('emomMinChip')(c.dataset.emom); });
+    const tl1 = document.getElementById('tabataOptsLbl'); if (tl1) tl1.textContent = tr('tabataSetLbl');
+    const tl2 = document.getElementById('tTabataOptsLbl'); if (tl2) tl2.textContent = tr('tabataSetLbl');
+    const tw1 = document.getElementById('tabataWorkLbl'); if (tw1) tw1.textContent = tr('workSecLbl');
+    const tr1 = document.getElementById('tabataRestLbl'); if (tr1) tr1.textContent = tr('restSecLbl');
+    const tw2 = document.getElementById('tTabataWorkLbl'); if (tw2) tw2.textContent = tr('workSecLbl');
+    const tr2 = document.getElementById('tTabataRestLbl'); if (tr2) tr2.textContent = tr('restSecLbl');
     document.querySelector('#view-history .panel-title').textContent = tr('logTitle');
     document.querySelectorAll('#logStats .stat-lbl')[0].textContent = tr('stTotal');
     document.querySelectorAll('#logStats .stat-lbl')[1].textContent = tr('stMin');
@@ -2225,7 +2300,18 @@ body {
 
   function renderControls() {
     document.querySelectorAll('#styleRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.style === state.style));
-    document.querySelectorAll('#formatRow .chip').forEach(b => b.classList.toggle('active', b.dataset.format === state.format));
+    const normFmt = (state.format === 'e2mom' || state.format === 'e3mom') ? 'emom' : state.format;
+    document.querySelectorAll('#formatRow .chip').forEach(b => b.classList.toggle('active', b.dataset.format === normFmt));
+    const emBox = document.getElementById('emomOpts');
+    if (emBox) emBox.style.display = (normFmt === 'emom') ? 'block' : 'none';
+    const tbBox = document.getElementById('tabataOpts');
+    if (tbBox) tbBox.style.display = (normFmt === 'tabata') ? 'block' : 'none';
+    document.querySelectorAll('#emomIntChips .chip, #tEmomIntChips .chip').forEach(b => b.classList.toggle('active', Number(b.dataset.emom) === Number(state.emomMin)));
+    const twIn = document.getElementById('tabataWorkInput'); if (twIn) twIn.value = state.tabataWork;
+    const trIn = document.getElementById('tabataRestInput'); if (trIn) trIn.value = state.tabataRest;
+    const ttwIn = document.getElementById('tTabataWork'); if (ttwIn) ttwIn.value = state.tabataWork;
+    const ttrIn = document.getElementById('tTabataRest'); if (ttrIn) ttrIn.value = state.tabataRest;
+    document.querySelectorAll('#tabataPresetChips .chip, #tTabataPresetChips .chip').forEach(b => b.classList.toggle('active', Number(b.dataset.tw) === Number(state.tabataWork) && Number(b.dataset.tr) === Number(state.tabataRest)));
     document.getElementById('durVal').textContent = state.duration;
     document.getElementById('durSlider').value = state.duration;
     document.querySelectorAll('#durChips .chip').forEach(b => b.classList.toggle('active', Number(b.dataset.dur) === state.duration));
@@ -2242,62 +2328,53 @@ body {
     const wm = w.workMin || w.duration;
     const n = (w.moves && w.moves.length) || 3;
     const r = w.rounds || (fmt === 'for_time' ? 4 : Math.max(3, Math.floor(wm / 2)));
-    const sets = Math.max(2, Math.floor(wm / n));
+    const em = Number(w.emomMin) || (fmt === 'e2mom' ? 2 : (fmt === 'e3mom' ? 3 : 1));
+    const tw = Number(w.tabataWork) || 20;
+    const trs = Number(w.tabataRest) || 10;
+    const sets = Math.max(1, Math.floor(Math.max(1, Math.floor(wm / em)) / Math.max(1, n)));
     const L = state.lang;
     const M = {
       ko: {
         ft: `${r} ROUNDS FOR TIME (Time Cap ${wm}분)`,
-        emom: `EMOM ${wm}분 (${n}개 순환 · 총 ${sets}세트)`,
-        e2mom: `E2MOM × ${r}라운드 (총 ${r*2}분)`,
-        e3mom: `E3MOM × ${r}라운드 (총 ${r*3}분)`,
+        emom: em === 1 ? `EMOM ${wm}분 (${n}개 순환 · 총 ${sets}세트)` : `E${em}MOM × ${r}라운드 (${em}분마다 · 총 ${r*em}분)`,
         amrap: `AMRAP ${wm}분`,
         chipper: `FOR TIME CHIPPER (Time Cap ${wm}분)`,
-        tabata: `TABATA ${wm}분 (20초 운동 / 10초 휴식 × ${n}동작)`
+        tabata: `TABATA ${wm}분 (${tw}초 운동 / ${trs}초 휴식 × ${n}동작)`
       },
       en: {
         ft: `${r} ROUNDS FOR TIME (Time Cap ${wm} min)`,
-        emom: `EMOM ${wm} min (${n} movements · ${sets} rounds)`,
-        e2mom: `E2MOM × ${r} rounds (${r*2} min total)`,
-        e3mom: `E3MOM × ${r} rounds (${r*3} min total)`,
+        emom: em === 1 ? `EMOM ${wm} min (${n} movements · ${sets} rounds)` : `E${em}MOM × ${r} rounds (every ${em}m · ${r*em} min)`,
         amrap: `AMRAP ${wm} min`,
         chipper: `FOR TIME CHIPPER (Time Cap ${wm} min)`,
-        tabata: `TABATA ${wm} min (20s Work / 10s Rest × ${n} moves)`
+        tabata: `TABATA ${wm} min (${tw}s Work / ${trs}s Rest × ${n} moves)`
       },
       es: {
         ft: `${r} RONDAS POR TIEMPO (Límite ${wm} min)`,
-        emom: `EMOM ${wm} min (${n} ejercicios · ${sets} rondas)`,
-        e2mom: `E2MOM × ${r} rondas (${r*2} min total)`,
-        e3mom: `E3MOM × ${r} rondas (${r*3} min total)`,
+        emom: em === 1 ? `EMOM ${wm} min (${n} ejercicios · ${sets} rondas)` : `E${em}MOM × ${r} rondas (cada ${em}m · ${r*em} min)`,
         amrap: `AMRAP ${wm} min`,
         chipper: `CHIPPER POR TIEMPO (Límite ${wm} min)`,
-        tabata: `TABATA ${wm} min (20s / 10s × ${n} ejercicios)`
+        tabata: `TABATA ${wm} min (${tw}s / ${trs}s × ${n} ejercicios)`
       },
       ja: {
         ft: `${r} ラウンド FOR TIME (上限 ${wm}分)`,
-        emom: `EMOM ${wm}分 (${n}種目ローテ · 全${sets}セット)`,
-        e2mom: `E2MOM × ${r}ラウンド (計${r*2}分)`,
-        e3mom: `E3MOM × ${r}ラウンド (計${r*3}分)`,
+        emom: em === 1 ? `EMOM ${wm}分 (${n}種目ローテ · 全${sets}セット)` : `E${em}MOM × ${r}ラウンド (${em}分ごと · 計${r*em}分)`,
         amrap: `AMRAP ${wm}分`,
         chipper: `FOR TIME CHIPPER (上限 ${wm}分)`,
-        tabata: `TABATA ${wm}分 (20秒運動 / 10秒休憩 × ${n}種目)`
+        tabata: `TABATA ${wm}分 (${tw}秒運動 / ${trs}秒休憩 × ${n}種目)`
       },
       de: {
         ft: `${r} RUNDEN FOR TIME (Time Cap ${wm} Min)`,
-        emom: `EMOM ${wm} Min (${n} Übungen · ${sets} Runden)`,
-        e2mom: `E2MOM × ${r} Runden (${r*2} Min gesamt)`,
-        e3mom: `E3MOM × ${r} Runden (${r*3} Min gesamt)`,
+        emom: em === 1 ? `EMOM ${wm} Min (${n} Übungen · ${sets} Runden)` : `E${em}MOM × ${r} Runden (alle ${em}m · ${r*em} Min)`,
         amrap: `AMRAP ${wm} Min`,
         chipper: `FOR TIME CHIPPER (Time Cap ${wm} Min)`,
-        tabata: `TABATA ${wm} Min (20s / 10s × ${n} Übungen)`
+        tabata: `TABATA ${wm} Min (${tw}s / ${trs}s × ${n} Übungen)`
       },
       zh: {
         ft: `${r} 轮 FOR TIME (限时 ${wm} 分钟)`,
-        emom: `EMOM ${wm} 分钟 (${n} 个动作循环 · 共 ${sets} 轮)`,
-        e2mom: `E2MOM × ${r} 轮 (共 ${r*2} 分钟)`,
-        e3mom: `E3MOM × ${r} 轮 (共 ${r*3} 分钟)`,
+        emom: em === 1 ? `EMOM ${wm} 分钟 (${n} 个动作循环 · 共 ${sets} 轮)` : `E${em}MOM × ${r} 轮 (每${em}分钟 · 共 ${r*em} 分钟)`,
         amrap: `AMRAP ${wm} 分钟`,
         chipper: `FOR TIME CHIPPER (限时 ${wm} 分钟)`,
-        tabata: `TABATA ${wm} 分钟 (20秒训练 / 10秒休息 × ${n} 动作)`
+        tabata: `TABATA ${wm} 分钟 (${tw}秒训练 / ${trs}秒休息 × ${n} 动作)`
       }
     };
     const pack = M[L] || M.en;
@@ -2373,6 +2450,23 @@ body {
     const pack = G[L] || G.en;
     if (fmt === 'for_time' && w.style === 'hyrox') return pack.ft_hx;
     if (fmt === 'for_time') return pack.ft;
+    if (fmt === 'emom' || fmt === 'e2mom' || fmt === 'e3mom') {
+      const em = Number(w.emomMin) || (fmt === 'e2mom' ? 2 : (fmt === 'e3mom' ? 3 : 1));
+      if (em === 1) return pack.emom;
+      if (em === 2) return pack.e2mom;
+      if (em === 3) return pack.e3mom;
+      return L === 'ko'
+        ? `${em}분마다 한 세트를 끝까지 수행하고 남은 시간은 충분히 회복하세요.`
+        : `Complete the full set every ${em} min and recover fully in the remaining time.`;
+    }
+    if (fmt === 'tabata') {
+      const tw = Number(w.tabataWork) || 20;
+      const trs = Number(w.tabataRest) || 10;
+      if (tw === 20 && trs === 10) return pack.tabata;
+      return L === 'ko'
+        ? `각 동작을 ${tw}초 전력 수행 · ${trs}초 휴식으로 진행합니다.`
+        : `Perform ${tw}s work / ${trs}s rest per interval.`;
+    }
     return pack[fmt] || w.guideText || '';
   }
 
@@ -2586,10 +2680,15 @@ body {
 
   // === TIMER ENGINE ===
   function syncTimerUI() {
-    const m = state.timerMode;
+    const m = (state.timerMode === 'e2mom' || state.timerMode === 'e3mom') ? 'emom' : state.timerMode;
     const limMin = Math.round(state.timerLimitSec / 60);
-    document.getElementById('timerModeLbl').textContent = `${formatLabel(m).toUpperCase()} · ${limMin} MIN`;
+    const lblText = m === 'emom'
+      ? `${(Number(state.emomMin) || 1) === 1 ? 'EMOM' : 'E' + state.emomMin + 'MOM'} · ${limMin} MIN`
+      : (m === 'tabata' ? `TABATA ${state.tabataWork}/${state.tabataRest} · ${limMin} MIN` : `${formatLabel(m).toUpperCase()} · ${limMin} MIN`);
+    document.getElementById('timerModeLbl').textContent = lblText;
     document.querySelectorAll('#timerModeChips .chip').forEach(b => b.classList.toggle('active', b.dataset.tmode === m));
+    const tEm = document.getElementById('timerEmomOpts'); if (tEm) tEm.style.display = (m === 'emom') ? 'block' : 'none';
+    const tTb = document.getElementById('timerTabataOpts'); if (tTb) tTb.style.display = (m === 'tabata') ? 'block' : 'none';
     document.getElementById('roundCount').textContent = state.rounds;
     const digits = document.getElementById('timerDigits');
     const phase = document.getElementById('timerPhase');
@@ -2623,8 +2722,8 @@ body {
         phase.textContent = state.timerRunning ? tr('amrapGo') : tr('standby');
       }
       sub.textContent = tr('remRd')(state.rounds);
-    } else if (m === 'emom' || m === 'e2mom' || m === 'e3mom') {
-      const block = m === 'emom' ? 60 : (m === 'e2mom' ? 120 : 180);
+    } else if (m === 'emom') {
+      const block = Math.max(1, Number(state.emomMin) || 1) * 60;
       const inBlock = state.timerElapsed % block;
       const rem = block - inBlock;
       const curMin = Math.floor(state.timerElapsed / block) + 1;
@@ -2641,12 +2740,14 @@ body {
       }
       sub.textContent = tr('cumTxt')(formatMMSS(state.timerElapsed), limMin);
     } else if (m === 'tabata') {
-      const cycle = 30; // 20 work / 10 rest
+      const tw = Math.max(5, Number(state.tabataWork) || 20);
+      const trs = Math.max(5, Number(state.tabataRest) || 10);
+      const cycle = tw + trs;
       const pos = state.timerElapsed % cycle;
-      const isWork = pos < 20;
-      const rem = isWork ? (20 - pos) : (30 - pos);
+      const isWork = pos < tw;
+      const rem = isWork ? (tw - pos) : (cycle - pos);
       const rNum = Math.floor(state.timerElapsed / cycle) + 1;
-      const maxR = Math.floor(state.timerLimitSec / cycle);
+      const maxR = Math.max(1, Math.floor(state.timerLimitSec / cycle));
       digits.textContent = formatMMSS(state.timerElapsed >= state.timerLimitSec ? 0 : rem);
       if (state.timerElapsed >= state.timerLimitSec) {
         digits.classList.add('done');
@@ -2657,7 +2758,7 @@ body {
         digits.classList.add('rest');
         phase.textContent = `REST (${rNum}/${maxR})`;
       }
-      sub.textContent = tr('tabataSub');
+      sub.textContent = tr('tabataSub')(tw, trs);
     }
   }
 
@@ -2678,15 +2779,18 @@ body {
       return;
     }
     if (state.timerMode === 'emom' || state.timerMode === 'e2mom' || state.timerMode === 'e3mom') {
-      const block = state.timerMode === 'emom' ? 60 : (state.timerMode === 'e2mom' ? 120 : 180);
+      const block = Math.max(1, Number(state.emomMin) || 1) * 60;
       const rem = block - (state.timerElapsed % block);
       if (rem <= 3) beep(660, 90);
       if (state.timerElapsed % block === 0) beep(980, 220);
     } else if (state.timerMode === 'tabata') {
-      const pos = state.timerElapsed % 30;
+      const tw = Math.max(5, Number(state.tabataWork) || 20);
+      const trs = Math.max(5, Number(state.tabataRest) || 10);
+      const cycle = tw + trs;
+      const pos = state.timerElapsed % cycle;
       if (pos === 0) beep(980, 200);
-      if (pos === 20) beep(520, 200);
-      if (pos === 17 || pos === 18 || pos === 19 || pos === 27 || pos === 28 || pos === 29) beep(660, 70);
+      if (pos === tw) beep(520, 200);
+      if ((pos >= Math.max(1, tw - 3) && pos < tw) || (pos >= Math.max(tw + 1, cycle - 3) && pos < cycle)) beep(660, 70);
     }
     syncTimerUI();
   }
@@ -2861,6 +2965,28 @@ body {
         state.timerMode = b.dataset.tmode;
         resetTimer();
       });
+    });
+    document.querySelectorAll('#emomIntChips .chip, #tEmomIntChips .chip').forEach(b => {
+      b.addEventListener('click', () => {
+        state.emomMin = Math.max(1, Math.min(10, Number(b.dataset.emom) || 1));
+        saveCfg(); renderControls(); syncTimerUI();
+      });
+    });
+    function setTabataVals(w, r) {
+      state.tabataWork = Math.max(5, Math.min(180, Number(w) || 20));
+      state.tabataRest = Math.max(5, Math.min(180, Number(r) || 10));
+      saveCfg(); renderControls(); syncTimerUI();
+    }
+    document.querySelectorAll('#tabataPresetChips .chip, #tTabataPresetChips .chip').forEach(b => {
+      b.addEventListener('click', () => setTabataVals(b.dataset.tw, b.dataset.tr));
+    });
+    ['tabataWorkInput', 'tTabataWork'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', (e) => setTabataVals(e.target.value, state.tabataRest));
+    });
+    ['tabataRestInput', 'tTabataRest'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', (e) => setTabataVals(state.tabataWork, e.target.value));
     });
 
     // Save Log Sheet
