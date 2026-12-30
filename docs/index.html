@@ -3079,6 +3079,11 @@ body {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + name).classList.add('active');
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    if (name === 'timer' && !state.timerRunning && state.currentWod) {
+      syncTimerFromWod(state.currentWod);
+      renderTimerWodPreview();
+      syncTimerUI();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -3689,6 +3694,9 @@ body {
         wObj.structure = r.structure || wObj.structure;
         const capM = getWodTimeCapMin(wObj);
         wObj.workMin = capM;
+        if (wObj.title && /(\d+)\s*분/.test(wObj.title)) {
+          wObj.title = wObj.title.replace(/(\d+)\s*분/, `${capM}분`);
+        }
         wObj.style = state.style || wObj.style || 'crossfit';
         wObj.rounds = Number(r.rounds) || wObj.rounds || 3;
         wObj.repScheme = r.repScheme || '';
@@ -3709,7 +3717,12 @@ body {
           let nm = String(m.name || '').trim();
           if (L === 'ko' && bareMapKo[nm]) nm = bareMapKo[nm];
           else if (L !== 'ko' && bareMapEn[nm]) nm = bareMapEn[nm];
-          return { name: nm, qty: String(m.qty || ''), unit: m.unit || '', note: m.note || '' };
+          let u = String(m.unit || '').trim();
+          if (/^meters?$/i.test(u)) u = 'm';
+          else if (/^reps?$/i.test(u)) u = L === 'ko' ? '회' : (L === 'ja' ? '回' : (L === 'zh' ? '次' : ' reps'));
+          else if (/^sec(onds?)?$/i.test(u)) u = L === 'ko' ? '초' : 's';
+          else if (/^cal(ories?)?$/i.test(u)) u = 'cal';
+          return { name: nm, qty: String(m.qty || ''), unit: u, note: m.note || '' };
         });
         wObj.aiLang = L;
         wObj.aiCoachTip = r.coachTip || '';
