@@ -2506,7 +2506,7 @@ body {
             <button type="button" class="log-del" data-del="${l.id}">${tr('del')}</button>
           </div>
         </div>
-        <div class="log-score">${l.score || '완료'}</div>
+        <div class="log-score">${l.score || tr('doneTxt')}</div>
         <div class="log-meta">RPE ${l.rpe || '-'}/10${l.memo ? ' · ' + l.memo : ''}</div>
       </div>
     `).join('');
@@ -2597,8 +2597,9 @@ body {
         phase.textContent = tr('doneNice');
       } else {
         const w = state.currentWod;
-        const moveName = (w && w.moves.length) ? w.moves[(curMin - 1) % w.moves.length].name : '';
-        phase.textContent = `${curMin} / ${totalMin} 라운드${moveName ? ' · ' + moveName : ''}`;
+        const mv = (w && w.moves.length) ? w.moves[(curMin - 1) % w.moves.length] : null;
+        const moveName = mv ? moveText(mv).name : '';
+        phase.textContent = tr('emomRd')(curMin, totalMin, moveName);
       }
       sub.textContent = tr('cumTxt')(formatMMSS(state.timerElapsed), limMin);
     } else if (m === 'tabata') {
@@ -2829,7 +2830,7 @@ body {
     document.getElementById('timerLogBtn').addEventListener('click', () => {
       stopTimer();
       const w = state.currentWod;
-      document.getElementById('saveSheetTitle').textContent = w ? `${w.title} · ${formatLabel(w.format)} ${w.duration}분` : '자유 운동 기록';
+      document.getElementById('saveSheetTitle').textContent = w ? `${w.title} · ${formatLabel(w.format)} ${w.duration}${tr('minUnit')}` : tr('freeWod');
       const defaultScore = (state.timerMode === 'amrap')
         ? `${state.rounds}R (${formatMMSS(state.timerElapsed)})`
         : `${formatMMSS(state.timerElapsed)}${state.rounds ? ' · ' + state.rounds + 'R' : ''}`;
@@ -2848,11 +2849,11 @@ body {
         id,
         ts: Date.now(),
         date: new Date().toLocaleDateString('ko-KR'),
-        title: w ? w.title : '자유 WOD',
+        title: w ? w.title : tr('freeWod'),
         style: w ? w.style : state.style,
         format: w ? w.format : state.timerMode,
         duration: w ? w.duration : Math.max(1, Math.round(state.timerElapsed / 60)),
-        score: document.getElementById('logScoreInput').value.trim() || '완료',
+        score: document.getElementById('logScoreInput').value.trim() || tr('doneTxt'),
         rpe: Number(document.getElementById('logRpeInput').value) || 8,
         memo: document.getElementById('logMemoInput').value.trim()
       };
