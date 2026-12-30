@@ -2474,24 +2474,44 @@ body {
     const tips = [];
     if (L === 'ko') {
       if (p.names.length >= 2) {
-        tips.push(`오늘 핵심 조합은 [${p.names.slice(0, 3).join(' · ')}]입니다.`);
+        tips.push(`오늘 조합은 [${p.names.join(' · ')}]입니다.`);
       }
-      if (p.pull && (p.carry || p.hinge)) tips.push('악력 피로가 빨리 쌓이니 초중반부터 5~10회/10초 단위로 미리 끊고 손목을 털어 주세요.');
-      else if (p.pull) tips.push('당기기 동작은 광배로 먼저 견갑을 눌러 주고, 반동이 커지기 전에 세트를 끊으세요.');
-      if (p.push && p.squat) tips.push('밀기+하체 복합 동작(쓰러스터·월볼 등)은 상승할 때 숨을 강하게 내쉬며 상·하체 리듬을 맞추세요.');
-      else if (p.push) tips.push('어깨·삼두 펌핑을 막기 위해 실패 지점 2~3회 전에 내려와 짧게 쉬어 가세요.');
-      if (p.hinge) tips.push('허리가 말리지 않도록 복압을 먼저 잠그고 엉덩이 힌지(발바닥 지면 고정)에 집중하세요.');
-      if (p.cardio) tips.push('유산소(런·로잉·바이크·버피) 구간은 전력 질주 대신 전환 직후 바로 움직일 수 있는 호흡 페이스로 타세요.');
-      if (p.core) tips.push('코어 동작에서는 허리 아치가 뜨지 않게 갈비뼈를 골반 쪽으로 말아 수행하세요.');
+      if (p.rowErgNames.length) {
+        tips.push(`${p.rowErgNames.join(' · ')}: 팔로 당기기보다 하체로 먼저 밀고, 돌아올 때 호흡을 길게 고르세요.`);
+      }
+      if (p.gymPullNames.length) {
+        tips.push(`${p.gymPullNames.join(' · ')}: 광배로 견갑을 먼저 눌러 주고, 자세·리듬이 무너지기 전에 세트를 짧게 끊으세요.`);
+      }
+      if (p.gymPullNames.length && (p.carryNames.length || p.hingeNames.length)) {
+        const gripGroup = [...p.gymPullNames, ...p.carryNames, ...p.hingeNames].join(' · ');
+        tips.push(`악력 관리([${gripGroup}]): 초중반부터 세트를 미리 끊고 전환 때 손목을 털어 주세요.`);
+      }
+      if (p.compoundNames.length) {
+        tips.push(`${p.compoundNames.join(' · ')}: 앉았다 일어설 때 숨을 강하게 내쉬며 하체 반동으로 상체 힘을 아끼세요.`);
+      } else if (p.pushNames.length) {
+        tips.push(`${p.pushNames.join(' · ')}: 어깨·삼두 펌핑을 막기 위해 실패 지점 2~3회 전에 짧게 쉬어 가세요.`);
+      }
+      if (p.hingeNames.length) {
+        tips.push(`${p.hingeNames.join(' · ')}: 허리가 말리지 않게 복압을 먼저 잠그고 엉덩이 힌지에 집중하세요.`);
+      }
+      if (p.cardioNames.length) {
+        tips.push(`${p.cardioNames.join(' · ')}: 전력 질주 대신 전환 직후 바로 다음 동작을 시작할 수 있는 페이스(~80%)로 유지하세요.`);
+      }
+      if (p.coreNames.length) {
+        tips.push(`${p.coreNames.join(' · ')}: 허리 아치가 뜨지 않게 갈비뼈를 골반 쪽으로 말아 코어 긴장을 유지하세요.`);
+      }
     } else {
-      if (p.names.length >= 2) tips.push(`Today's combo: [${p.names.slice(0, 3).join(' · ')}].`);
-      if (p.pull && (p.carry || p.hinge)) tips.push('Grip taxes fast today—break sets early and shake out your forearms between transitions.');
-      else if (p.pull) tips.push('Initiate pulls through the lats and break before your form loses tension.');
-      if (p.push && p.squat) tips.push('Exhale sharply out of the squat to drive overhead efficiently and protect your shoulders.');
-      else if (p.push) tips.push('Stop 2–3 reps shy of failure to avoid hitting a wall on pressing volume.');
-      if (p.hinge) tips.push('Brace your core first and hinge from the hips with a neutral spine.');
-      if (p.cardio) tips.push('Pace cardio transitions at ~80% so you can start the next movement without standing around.');
-      if (p.core) tips.push('Keep ribs down and pelvis tucked to load the abs rather than your lower back.');
+      if (p.names.length >= 2) tips.push(`Today's WOD: [${p.names.join(' · ')}].`);
+      if (p.rowErgNames.length) tips.push(`${p.rowErgNames.join(' · ')}: drive with your legs first and exhale smoothly on the recovery.`);
+      if (p.gymPullNames.length) tips.push(`${p.gymPullNames.join(' · ')}: initiate through the lats and break sets before form slips.`);
+      if (p.gymPullNames.length && (p.carryNames.length || p.hingeNames.length)) {
+        tips.push(`Grip management: break sets early and shake out forearms between transitions.`);
+      }
+      if (p.compoundNames.length) tips.push(`${p.compoundNames.join(' · ')}: exhale strongly driving out of the squat to spare your shoulders.`);
+      else if (p.pushNames.length) tips.push(`${p.pushNames.join(' · ')}: stop 2–3 reps shy of failure to avoid hitting a wall.`);
+      if (p.hingeNames.length) tips.push(`${p.hingeNames.join(' · ')}: brace your core first and hinge from the hips with a neutral spine.`);
+      if (p.cardioNames.length) tips.push(`${p.cardioNames.join(' · ')}: pace at ~80% so you can transition smoothly right into the next movement.`);
+      if (p.coreNames.length) tips.push(`${p.coreNames.join(' · ')}: keep ribs down and pelvis tucked to keep load in the abs.`);
     }
     return [base, ...tips].filter(Boolean).join('<br>');
   }
@@ -2499,20 +2519,36 @@ body {
   function analyzeWodPatterns(w) {
     const moves = (w && w.moves) || [];
     const names = [];
+    const rowErgNames = [], gymPullNames = [], pushNames = [], compoundNames = [];
+    const squatNames = [], hingeNames = [], cardioNames = [], carryNames = [], coreNames = [];
     let pull = false, push = false, squat = false, hinge = false, cardio = false, carry = false, core = false;
     moves.forEach(m => {
       const mt = moveText(m);
-      if (mt && mt.name) names.push(mt.name);
+      const label = (mt && mt.name) || m.name || '';
+      if (label) names.push(label);
       const hay = `${m.id || ''} ${m.name || ''} ${mt.name || ''} ${mt.sub || ''}`.toLowerCase();
-      if (/pull|row|ring|rope|chin|lat|t2b|toes|muscle|풀업|로우|로프|턱걸이|토즈투바/.test(hay)) pull = true;
-      if (/push|press|jerk|dip|hspu|bench|burpee|thruster|wall\s?ball|푸시|프레스|버피|쓰러스터|월볼|딥스/.test(hay)) push = true;
-      if (/squat|lunge|thruster|wall\s?ball|box\s?jump|step|pistol|스쿼트|런지|쓰러스터|월볼|박스점프/.test(hay)) squat = true;
-      if (/dead|swing|clean|snatch|rdl|sled|good\s?morning|데드|스윙|클린|스내치|슬레드/.test(hay)) hinge = true;
-      if (/run|row|bike|ski|erg|double|jump|burpee|shuttle|러닝|달리기|로잉|바이크|스키|더블언더|줄넘기|버피|셔틀/.test(hay)) cardio = true;
-      if (/carry|farmer|sled|sandbag|bag|캐리|파머|슬레드|샌드백/.test(hay)) carry = true;
-      if (/sit|plank|t2b|toes|hollow|ghd|v-?up|crunch|싯업|플랭크|코어|토즈투바|할로우/.test(hay)) core = true;
+
+      const isRowErg = /\brow\b|rower|ski\s?erg|로잉|스키/.test(hay) && !/ring\s?row|bent.*row|링\s?로우|벤트.*로우/.test(hay);
+      const isGymPull = /pull|ring\s?row|bent.*row|rope|chin|lat|t2b|toes|muscle|풀업|링\s?로우|벤트.*로우|로프|턱걸이|토즈투바/.test(hay);
+      const isCompound = /thruster|wall\s?ball|cluster|devil|쓰러스터|월볼|클러스터|데빌/.test(hay);
+      const isPush = /push|press|jerk|dip|hspu|bench|푸시|프레스|저크|딥스/.test(hay);
+      const isSquat = /squat|lunge|box\s?jump|step|pistol|스쿼트|런지|박스\s?점프|스텝/.test(hay);
+      const isHinge = /dead|swing|clean|snatch|rdl|good\s?morning|데드|스윙|클린|스내치/.test(hay);
+      const isCardio = /run|bike|double|jump\s?rope|burpee|shuttle|러닝|달리기|바이크|더블언더|줄넘기|버피|셔틀/.test(hay);
+      const isCarry = /carry|farmer|sled|sandbag|캐리|파머|슬레드|샌드백/.test(hay);
+      const isCore = /sit|plank|t2b|toes|hollow|ghd|v-?up|crunch|싯업|플랭크|코어|토즈투바|할로우/.test(hay);
+
+      if (isRowErg) { rowErgNames.push(label); pull = true; cardio = true; }
+      if (isGymPull) { gymPullNames.push(label); pull = true; }
+      if (isCompound) { compoundNames.push(label); push = true; squat = true; }
+      if (isPush) { pushNames.push(label); push = true; }
+      if (isSquat) { squatNames.push(label); squat = true; }
+      if (isHinge) { hingeNames.push(label); hinge = true; }
+      if (isCardio) { cardioNames.push(label); cardio = true; }
+      if (isCarry) { carryNames.push(label); carry = true; }
+      if (isCore) { coreNames.push(label); core = true; }
     });
-    return { names, pull, push, squat, hinge, cardio, carry, core };
+    return { names, rowErgNames, gymPullNames, pushNames, compoundNames, squatNames, hingeNames, cardioNames, carryNames, coreNames, pull, push, squat, hinge, cardio, carry, core };
   }
 
   function wodWarmupLines(w) {
