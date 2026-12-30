@@ -1152,7 +1152,7 @@ body {
         <div class="timer-mode-lbl" id="timerModeLbl">FOR TIME · 30 MIN</div>
         <div class="timer-digits" id="timerDigits">00:00</div>
         <div class="timer-phase" id="timerPhase">준비되면 START를 눌러 주세요</div>
-        <div class="timer-sub" id="timerSub">3-2-1 카운트다운 후 바로 시작됩니다</div>
+        <div class="timer-sub" id="timerSub">10초 카운트다운 후 바로 시작됩니다</div>
 
         <div class="round-counter">
           <button type="button" class="round-btn" id="roundMinus">−</button>
@@ -1387,7 +1387,7 @@ body {
       storySaved: '스토리 카드 이미지 저장 완료!',
       storyTag: '오운완 · TODAY\'S WOD', startTimerBtn: '⏱ 타이머로 시작',
       timerReady: '준비되면 START를 눌러 주세요',
-      timerSubReady: '3-2-1 카운트다운 후 바로 시작됩니다',
+      timerSubReady: '10초 카운트다운 후 바로 시작됩니다',
       timerReset: '초기화', timerLog: '기록 저장',
       timerSettings: '타이머 설정',
       soundOn: '🔊 비프음 ON', soundOff: '🔇 비프음 OFF',
@@ -1447,7 +1447,7 @@ body {
       storySaved: 'Story card saved!',
       storyTag: 'TODAY\'S WOD · DONE', startTimerBtn: '⏱ Start Timer',
       timerReady: 'Hit START when ready',
-      timerSubReady: '3-2-1 countdown before start',
+      timerSubReady: '10s countdown before start',
       timerReset: 'Reset', timerLog: 'Save Log',
       timerSettings: 'Timer Mode',
       soundOn: '🔊 Beeps ON', soundOff: '🔇 Beeps OFF',
@@ -1503,7 +1503,7 @@ body {
       storyBtn: '📸 Tarjeta Story',
       storySaved: '¡Tarjeta guardada!',
       storyTag: 'WOD DE HOY · HECHO', startTimerBtn: '⏱ Iniciar Timer',
-      timerReady: 'Pulsa START para empezar', timerSubReady: 'Cuenta atrás 3-2-1',
+      timerReady: 'Pulsa START para empezar', timerSubReady: 'Cuenta atrás de 10 s',
       timerReset: 'Reiniciar', timerLog: 'Guardar',
       timerSettings: 'Modo de Timer',
       soundOn: '🔊 Pitidos ON', soundOff: '🔇 Pitidos OFF',
@@ -1558,7 +1558,7 @@ body {
       storyBtn: '📸 ストーリー画像',
       storySaved: 'ストーリー画像を保存しました！',
       storyTag: 'TODAY\'S WOD · 完了', startTimerBtn: '⏱ タイマー開始',
-      timerReady: 'STARTを押して開始', timerSubReady: '3-2-1カウントダウン後に開始',
+      timerReady: 'STARTを押して開始', timerSubReady: '10秒カウントダウン後に開始',
       timerReset: 'リセット', timerLog: '記録保存',
       timerSettings: 'タイマー設定',
       soundOn: '🔊 ビープ ON', soundOff: '🔇 ビープ OFF',
@@ -1613,7 +1613,7 @@ body {
       storyBtn: '📸 Story-Karte',
       storySaved: 'Story-Karte gespeichert!',
       storyTag: 'HEUTIGES WOD · FERTIG', startTimerBtn: '⏱ Timer starten',
-      timerReady: 'START drücken', timerSubReady: '3-2-1 Countdown vor Start',
+      timerReady: 'START drücken', timerSubReady: '10s Countdown vor Start',
       timerReset: 'Reset', timerLog: 'Speichern',
       timerSettings: 'Timer-Modus',
       soundOn: '🔊 Signal AN', soundOff: '🔇 Signal AUS',
@@ -1668,7 +1668,7 @@ body {
       storyBtn: '📸 分享卡片',
       storySaved: '已保存分享卡片！',
       storyTag: '今日训练 · 打卡完成', startTimerBtn: '⏱ 启动计时器',
-      timerReady: '点击 START 开始', timerSubReady: '3-2-1 倒计时后开始',
+      timerReady: '点击 START 开始', timerSubReady: '10 秒倒计时后开始',
       timerReset: '重置', timerLog: '保存记录',
       timerSettings: '计时模式',
       soundOn: '🔊 提示音 ON', soundOff: '🔇 提示音 OFF',
@@ -2562,7 +2562,10 @@ body {
             <span class="panel-note">${tr('swapHint')}</span>
           </div>
           <div class="move-list">${movesHtml}</div>
-          <div class="panel-note" style="margin-top:10px;color:var(--text-dim);">💡 ${wodGuideText(w)}</div>
+          <div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.38);color:var(--text);font-size:13.5px;line-height:1.5;">
+            <strong style="color:var(--yellow);display:block;margin-bottom:3px;">💡 COACH TIP · 진행 가이드</strong>
+            ${wodGuideText(w)}
+          </div>
         </div>
         ${cdHtml}
         <div class="wod-actions">
@@ -2697,7 +2700,7 @@ body {
     digits.classList.remove('prep', 'rest', 'done');
     if (state.prepLeft > 0) {
       digits.classList.add('prep');
-      digits.textContent = `00:0${state.prepLeft}`;
+      digits.textContent = `00:${String(state.prepLeft).padStart(2, '0')}`;
       phase.textContent = tr('prep');
       sub.textContent = tr('prepSub');
       return;
@@ -2765,8 +2768,8 @@ body {
   function tickTimer() {
     if (state.prepLeft > 0) {
       state.prepLeft -= 1;
-      if (state.prepLeft > 0) beep(660, 110);
-      else beep(1040, 260);
+      if (state.prepLeft > 0 && state.prepLeft <= 3) beep(660, 110);
+      else if (state.prepLeft === 0) beep(1040, 260);
       syncTimerUI();
       return;
     }
@@ -2798,8 +2801,8 @@ body {
   function startTimer() {
     if (state.timerRunning) return;
     if (state.timerElapsed === 0 && state.prepLeft === 0) {
-      state.prepLeft = 3;
-      beep(660, 100);
+      state.prepLeft = 10;
+      beep(520, 80);
     }
     state.timerRunning = true;
     document.getElementById('timerStartBtn').textContent = 'PAUSE';
