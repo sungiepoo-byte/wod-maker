@@ -3527,7 +3527,7 @@ body {
         if (Array.isArray(data.result.warmup) && data.result.warmup.length) { wodObj.aiWarmup = data.result.warmup; wodObj.warmup = data.result.warmup; }
         if (Array.isArray(data.result.cooldown) && data.result.cooldown.length) { wodObj.aiCooldown = data.result.cooldown; wodObj.cooldown = data.result.cooldown; }
         wodObj.aiLive = true;
-        saveState();
+        saveCurrentWod();
         renderWod();
       } else {
         const msg = (data && data.error) || '';
@@ -3576,7 +3576,7 @@ body {
         if (wObj.aiCooldown.length) wObj.cooldown = wObj.aiCooldown;
         wObj.aiLive = true;
         state.currentWod = wObj;
-        saveState();
+        saveCurrentWod();
         renderWod();
       } else {
         const msg = (data && data.error) || '';
