@@ -1,0 +1,9 @@
+{
+  "appId": "com.wodmaker.crossfithyrox",
+  "appName": "WOD 메이커",
+  "webDir": "docs",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#101215"
+  }
+}

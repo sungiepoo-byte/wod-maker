@@ -1,0 +1,16 @@
+{
+  "name": "wod-maker-crossfit-hyrox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CrossFit & HYROX WOD Maker with built-in LED timer",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

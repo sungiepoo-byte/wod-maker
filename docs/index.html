@@ -1,0 +1,2171 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WOD 메이커 · 크로스핏 &amp; 하이록스</title>
+<style>
+/*
+  Design Exploration (own-look):
+  1. CrossFit Box Chalkboard & HYROX Wall Timer — matte gym-floor charcoal (#111316),
+     chalk-white lettering (#F4F5F7), HYROX competition yellow (#F5C518), stark red
+     timer button (#EF4444).
+  2. Red rubber running-track lane sheet with white lane stripes and split clock.
+  3. Brushed steel gym locker tag with punched metal labels.
+
+  Chosen: #1 — The Box WOD Board & Wall Timer.
+  Fits the user's CrossFit Rookie training & HYROX race-prep vibe directly:
+  walking into the box, glancing at the matte WOD board, checking available gear,
+  and smashing START on the giant LED wall timer.
+*/
+
+:root {
+  --bg: #101215;
+  --surface: #191C21;
+  --surface-2: #22262D;
+  --surface-3: #2C313A;
+  --line: #2F343E;
+  --line-strong: #434A57;
+  --text: #F4F5F7;
+  --text-dim: #A6AEBC;
+  --text-muted: #7C8594;
+  --yellow: #F5C518;
+  --yellow-ink: #111316;
+  --yellow-soft: rgba(245, 197, 24, 0.14);
+  --cyan: #38BDF8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --green: #34D399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --red: #F87171;
+  --red-solid: #DC2626;
+  --red-soft: rgba(248, 113, 113, 0.14);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --font-display: 'Barlow Condensed', 'Pretendard', sans-serif;
+  --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-clock: 'DSEG7 Classic', 'Barlow Condensed', monospace;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(16, 18, 21, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.03em;
+  color: var(--yellow);
+  line-height: 1;
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gear-count-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.gear-count-btn:active { transform: scale(0.97); }
+.gear-count-btn .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--yellow);
+}
+
+/* Layout */
+.shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 16px 24px;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+@media (min-width: 860px) {
+  .builder-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .sticky-right {
+    position: sticky;
+    top: 72px;
+  }
+}
+
+/* Cards / Sections */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel-note {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* Style segmented switch */
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.seg-btn {
+  min-height: 52px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.seg-btn span.en {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.seg-btn.active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--yellow-ink);
+}
+.seg-btn:active { transform: scale(0.97); }
+
+/* Chips */
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.12s;
+}
+.chip:active { transform: scale(0.96); }
+.chip.active {
+  background: var(--yellow-soft);
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+.chip.alt-active {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.chip.small {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* Duration Slider */
+.dur-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.dur-big {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--yellow);
+  line-height: 1;
+}
+.dur-big small {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+.range-input {
+  width: 100%;
+  accent-color: var(--yellow);
+  height: 28px;
+  margin: 4px 0 10px;
+  cursor: pointer;
+}
+
+/* Quick equipment input */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.text-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+.text-input::placeholder { color: var(--text-muted); }
+.text-input:focus { outline: none; border-color: var(--yellow); }
+
+.btn-secondary {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-3);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-secondary:active { transform: scale(0.97); }
+
+/* Photo upload zone */
+.photo-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.upload-label {
+  flex: 1;
+  min-width: 170px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.upload-label:active { border-color: var(--yellow); color: var(--yellow); }
+.upload-label input { display: none; }
+
+.ask-ai-link {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.ask-ai-link:active { transform: scale(0.97); }
+
+.photo-preview-box {
+  display: none;
+  position: relative;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+.photo-preview-box.show { display: block; }
+.photo-preview-box img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.photo-preview-meta {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-dim);
+  background: var(--surface-2);
+}
+.link-clear {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.parse-toast {
+  display: none;
+  font-size: 13px;
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+.parse-toast.show { display: block; }
+
+/* Gear categories */
+.gear-group {
+  margin-top: 12px;
+}
+.gear-group-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+@media (min-width: 500px) {
+  .gear-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.gear-btn {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  transition: all 0.12s;
+}
+.gear-btn .chk {
+  width: 16px; height: 16px;
+  border-radius: 5px;
+  border: 1.5px solid var(--line-strong);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: transparent;
+}
+.gear-btn.active {
+  background: var(--yellow-soft);
+  border-color: var(--yellow);
+  color: var(--text);
+}
+.gear-btn.active .chk {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--yellow-ink);
+}
+
+/* Primary CTA */
+.cta-generate {
+  width: 100%;
+  min-height: 58px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  transition: transform 0.1s, filter 0.12s;
+}
+.cta-generate:active { transform: scale(0.98); filter: brightness(0.95); }
+
+/* WOD Board Result */
+.wod-board {
+  background: #14171B;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.wod-hero {
+  background: linear-gradient(135deg, #1E2229 0%, #14171B 100%);
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wod-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text);
+}
+.badge.yellow {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+.badge.cyan {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+.badge.green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.wod-name {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+.wod-structure {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: 0.03em;
+  margin: 0 0 10px;
+}
+
+.wod-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.stat-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+.stat-lbl {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.wod-block {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.wod-block:last-child { border-bottom: none; }
+
+.block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.block-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.move-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.move-main { min-width: 0; flex: 1; }
+.move-rx {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--yellow);
+  margin-right: 6px;
+}
+.move-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.move-meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+.swap-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.swap-btn:active { color: var(--yellow); border-color: var(--yellow); }
+
+.wod-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 8px;
+  padding: 14px 18px;
+  background: var(--surface);
+}
+.btn-start-timer {
+  min-height: 50px;
+  border: none;
+  border-radius: 12px;
+  background: var(--red-solid);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-start-timer:active { transform: scale(0.97); }
+.btn-regen {
+  min-height: 50px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-regen:active { transform: scale(0.97); }
+
+/* Sub-lists (warmup/cooldown) */
+.plain-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+.plain-list li { margin-bottom: 4px; }
+
+/* Timer View */
+.timer-shell {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.timer-wall {
+  background: #0B0D10;
+  border: 2px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 24px 18px 20px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.timer-mode-lbl {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.timer-digits {
+  font-family: var(--font-clock);
+  font-size: clamp(56px, 16vw, 84px);
+  color: var(--yellow);
+  letter-spacing: 0.04em;
+  line-height: 1.08;
+  margin: 8px 0 10px;
+}
+.timer-digits.prep { color: var(--red); }
+.timer-digits.rest { color: var(--green); }
+.timer-digits.done { color: var(--cyan); }
+
+.timer-phase {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  min-height: 24px;
+}
+.timer-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+.round-counter {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.round-btn {
+  min-width: 54px;
+  min-height: 54px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.round-btn:active { background: var(--yellow); color: var(--yellow-ink); }
+.round-val {
+  min-width: 110px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.timer-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.t-btn {
+  min-height: 54px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.t-btn.go {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--yellow-ink);
+}
+.t-btn.stop {
+  background: var(--red-solid);
+  border-color: var(--red-solid);
+  color: #FFFFFF;
+}
+.t-btn:active { transform: scale(0.97); }
+
+/* History Log */
+.log-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.log-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.log-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+.log-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.log-score {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--yellow);
+  margin: 4px 0;
+}
+.log-meta {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.log-del {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.log-del:hover { color: var(--red); }
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+/* Bottom Nav */
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 40;
+  background: rgba(16, 18, 21, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.tab-btn {
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.tab-btn .ico { font-size: 18px; line-height: 1; }
+.tab-btn.active {
+  background: var(--yellow-soft);
+  color: var(--yellow);
+}
+
+/* Save modal (inline sheet, never alert/confirm) */
+.sheet-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0,0,0,0.72);
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.sheet-backdrop.show { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 18px;
+}
+.sheet h3 { margin: 0 0 12px; font-size: 18px; }
+.field-lbl {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  margin: 10px 0 4px;
+}
+.sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+</style>
+<meta name="theme-color" content="#101215">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WOD 메이커">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">WOD</span>
+    <span class="brand-sub">크로스핏 · 하이록스 메이커</span>
+  </div>
+  <button class="gear-count-btn" id="jumpGearBtn" type="button">
+    <span class="dot"></span>
+    <span id="topGearCount">기구 0개</span>
+  </button>
+</header>
+
+<main class="shell">
+  <!-- VIEW 1: BUILDER -->
+  <section class="view active" id="view-builder">
+    <div class="builder-grid">
+      <div>
+        <!-- Step 1: Style & Format -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">1. 운동 스타일 &amp; 방식</h2>
+          </div>
+          <div class="seg-row" id="styleRow">
+            <button type="button" class="seg-btn active" data-style="crossfit">
+              <span class="en">CROSSFIT</span>
+              <span>크로스핏</span>
+            </button>
+            <button type="button" class="seg-btn" data-style="hyrox">
+              <span class="en">HYROX</span>
+              <span>하이록스</span>
+            </button>
+            <button type="button" class="seg-btn" data-style="hybrid">
+              <span class="en">HYBRID</span>
+              <span>믹스</span>
+            </button>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <div class="panel-note" style="margin-bottom: 8px;">진행 방식 (Format)</div>
+            <div class="chip-wrap" id="formatRow">
+              <button type="button" class="chip active" data-format="for_time">For Time</button>
+              <button type="button" class="chip" data-format="emom">EMOM</button>
+              <button type="button" class="chip" data-format="amrap">AMRAP</button>
+              <button type="button" class="chip" data-format="e2mom">E2MOM</button>
+              <button type="button" class="chip" data-format="chipper">Chipper</button>
+              <button type="button" class="chip" data-format="tabata">Tabata</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Duration & Level & Focus -->
+        <div class="panel">
+          <div class="dur-head">
+            <h2 class="panel-title">2. 목표 운동 시간</h2>
+            <div class="dur-big"><span id="durVal">30</span><small>분</small></div>
+          </div>
+          <input type="range" class="range-input" id="durSlider" min="8" max="90" step="1" value="30">
+          <div class="chip-wrap" id="durChips">
+            <button type="button" class="chip small" data-dur="12">12분</button>
+            <button type="button" class="chip small" data-dur="15">15분</button>
+            <button type="button" class="chip small" data-dur="20">20분</button>
+            <button type="button" class="chip small active" data-dur="30">30분</button>
+            <button type="button" class="chip small" data-dur="40">40분</button>
+            <button type="button" class="chip small" data-dur="45">45분</button>
+            <button type="button" class="chip small" data-dur="60">60분</button>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+            <div>
+              <div class="panel-note" style="margin-bottom: 6px;">난이도 (Scaling)</div>
+              <div class="chip-wrap" id="levelRow">
+                <button type="button" class="chip small" data-level="rx">Rx</button>
+                <button type="button" class="chip small active" data-level="inter">중급</button>
+                <button type="button" class="chip small" data-level="scaled">초급</button>
+              </div>
+            </div>
+            <div>
+              <div class="panel-note" style="margin-bottom: 6px;">포커스</div>
+              <div class="chip-wrap" id="focusRow">
+                <button type="button" class="chip small alt-active" data-focus="full">전신</button>
+                <button type="button" class="chip small" data-focus="engine">심폐</button>
+                <button type="button" class="chip small" data-focus="lower">하체</button>
+                <button type="button" class="chip small" data-focus="upper">상체</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="chip small alt-active" id="toggleWarmup">웜업·쿨다운 포함 ON</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Equipment -->
+        <div class="panel" id="gearPanel">
+          <div class="panel-head">
+            <h2 class="panel-title">3. 사용 가능한 기구</h2>
+            <span class="panel-note" id="gearSelNote">선택됨</span>
+          </div>
+
+          <div class="photo-bar">
+            <label class="upload-label">
+              <span>📷 사진 찍기 / 올리기</span>
+              <input type="file" id="gearPhotoInput" accept="image/*" capture="environment">
+            </label>
+            <a class="ask-ai-link" href="prompt:WOD 메이커에 기구 사진 올릴게요! 사진 보고 기구 파악해서 내 미니앱에 프로그램 짜 줘.">🤖 사진으로 AI 요청</a>
+          </div>
+
+          <div class="photo-preview-box" id="photoPreviewBox">
+            <img id="photoPreviewImg" alt="올린 운동기구 사진">
+            <div class="photo-preview-meta">
+              <span>사진을 보며 아래 기구를 터치해 선택하거나, 위 'AI 요청'을 눌러 주세요.</span>
+              <button type="button" class="link-clear" id="clearPhotoBtn">삭제</button>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <input type="text" class="text-input" id="gearTextInput" placeholder="예: 로잉, 케틀벨, 덤벨, 풀업바 있어 (음성입력 OK)">
+            <button type="button" class="btn-secondary" id="parseGearBtn">자동 선택</button>
+          </div>
+          <div class="parse-toast" id="parseToast"></div>
+
+          <div class="panel-note" style="margin-bottom: 6px;">빠른 프리셋</div>
+          <div class="chip-wrap" id="presetRow">
+            <button type="button" class="chip small" data-preset="box">크로스핏 박스</button>
+            <button type="button" class="chip small" data-preset="hyrox">하이록스 풀세트</button>
+            <button type="button" class="chip small" data-preset="gym">일반 헬스장</button>
+            <button type="button" class="chip small" data-preset="home">홈트 · 맨몸</button>
+            <button type="button" class="chip small" id="saveCustomPresetBtn">현재 기구 저장</button>
+            <button type="button" class="chip small" id="loadCustomPresetBtn" style="display:none;">내 기구 불러오기</button>
+          </div>
+
+          <div id="gearCategories"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT / RESULT -->
+      <div class="sticky-right">
+        <button type="button" class="cta-generate" id="generateBtn">
+          <span>⚡</span>
+          <span>맞춤 WOD 생성하기</span>
+        </button>
+
+        <div id="wodOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: TIMER -->
+  <section class="view" id="view-timer">
+    <div class="timer-shell">
+      <div class="timer-wall">
+        <div class="timer-mode-lbl" id="timerModeLbl">FOR TIME · 30 MIN</div>
+        <div class="timer-digits" id="timerDigits">00:00</div>
+        <div class="timer-phase" id="timerPhase">준비되면 START를 눌러 주세요</div>
+        <div class="timer-sub" id="timerSub">3-2-1 카운트다운 후 바로 시작됩니다</div>
+
+        <div class="round-counter">
+          <button type="button" class="round-btn" id="roundMinus">−</button>
+          <div class="round-val"><span id="roundCount">0</span> <small style="font-size:15px;color:var(--text-dim);">R</small></div>
+          <button type="button" class="round-btn" id="roundPlus">+</button>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button type="button" class="t-btn" id="timerResetBtn">초기화</button>
+        <button type="button" class="t-btn go" id="timerStartBtn">START</button>
+        <button type="button" class="t-btn stop" id="timerLogBtn">기록 저장</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">타이머 설정</h2>
+          <button type="button" class="chip small alt-active" id="toggleSound">🔊 비프음 ON</button>
+        </div>
+        <div class="chip-wrap" id="timerModeChips">
+          <button type="button" class="chip small active" data-tmode="for_time">For Time (업)</button>
+          <button type="button" class="chip small" data-tmode="amrap">AMRAP (다운)</button>
+          <button type="button" class="chip small" data-tmode="emom">EMOM (1분)</button>
+          <button type="button" class="chip small" data-tmode="e2mom">E2MOM (2분)</button>
+          <button type="button" class="chip small" data-tmode="tabata">Tabata (20/10)</button>
+        </div>
+      </div>
+
+      <div class="panel" id="timerWodPreview">
+        <div class="panel-note">현재 선택된 WOD가 여기에 표시됩니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: HISTORY -->
+  <section class="view" id="view-history">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">내 WOD 기록</h2>
+        <span class="panel-note" id="logSummary">0회 완료</span>
+      </div>
+      <div id="logStats" class="wod-stats" style="margin-top:0;">
+        <div class="stat-box"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">누적 WOD</div></div>
+        <div class="stat-box"><div class="stat-val" id="statMinutes">0</div><div class="stat-lbl">누적 분</div></div>
+        <div class="stat-box"><div class="stat-val" id="statWeek">0</div><div class="stat-lbl">최근 7일</div></div>
+      </div>
+    </div>
+    <div id="logList"></div>
+  </section>
+</main>
+
+<!-- Bottom Tab Bar -->
+<nav class="tabbar">
+  <button type="button" class="tab-btn active" data-tab="builder">
+    <span class="ico">🏋️</span>
+    <span>WOD 생성</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="timer">
+    <span class="ico">⏱️</span>
+    <span>타이머</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="history">
+    <span class="ico">📋</span>
+    <span>기록</span>
+  </button>
+</nav>
+
+<!-- Save Log Sheet -->
+<div class="sheet-backdrop" id="saveSheet">
+  <div class="sheet">
+    <h3>운동 기록 저장</h3>
+    <div class="panel-note" id="saveSheetTitle"></div>
+    <label class="field-lbl" for="logScoreInput">기록 (시간 / 라운드+렙)</label>
+    <input type="text" class="text-input" id="logScoreInput" placeholder="예: 24:35 또는 5R + 12">
+    <label class="field-lbl" for="logRpeInput">체감 강도 (RPE 1~10)</label>
+    <input type="range" class="range-input" id="logRpeInput" min="1" max="10" value="8">
+    <div style="text-align:right;font-size:13px;color:var(--yellow);font-weight:700;">RPE <span id="logRpeVal">8</span> / 10</div>
+    <label class="field-lbl" for="logMemoInput">메모 (중량, 컨디션 등)</label>
+    <input type="text" class="text-input" id="logMemoInput" placeholder="예: 덤벨 22.5kg Rx, 로잉 페이스 좋았음">
+    <div class="sheet-actions">
+      <button type="button" class="btn-secondary" id="cancelSaveBtn">취소</button>
+      <button type="button" class="cta-generate" style="margin:0;min-height:46px;font-size:15px;" id="confirmSaveBtn">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // === EQUIPMENT CATALOG ===
+  const GEAR = [
+    // Cardio / Ergs
+    { id: 'row', name: '로잉머신', cat: '에르그 · 유산소', keys: ['로잉', '로워', 'row', 'rowing', '컨셉2', 'concept2'] },
+    { id: 'ski', name: '스키에르그', cat: '에르그 · 유산소', keys: ['스키에르그', '스키', 'ski', 'skierg'] },
+    { id: 'bike', name: '어썰트/에어바이크', cat: '에르그 · 유산소', keys: ['어썰트', '에어바이크', '바이크에르그', '사이클', '자전거', 'bike', 'assault', 'echo'] },
+    { id: 'treadmill', name: '트레드밀/달리기', cat: '에르그 · 유산소', keys: ['트레드밀', '러닝머신', '달리기', '런닝', '러닝', 'run', 'treadmill'] },
+    { id: 'rope', name: '줄넘기', cat: '에르그 · 유산소', keys: ['줄넘기', '더블언더', '싱글언더', 'jump rope', 'du'] },
+    // Free Weights
+    { id: 'db', name: '덤벨', cat: '프리웨이트', keys: ['덤벨', '아령', 'db', 'dumbbell'] },
+    { id: 'kb', name: '케틀벨', cat: '프리웨이트', keys: ['케틀벨', 'kb', 'kettlebell'] },
+    { id: 'bb', name: '바벨 · 원판', cat: '프리웨이트', keys: ['바벨', '원판', '플레이트', 'bb', 'barbell', '랙'] },
+    { id: 'wallball', name: '월볼 / 메디신볼', cat: '프리웨이트', keys: ['월볼', '메디신볼', 'wallball', 'medball'] },
+    { id: 'sandbag', name: '샌드백', cat: '프리웨이트', keys: ['샌드백', 'sandbag', '모래주머니'] },
+    // Rig / Hyrox / Bodyweight
+    { id: 'pullup', name: '풀업바 / 리그', cat: '체조 · 하이록스', keys: ['풀업', '철봉', '리그', 'pullup', 'rig', '턱걸이'] },
+    { id: 'box', name: '플라이오박스', cat: '체조 · 하이록스', keys: ['박스', '플라이오', 'box'] },
+    { id: 'sled', name: '슬레드 (썰매)', cat: '체조 · 하이록스', keys: ['슬레드', '썰매', 'sled', 'prowler'] },
+    { id: 'ring', name: '짐내스틱 링', cat: '체조 · 하이록스', keys: ['링', 'ring', '머슬업'] },
+    { id: 'bench', name: '벤치', cat: '체조 · 하이록스', keys: ['벤치', 'bench'] },
+    { id: 'bw', name: '맨몸 (항상 가능)', cat: '체조 · 하이록스', keys: ['맨몸', '매트', '홈트', '푸쉬업', '버피', '스쿼트', '런지', 'bodyweight'] },
+  ];
+
+  const PRESETS = {
+    box: ['row', 'bike', 'rope', 'db', 'kb', 'bb', 'wallball', 'pullup', 'box', 'bw'],
+    hyrox: ['row', 'ski', 'treadmill', 'kb', 'wallball', 'sandbag', 'sled', 'bw'],
+    gym: ['row', 'treadmill', 'bike', 'db', 'kb', 'bb', 'pullup', 'bench', 'box', 'bw'],
+    home: ['db', 'rope', 'bw']
+  };
+
+  // === MOVEMENT LIBRARY ===
+  // tags: style (cf/hx/both), focus (engine/lower/upper/core/full), unit (rep/cal/m)
+  const MOVES = [
+    // Cardio / Monostructural
+    { id: 'row_cal', name: '로잉 (Row)', eq: 'row', cat: 'cardio', focus: 'engine', rx: [18, 15, 12], unit: 'cal', hyroxRx: [1000, 750, 500], hyroxUnit: 'm', note: '스트로크 파워 일정하게, 돌아올 때 호흡 정리' },
+    { id: 'ski_cal', name: '스키에르그 (SkiErg)', eq: 'ski', cat: 'cardio', focus: 'engine', rx: [16, 12, 10], unit: 'cal', hyroxRx: [1000, 750, 500], hyroxUnit: 'm', note: '팔보다 힙 힌지와 복압으로 당기기' },
+    { id: 'bike_cal', name: '에어바이크 (Bike)', eq: 'bike', cat: 'cardio', focus: 'engine', rx: [16, 12, 9], unit: 'cal', hyroxRx: [1200, 1000, 800], hyroxUnit: 'm', note: '초반 오버페이스 금지, 80~85% 페이스 유지' },
+    { id: 'run', name: '러닝 / 트레드밀', eq: 'treadmill', cat: 'cardio', focus: 'engine', rx: [400, 300, 200], unit: 'm', hyroxRx: [1000, 800, 500], hyroxUnit: 'm', note: '착지 리듬 일정하게, 스테이션 직전 100m 호흡 가다듬기' },
+    { id: 'du', name: '더블언더 (DU)', eq: 'rope', cat: 'cardio', focus: 'engine', rx: [50, 35, 60], unit: '회', sub: '초급: 싱글언더 60회', note: '팔꿈치는 몸 옆, 손목으로 빠르게 회전' },
+    { id: 'shuttle', name: '셔틀런 (10m 왕복)', eq: 'bw', cat: 'cardio', focus: 'engine', rx: [12, 10, 8], unit: '회', note: '턴할 때 낮게 밟고 빠르게 가속' },
+
+    // Hyrox & Loaded Carries / Sleds
+    { id: 'sled_push', name: '슬레드 푸쉬 (Sled Push)', eq: 'sled', cat: 'hyrox', focus: 'lower', rx: [50, 50, 25], unit: 'm', sub: 'Rx 152/102kg · 중급 102/72kg', note: '팔 펴고 몸을 대각선으로 숙여 잔걸음 추진' },
+    { id: 'sled_pull', name: '슬레드 풀 (Sled Pull)', eq: 'sled', cat: 'hyrox', focus: 'upper', rx: [50, 50, 25], unit: 'm', sub: 'Rx 103/78kg · 중급 78/53kg', note: '다리 체중 이동으로 뒤로 걸으며 로프 당기기' },
+    { id: 'farmers_kb', name: '파머스 캐리 (KB)', eq: 'kb', cat: 'hyrox', focus: 'full', rx: [100, 80, 60], unit: 'm', sub: 'Rx 2×24/16kg · 중급 2×16/12kg', note: '어깨 내리고 코어 잠근 채 빠른 보폭 유지' },
+    { id: 'farmers_db', name: '파머스 캐리 (DB)', eq: 'db', cat: 'hyrox', focus: 'full', rx: [100, 80, 60], unit: 'm', sub: 'Rx 2×22.5/15kg · 중급 2×15/10kg', note: '어깨 으쓱 금지, 시선 정면' },
+    { id: 'sandbag_lunge', name: '샌드백 워킹 런지', eq: 'sandbag', cat: 'hyrox', focus: 'lower', rx: [40, 30, 20], unit: '회', sub: 'Rx 20/10kg · 중급 15/10kg', note: '무릎 지면 터치 후 뒤꿈치로 일어나기' },
+    { id: 'wallball', name: '월볼 샷 (Wall Ball)', eq: 'wallball', cat: 'hyrox', focus: 'lower', rx: [25, 20, 15], unit: '회', sub: 'Rx 9/6kg · 중급 6/4kg', note: '스쿼트 깊이 유지, 내려오면서 바로 리듬 타기' },
+
+    // Dumbbell / Kettlebell / Barbell
+    { id: 'db_thruster', name: '덤벨 쓰러스터', eq: 'db', cat: 'weight', focus: 'full', rx: [15, 12, 10], unit: '회', sub: 'Rx 2×22.5/15kg · 중급 2×15/10kg', note: '스쿼트 반동으로 머리 위까지 한 번에 밀기' },
+    { id: 'db_snatch', name: '덤벨 스내치 (교대)', eq: 'db', cat: 'weight', focus: 'full', rx: [20, 16, 12], unit: '회', sub: 'Rx 22.5/15kg · 중급 15/10kg', note: '몸 가까이 붙여서 하이풀 후 오버헤드 락아웃' },
+    { id: 'db_lunge', name: '덤벨 런지 (프론트/캐리)', eq: 'db', cat: 'weight', focus: 'lower', rx: [20, 16, 12], unit: '회', sub: 'Rx 2×15/10kg · 중급 2×10/7.5kg', note: '상체 세우고 좌우 무릎 균형 있게' },
+    { id: 'db_devil', name: '데빌 프레스 (DB)', eq: 'db', cat: 'weight', focus: 'full', rx: [12, 10, 8], unit: '회', sub: 'Rx 2×22.5/15kg · 중급 2×15/10kg', note: '버피 후 허리 중립 유지하며 힙스윙으로 오버헤드' },
+    { id: 'kb_swing', name: '케틀벨 스윙 (아메리칸)', eq: 'kb', cat: 'weight', focus: 'lower', rx: [24, 20, 15], unit: '회', sub: 'Rx 24/16kg · 중급 16/12kg', note: '팔로 들지 말고 힙 스냅으로 폭발적으로' },
+    { id: 'kb_goblet', name: '고블릿 스쿼트 (KB)', eq: 'kb', cat: 'weight', focus: 'lower', rx: [20, 15, 12], unit: '회', sub: 'Rx 24/16kg · 중급 16/12kg', note: '팔꿈치 안쪽으로 무릎 밀며 앉기' },
+    { id: 'kb_clean', name: '케틀벨 클린 & 저크', eq: 'kb', cat: 'weight', focus: 'upper', rx: [16, 12, 10], unit: '회', sub: 'Rx 2×24/16kg · 중급 2×16/12kg', note: '손목 꺾이지 않게 랙 포지션 안정화' },
+    { id: 'bb_dead', name: '바벨 데드리프트', eq: 'bb', cat: 'weight', focus: 'lower', rx: [15, 12, 10], unit: '회', sub: 'Rx 102/70kg · 중급 70/50kg', note: '바벨이 정강이를 스치듯 수직으로' },
+    { id: 'bb_clean', name: '바벨 파워 클린', eq: 'bb', cat: 'weight', focus: 'full', rx: [12, 10, 8], unit: '회', sub: 'Rx 61/43kg · 중급 43/30kg', note: '힙 익스텐션 후 빠르게 팔꿈치 앞으로' },
+    { id: 'bb_thruster', name: '바벨 쓰러스터', eq: 'bb', cat: 'weight', focus: 'full', rx: [12, 10, 8], unit: '회', sub: 'Rx 43/30kg · 중급 30/20kg', note: '최소 2세트로 끊어 가며 심박 관리' },
+    { id: 'bb_fsquat', name: '프론트 스쿼트', eq: 'bb', cat: 'weight', focus: 'lower', rx: [15, 12, 10], unit: '회', sub: 'Rx 61/43kg · 중급 43/30kg', note: '팔꿈치 높게 들고 상체 수직 유지' },
+    { id: 'bb_pushpress', name: '바벨 푸쉬 프레스', eq: 'bb', cat: 'weight', focus: 'upper', rx: [15, 12, 10], unit: '회', sub: 'Rx 52/35kg · 중급 35/25kg', note: '딥-드라이브 수직으로, 락아웃 확실히' },
+    { id: 'db_bench', name: '덤벨 벤치 프레스', eq: 'bench', req2: 'db', cat: 'weight', focus: 'upper', rx: [16, 12, 10], unit: '회', sub: '견갑 고정 후 가슴 중앙 컨트롤', note: '내릴 때 천천히, 밀 때 힘있게' },
+
+    // Gymnastics / Box / Bodyweight
+    { id: 'pullup', name: '풀업 (Pull-up)', eq: 'pullup', cat: 'gym', focus: 'upper', rx: [15, 10, 8], unit: '회', sub: '초급: 밴드/링로우/점핑풀업', note: '턱이 바 위를 확실히 넘도록' },
+    { id: 't2b', name: '토즈 투 바 (T2B)', eq: 'pullup', cat: 'gym', focus: 'upper', rx: [15, 10, 12], unit: '회', sub: '초급: 니 레이즈 12회', note: '할로우-아치 리듬 유지하며 코어로 끌어올리기' },
+    { id: 'ring_row', name: '링 로우 / 링 딥', eq: 'ring', cat: 'gym', focus: 'upper', rx: [15, 12, 10], unit: '회', note: '몸 일직선 유지, 가슴이 링에 닿도록' },
+    { id: 'box_jump', name: '박스 점프', eq: 'box', cat: 'gym', focus: 'lower', rx: [18, 15, 12], unit: '회', sub: 'Rx 24/20" · 초급 스텝업', note: '위에서 힙 완전히 펴고 안전하게 스텝다운' },
+    { id: 'box_over', name: '버피 박스 점프 오버', eq: 'box', cat: 'gym', focus: 'full', rx: [12, 10, 8], unit: '회', note: '박스 앞에서 낮게 접고 일정한 템포 유지' },
+    { id: 'burpee', name: '버피 (Burpee)', eq: 'bw', cat: 'gym', focus: 'full', rx: [15, 12, 10], unit: '회', note: '가슴·허벅지 바닥 터치 후 가볍게 점프' },
+    { id: 'b_broad', name: '버피 브로드 점프', eq: 'bw', cat: 'hyrox', focus: 'full', rx: [15, 12, 8], unit: '회', note: '하이록스 규정: 양발 착지 후 바로 다음 버피' },
+    { id: 'air_squat', name: '에어 스쿼트', eq: 'bw', cat: 'gym', focus: 'lower', rx: [30, 24, 20], unit: '회', note: '무릎 바깥 방향, 골반 높이까지 확실히' },
+    { id: 'pushup', name: '푸쉬업 (Push-up)', eq: 'bw', cat: 'gym', focus: 'upper', rx: [20, 15, 10], unit: '회', note: '가슴 바닥 터치, 팔꿈치 45도 유지' },
+    { id: 'situp', name: '싯업 / V-업', eq: 'bw', cat: 'gym', focus: 'core', rx: [25, 20, 15], unit: '회', note: '어깨가 골반 앞을 넘도록 끝까지 올라오기' },
+    { id: 'lunge_bw', name: '워킹 런지 (맨몸)', eq: 'bw', cat: 'gym', focus: 'lower', rx: [30, 24, 20], unit: '회', note: '앞무릎 발끝 넘지 않게 체중 분산' },
+    { id: 'plank', name: '할로우 락 / 플랭크', eq: 'bw', cat: 'gym', focus: 'core', rx: [45, 35, 30], unit: '초', note: '허리 뜨지 않게 복부 꽉 잠그기' },
+  ];
+
+  // === STATE ===
+  const state = {
+    style: 'crossfit',
+    format: 'for_time',
+    duration: 30,
+    level: 'inter',
+    focus: 'full',
+    includeWarmup: true,
+    gear: new Set(PRESETS.box),
+    customPreset: null,
+    currentWod: null,
+    logs: [],
+    soundOn: true,
+    // timer
+    timerMode: 'for_time',
+    timerRunning: false,
+    timerId: null,
+    timerElapsed: 0,
+    timerLimitSec: 1800,
+    prepLeft: 0,
+    rounds: 0,
+    lastBeepKey: ''
+  };
+
+  // === LOCALSTORAGE HELPERS (key-per-item!) ===
+  function safeGet(k, fallback) {
+    try {
+      const v = localStorage.getItem(k);
+      return v ? JSON.parse(v) : fallback;
+    } catch { return fallback; }
+  }
+  function safeSet(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+  }
+  function safeRemove(k) {
+    try { localStorage.removeItem(k); } catch {}
+  }
+
+  function loadAll() {
+    const cfg = safeGet('wod_cfg', null);
+    if (cfg) {
+      state.style = cfg.style || 'crossfit';
+      state.format = cfg.format || 'for_time';
+      state.duration = Number(cfg.duration) || 30;
+      state.level = cfg.level || 'inter';
+      state.focus = cfg.focus || 'full';
+      state.includeWarmup = cfg.includeWarmup !== false;
+    }
+    const savedGear = safeGet('wod_gear', null);
+    if (Array.isArray(savedGear) && savedGear.length > 0) {
+      state.gear = new Set(savedGear);
+    }
+    const cp = safeGet('wod_custom_preset', null);
+    if (Array.isArray(cp) && cp.length > 0) {
+      state.customPreset = cp;
+    }
+    const cur = safeGet('wod_current', null);
+    if (cur && cur.moves) {
+      state.currentWod = cur;
+    }
+    // Load logs stored as individual keys `wod_log_*`
+    const logs = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('wod_log_')) {
+          const item = safeGet(k, null);
+          if (item && item.id) logs.push(item);
+        }
+      }
+    } catch {}
+    logs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    state.logs = logs;
+  }
+
+  function saveCfg() {
+    safeSet('wod_cfg', {
+      style: state.style,
+      format: state.format,
+      duration: state.duration,
+      level: state.level,
+      focus: state.focus,
+      includeWarmup: state.includeWarmup
+    });
+  }
+
+  function saveGear() {
+    safeSet('wod_gear', Array.from(state.gear));
+  }
+
+  function saveCurrentWod() {
+    if (state.currentWod) safeSet('wod_current', state.currentWod);
+  }
+
+  // === AUDIO BEEP (guarded for older WebViews) ===
+  let audioCtx = null;
+  function beep(freq, dur) {
+    if (!state.soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq || 880;
+      gain.gain.value = 0.14;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); }, dur || 120);
+    } catch {}
+  }
+
+  // === HELPERS ===
+  function randPick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function levelIdx() {
+    return state.level === 'rx' ? 0 : (state.level === 'inter' ? 1 : 2);
+  }
+  function levelLabel() {
+    return state.level === 'rx' ? 'Rx' : (state.level === 'inter' ? '중급' : '초급 (Scaled)');
+  }
+  function formatLabel(fmt) {
+    const map = {
+      for_time: 'For Time',
+      emom: 'EMOM',
+      amrap: 'AMRAP',
+      e2mom: 'E2MOM',
+      chipper: 'Chipper',
+      tabata: 'Tabata'
+    };
+    return map[fmt] || fmt;
+  }
+  function styleLabel(st) {
+    return st === 'crossfit' ? '크로스핏' : (st === 'hyrox' ? '하이록스' : '하이브리드');
+  }
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function availableMoves() {
+    return MOVES.filter(m => {
+      if (!state.gear.has(m.eq)) return false;
+      if (m.req2 && !state.gear.has(m.req2)) return false;
+      return true;
+    });
+  }
+
+  // === SMART WOD GENERATOR ===
+  const CF_NAMES = ['IRON ENGINE', 'MIDNIGHT GRIND', 'BOX BREAKER', 'THRESHOLD LAB', 'REDLINE SESSION', 'GRIT CHECK', 'FULL THROTTLE', 'CHALK & SWEAT'];
+  const HX_NAMES = ['RACE SIM', 'STATION RUN', 'ENGINE BUILDER', 'ROX PREP', 'PACE CONTROL', 'COMPROMISED RUN', 'HYROX GRIND', 'FINISH LINE'];
+
+  function makeMoveEntry(m, scaleFactor, useHyroxUnit) {
+    const li = levelIdx();
+    let base = (useHyroxUnit && m.hyroxRx) ? m.hyroxRx[li] : m.rx[li];
+    let unit = (useHyroxUnit && m.hyroxUnit) ? m.hyroxUnit : m.unit;
+    let val = Math.max(1, Math.round(base * scaleFactor));
+    // Friendly rounding
+    if (unit === 'm' && val >= 100) val = Math.round(val / 50) * 50;
+    else if (unit === 'm' && val >= 25) val = Math.round(val / 5) * 5;
+    else if (val >= 20 && unit === '회') val = Math.round(val / 2) * 2;
+    return {
+      id: m.id,
+      name: m.name,
+      qty: val,
+      unit: unit,
+      eq: m.eq,
+      cat: m.cat,
+      focus: m.focus,
+      sub: m.sub || '',
+      note: m.note || ''
+    };
+  }
+
+  function pickPool(pool, count, focusFilter) {
+    const preferred = focusFilter === 'full' ? pool : pool.filter(m => m.focus === focusFilter || m.focus === 'full' || m.cat === 'cardio');
+    const ordered = shuffle(preferred).concat(shuffle(pool.filter(m => !preferred.includes(m))));
+    const out = [];
+    const seen = new Set();
+    for (const m of ordered) {
+      if (seen.has(m.id)) continue;
+      // Avoid duplicating exact same cardio modality back-to-back unless needed
+      seen.add(m.id);
+      out.push(m);
+      if (out.length >= count) break;
+    }
+    return out;
+  }
+
+  function generateWod() {
+    const pool = availableMoves();
+    const dur = state.duration;
+    const fmt = state.format;
+    const style = state.style;
+
+    // Reserve warmup/cooldown time inside target total if toggled
+    const workMin = state.includeWarmup ? Math.max(6, dur - (dur >= 40 ? 10 : 6)) : dur;
+    const warmupMin = state.includeWarmup ? Math.round((dur - workMin) * 0.6) : 0;
+    const coolMin = state.includeWarmup ? (dur - workMin - warmupMin) : 0;
+
+    // Choose movements balanced by style
+    const cardioPool = pool.filter(m => m.cat === 'cardio');
+    const hyroxPool = pool.filter(m => m.cat === 'hyrox');
+    const weightPool = pool.filter(m => m.cat === 'weight');
+    const gymPool = pool.filter(m => m.cat === 'gym');
+
+    let targetCount = 3;
+    if (fmt === 'chipper') targetCount = dur >= 35 ? 6 : 5;
+    else if (fmt === 'emom') targetCount = dur >= 24 ? 4 : 3;
+    else if (fmt === 'e2mom') targetCount = 3;
+    else if (fmt === 'tabata') targetCount = 4;
+    else if (style === 'hyrox') targetCount = dur >= 30 ? 4 : 3;
+    else if (dur >= 30) targetCount = 4;
+    else if (dur <= 15) targetCount = 3;
+
+    const chosen = [];
+    const usedIds = new Set();
+    function tryAdd(list) {
+      const cands = shuffle(list).filter(m => !usedIds.has(m.id));
+      if (!cands.length) return false;
+      // Prefer focus
+      const foc = state.focus === 'full' ? cands : cands.filter(m => m.focus === state.focus || m.focus === 'full');
+      const pick = foc.length ? foc[0] : cands[0];
+      chosen.push(pick);
+      usedIds.add(pick.id);
+      return true;
+    }
+
+    if (style === 'hyrox') {
+      tryAdd(cardioPool);
+      tryAdd(hyroxPool);
+      if (targetCount >= 3) tryAdd(cardioPool.concat(hyroxPool));
+      if (targetCount >= 4) tryAdd(hyroxPool.concat(weightPool).concat(gymPool));
+    } else if (style === 'hybrid') {
+      tryAdd(cardioPool);
+      tryAdd(hyroxPool.concat(weightPool));
+      tryAdd(weightPool.concat(gymPool));
+      if (targetCount >= 4) tryAdd(gymPool.concat(cardioPool));
+    } else {
+      // CrossFit classic triplet/couplet
+      tryAdd(cardioPool);
+      tryAdd(weightPool.concat(hyroxPool));
+      tryAdd(gymPool);
+      if (targetCount >= 4) tryAdd(weightPool.concat(gymPool).concat(cardioPool));
+    }
+
+    // Fill any remaining slots from entire pool
+    while (chosen.length < targetCount && chosen.length < pool.length) {
+      if (!tryAdd(pool)) break;
+    }
+
+    // Build structure & scaled reps
+    let structure = '';
+    let rounds = 1;
+    let scale = 1.0;
+    let useHyroxUnit = (style === 'hyrox' && fmt === 'for_time' && workMin >= 20);
+    let guideText = '';
+
+    if (fmt === 'for_time') {
+      if (style === 'hyrox') {
+        rounds = workMin >= 42 ? 4 : (workMin >= 26 ? 3 : 2);
+        scale = workMin >= 30 ? 0.9 : 0.7;
+        structure = `${rounds} ROUNDS FOR TIME (Time Cap ${workMin}분)`;
+        guideText = `라운드마다 일정한 심박(존3~4)을 유지하고, 전환 시간(Transition)을 15초 내로 줄여 보세요.`;
+      } else {
+        rounds = workMin >= 32 ? 5 : (workMin >= 20 ? 4 : 3);
+        scale = (workMin / (rounds * 5.2));
+        scale = Math.max(0.65, Math.min(1.4, scale));
+        structure = `${rounds} ROUNDS FOR TIME (Time Cap ${workMin}분)`;
+        guideText = `첫 라운드는 75~80% 페이스로 들어가서 마지막 라운드까지 끊지 않는 전략이 좋습니다.`;
+      }
+    } else if (fmt === 'emom') {
+      rounds = workMin;
+      const minsPerRound = chosen.length;
+      const sets = Math.max(2, Math.floor(workMin / minsPerRound));
+      scale = 0.72;
+      structure = `EMOM ${workMin}분 (${minsPerRound}개 순환 · 총 ${sets}세트)`;
+      guideText = `매 분 정각 시작해 40~45초 안에 끝내고 15~20초 휴식을 확보하세요. 시간이 모자라면 렙을 2개씩 줄이세요.`;
+    } else if (fmt === 'e2mom') {
+      const blocks = Math.max(3, Math.floor(workMin / 2));
+      rounds = blocks;
+      scale = 1.1;
+      structure = `E2MOM × ${blocks}라운드 (총 ${blocks * 2}분)`;
+      guideText = `2분마다 한 세트를 모두 수행하고 남은 시간은 온전히 회복합니다. (권장 휴식 30~45초)`;
+    } else if (fmt === 'amrap') {
+      rounds = 0;
+      scale = chosen.length >= 4 ? 0.85 : 1.0;
+      structure = `AMRAP ${workMin}분`;
+      guideText = `${workMin}분 동안 가능한 많은 라운드와 렙을 쌓아 보세요. 라운드마다 + 버튼으로 체크하면 편합니다.`;
+    } else if (fmt === 'chipper') {
+      rounds = 1;
+      scale = Math.max(1.5, Math.min(3.5, workMin / 9.5));
+      structure = `FOR TIME CHIPPER (Time Cap ${workMin}분)`;
+      guideText = `위에서 아래로 한 번씩만 깎아 내려갑니다. 처음부터 8~12회 단위로 계획해서 끊어 가세요.`;
+    } else if (fmt === 'tabata') {
+      const tabBlocks = Math.max(2, Math.floor(workMin / 4));
+      rounds = tabBlocks * 8;
+      scale = 0.5;
+      structure = `TABATA ${workMin}분 (20초 운동 / 10초 휴식 × ${chosen.length}동작)`;
+      guideText = `각 동작을 20초 전력 수행 · 10초 휴식으로 4분씩(8라운드) 돌아갑니다.`;
+    }
+
+    const moves = chosen.map(m => makeMoveEntry(m, scale, useHyroxUnit));
+
+    // Warm-up & Cool-down
+    const warmup = state.includeWarmup ? [
+      `관절 가동성 ${Math.max(2, Math.floor(warmupMin/2))}분 (어깨 서클 · 힙 90/90 · 발목)`,
+      `심박 올리기 ${Math.max(2, Math.ceil(warmupMin/2))}분 (가벼운 조깅/점핑잭 + 오늘 메인 동작 가볍게 5~8회씩)`
+    ] : [];
+    const cooldown = state.includeWarmup ? [
+      `호흡 진정 ${Math.max(2, coolMin)}분 (걷기 · 가슴/둔근/햄스트링 스트레칭 30초씩)`
+    ] : [];
+
+    const estKcal = Math.round(dur * (style === 'hyrox' ? 11.2 : 10.4) * (state.level === 'rx' ? 1.1 : (state.level === 'inter' ? 1.0 : 0.85)));
+    const titlePrefix = style === 'hyrox' ? randPick(HX_NAMES) : randPick(CF_NAMES);
+
+    state.currentWod = {
+      id: 'w_' + Date.now(),
+      title: `${titlePrefix} #${String(Math.floor(Math.random() * 90) + 10)}`,
+      style,
+      format: fmt,
+      duration: dur,
+      workMin,
+      level: state.level,
+      focus: state.focus,
+      structure,
+      rounds,
+      estKcal,
+      guideText,
+      moves,
+      warmup,
+      cooldown,
+      createdAt: new Date().toLocaleDateString('ko-KR')
+    };
+
+    // Sync timer default
+    state.timerMode = (fmt === 'chipper' ? 'for_time' : fmt);
+    state.timerLimitSec = workMin * 60;
+    saveCurrentWod();
+    renderWod();
+    renderTimerWodPreview();
+    syncTimerUI();
+  }
+
+  function swapMove(idx) {
+    if (!state.currentWod) return;
+    const cur = state.currentWod.moves[idx];
+    const used = new Set(state.currentWod.moves.map(m => m.id));
+    const pool = availableMoves().filter(m => !used.has(m.id));
+    if (!pool.length) return;
+    // Prefer same category first
+    const sameCat = pool.filter(m => m.cat === cur.cat);
+    const pick = randPick(sameCat.length ? sameCat : pool);
+    const useHyroxUnit = (state.currentWod.style === 'hyrox' && state.currentWod.format === 'for_time' && state.currentWod.workMin >= 20);
+    const scale = state.currentWod.format === 'chipper' ? 2.2 : (state.currentWod.format === 'emom' ? 0.72 : 1.0);
+    state.currentWod.moves[idx] = makeMoveEntry(pick, scale, useHyroxUnit);
+    saveCurrentWod();
+    renderWod();
+    renderTimerWodPreview();
+  }
+
+  // === RENDERERS ===
+  function renderGearGrid() {
+    const host = document.getElementById('gearCategories');
+    const cats = ['에르그 · 유산소', '프리웨이트', '체조 · 하이록스'];
+    host.innerHTML = '';
+    cats.forEach(cat => {
+      const grp = document.createElement('div');
+      grp.className = 'gear-group';
+      grp.innerHTML = `<div class="gear-group-label">${cat}</div>`;
+      const grid = document.createElement('div');
+      grid.className = 'gear-grid';
+      GEAR.filter(g => g.cat === cat).forEach(g => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gear-btn' + (state.gear.has(g.id) ? ' active' : '');
+        btn.innerHTML = `<span>${g.name}</span><span class="chk">✓</span>`;
+        btn.addEventListener('click', () => {
+          if (state.gear.has(g.id)) {
+            if (state.gear.size > 1) state.gear.delete(g.id);
+          } else {
+            state.gear.add(g.id);
+          }
+          saveGear();
+          renderGearGrid();
+        });
+        grid.appendChild(btn);
+      });
+      grp.appendChild(grid);
+      host.appendChild(grp);
+    });
+    document.getElementById('topGearCount').textContent = `기구 ${state.gear.size}개`;
+    document.getElementById('gearSelNote').textContent = `${state.gear.size}개 선택됨`;
+    const loadBtn = document.getElementById('loadCustomPresetBtn');
+    loadBtn.style.display = state.customPreset ? 'inline-flex' : 'none';
+  }
+
+  function renderControls() {
+    document.querySelectorAll('#styleRow .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.style === state.style));
+    document.querySelectorAll('#formatRow .chip').forEach(b => b.classList.toggle('active', b.dataset.format === state.format));
+    document.getElementById('durVal').textContent = state.duration;
+    document.getElementById('durSlider').value = state.duration;
+    document.querySelectorAll('#durChips .chip').forEach(b => b.classList.toggle('active', Number(b.dataset.dur) === state.duration));
+    document.querySelectorAll('#levelRow .chip').forEach(b => b.classList.toggle('active', b.dataset.level === state.level));
+    document.querySelectorAll('#focusRow .chip').forEach(b => b.classList.toggle('alt-active', b.dataset.focus === state.focus));
+    const wu = document.getElementById('toggleWarmup');
+    wu.textContent = state.includeWarmup ? '웜업·쿨다운 포함 ON' : '웜업·쿨다운 제외 OFF';
+    wu.classList.toggle('alt-active', state.includeWarmup);
+  }
+
+  function renderWod() {
+    const out = document.getElementById('wodOutput');
+    const w = state.currentWod;
+    if (!w) {
+      out.innerHTML = `<div class="empty-state">왼쪽 옵션을 고르고 <strong>맞춤 WOD 생성하기</strong>를 눌러 주세요.</div>`;
+      return;
+    }
+
+    const movesHtml = w.moves.map((m, idx) => `
+      <div class="move-item">
+        <div class="move-main">
+          <div>
+            <span class="move-rx">${m.qty}${m.unit}</span>
+            <span class="move-name">${m.name}</span>
+          </div>
+          <div class="move-meta">${m.sub ? m.sub + ' · ' : ''}${m.note}</div>
+        </div>
+        <button type="button" class="swap-btn" data-swap="${idx}" title="다른 동작으로 교체">↻</button>
+      </div>
+    `).join('');
+
+    const wuHtml = (w.warmup && w.warmup.length) ? `
+      <div class="wod-block">
+        <div class="block-head"><h3 class="block-title">WARM-UP · 준비운동</h3></div>
+        <ul class="plain-list">${w.warmup.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>` : '';
+
+    const cdHtml = (w.cooldown && w.cooldown.length) ? `
+      <div class="wod-block">
+        <div class="block-head"><h3 class="block-title">COOL-DOWN · 정리운동</h3></div>
+        <ul class="plain-list">${w.cooldown.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>` : '';
+
+    out.innerHTML = `
+      <article class="wod-board">
+        <div class="wod-hero">
+          <div class="wod-badges">
+            <span class="badge yellow">${styleLabel(w.style)}</span>
+            <span class="badge cyan">${formatLabel(w.format)}</span>
+            <span class="badge">${levelLabel()}</span>
+          </div>
+          <h2 class="wod-name">${w.title}</h2>
+          <div class="wod-structure">${w.structure}</div>
+          <div class="wod-stats">
+            <div class="stat-box"><div class="stat-val">${w.duration}m</div><div class="stat-lbl">총 목표 시간</div></div>
+            <div class="stat-box"><div class="stat-val">${w.workMin}m</div><div class="stat-lbl">본 운동</div></div>
+            <div class="stat-box"><div class="stat-val">~${w.estKcal}</div><div class="stat-lbl">예상 kcal</div></div>
+          </div>
+        </div>
+        ${wuHtml}
+        <div class="wod-block">
+          <div class="block-head">
+            <h3 class="block-title">MAIN WOD · 본 운동</h3>
+            <span class="panel-note">↻ 눌러 동작 교체</span>
+          </div>
+          <div class="move-list">${movesHtml}</div>
+          <div class="panel-note" style="margin-top:10px;color:var(--text-dim);">💡 ${w.guideText}</div>
+        </div>
+        ${cdHtml}
+        <div class="wod-actions">
+          <button type="button" class="btn-regen" id="wodRegenBtn">다시 짜기</button>
+          <button type="button" class="btn-start-timer" id="wodStartTimerBtn">⏱ 타이머로 시작</button>
+        </div>
+      </article>
+    `;
+
+    out.querySelectorAll('.swap-btn').forEach(b => {
+      b.addEventListener('click', () => swapMove(Number(b.dataset.swap)));
+    });
+    document.getElementById('wodRegenBtn').addEventListener('click', generateWod);
+    document.getElementById('wodStartTimerBtn').addEventListener('click', () => {
+      switchTab('timer');
+      resetTimer();
+    });
+  }
+
+  function renderTimerWodPreview() {
+    const box = document.getElementById('timerWodPreview');
+    const w = state.currentWod;
+    if (!w) {
+      box.innerHTML = `<div class="panel-note">아직 생성된 WOD가 없어요.</div>`;
+      return;
+    }
+    box.innerHTML = `
+      <div class="panel-head" style="margin-bottom:8px;">
+        <h3 class="panel-title">${w.title}</h3>
+        <span class="badge cyan">${formatLabel(w.format)}</span>
+      </div>
+      <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--yellow);margin-bottom:8px;">${w.structure}</div>
+      <div class="move-list">
+        ${w.moves.map(m => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;">
+          <span>${m.name}</span>
+          <strong style="color:var(--yellow);font-family:var(--font-display);font-size:17px;">${m.qty}${m.unit}</strong>
+        </div>`).join('')}
+      </div>
+    `;
+  }
+
+  function renderLogs() {
+    const list = document.getElementById('logList');
+    const total = state.logs.length;
+    const totalMin = state.logs.reduce((s, l) => s + (Number(l.duration) || 0), 0);
+    const weekAgo = Date.now() - 7 * 86400 * 1000;
+    const weekCount = state.logs.filter(l => (l.ts || 0) >= weekAgo).length;
+
+    document.getElementById('logSummary').textContent = `${total}회 완료`;
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statMinutes').textContent = totalMin;
+    document.getElementById('statWeek').textContent = weekCount;
+
+    if (!total) {
+      list.innerHTML = `<div class="empty-state">아직 저장된 운동 기록이 없어요.<br>WOD를 마친 뒤 타이머의 <strong>기록 저장</strong>을 눌러 보세요!</div>`;
+      return;
+    }
+    list.innerHTML = state.logs.map(l => `
+      <div class="log-card">
+        <div class="log-top">
+          <div>
+            <h3 class="log-title">${l.title}</h3>
+            <div class="wod-badges" style="margin:6px 0 0;">
+              <span class="badge yellow">${styleLabel(l.style)}</span>
+              <span class="badge cyan">${formatLabel(l.format)}</span>
+              <span class="badge">${l.duration}분</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="log-date">${l.date}</div>
+            <button type="button" class="log-del" data-del="${l.id}">삭제</button>
+          </div>
+        </div>
+        <div class="log-score">${l.score || '완료'}</div>
+        <div class="log-meta">RPE ${l.rpe || '-'}/10${l.memo ? ' · ' + l.memo : ''}</div>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('.log-del').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = b.dataset.del;
+        safeRemove('wod_log_' + id);
+        state.logs = state.logs.filter(x => x.id !== id);
+        renderLogs();
+      });
+    });
+  }
+
+  // === NATURAL LANGUAGE EQUIPMENT PARSER ===
+  function parseEquipmentText() {
+    const raw = (document.getElementById('gearTextInput').value || '').toLowerCase();
+    const toast = document.getElementById('parseToast');
+    if (!raw.trim()) return;
+    const found = [];
+    GEAR.forEach(g => {
+      if (g.keys.some(k => raw.includes(k.toLowerCase()))) {
+        found.push(g);
+      }
+    });
+    if (found.length) {
+      state.gear = new Set(found.map(f => f.id));
+      // Always include bodyweight unless user specifically only picked one cardio
+      state.gear.add('bw');
+      saveGear();
+      renderGearGrid();
+      toast.textContent = `인식됨 (${found.length}개): ${found.map(f => f.name).join(', ')}`;
+      toast.classList.add('show');
+    } else {
+      toast.textContent = '기구 키워드를 못 찾았어요. 예: "로잉, 덤벨, 케틀벨, 풀업바"';
+      toast.classList.add('show');
+    }
+  }
+
+  // === TIMER ENGINE ===
+  function syncTimerUI() {
+    const m = state.timerMode;
+    const limMin = Math.round(state.timerLimitSec / 60);
+    document.getElementById('timerModeLbl').textContent = `${formatLabel(m).toUpperCase()} · ${limMin} MIN`;
+    document.querySelectorAll('#timerModeChips .chip').forEach(b => b.classList.toggle('active', b.dataset.tmode === m));
+    document.getElementById('roundCount').textContent = state.rounds;
+    const digits = document.getElementById('timerDigits');
+    const phase = document.getElementById('timerPhase');
+    const sub = document.getElementById('timerSub');
+
+    digits.classList.remove('prep', 'rest', 'done');
+    if (state.prepLeft > 0) {
+      digits.classList.add('prep');
+      digits.textContent = `00:0${state.prepLeft}`;
+      phase.textContent = '준비!';
+      sub.textContent = '곧 시작합니다';
+      return;
+    }
+
+    if (m === 'for_time' || m === 'chipper') {
+      digits.textContent = formatMMSS(state.timerElapsed);
+      if (state.timerElapsed >= state.timerLimitSec) {
+        digits.classList.add('done');
+        phase.textContent = 'TIME CAP 종료!';
+      } else {
+        phase.textContent = state.timerRunning ? 'GO! 계속 밀어붙이세요' : '일시정지 / 대기';
+      }
+      sub.textContent = `Time Cap ${limMin}:00`;
+    } else if (m === 'amrap') {
+      const rem = Math.max(0, state.timerLimitSec - state.timerElapsed);
+      digits.textContent = formatMMSS(rem);
+      if (rem === 0) {
+        digits.classList.add('done');
+        phase.textContent = 'TIME! 수고하셨습니다';
+      } else {
+        phase.textContent = state.timerRunning ? 'AMRAP 진행 중' : '대기 중';
+      }
+      sub.textContent = `남은 시간 · 라운드 ${state.rounds}R`;
+    } else if (m === 'emom' || m === 'e2mom') {
+      const block = m === 'emom' ? 60 : 120;
+      const inBlock = state.timerElapsed % block;
+      const rem = block - inBlock;
+      const curMin = Math.floor(state.timerElapsed / block) + 1;
+      const totalMin = Math.floor(state.timerLimitSec / block);
+      digits.textContent = formatMMSS(state.timerElapsed >= state.timerLimitSec ? 0 : rem);
+      if (state.timerElapsed >= state.timerLimitSec) {
+        digits.classList.add('done');
+        phase.textContent = '완료! 수고하셨습니다';
+      } else {
+        const w = state.currentWod;
+        const moveName = (w && w.moves.length) ? w.moves[(curMin - 1) % w.moves.length].name : '';
+        phase.textContent = `${curMin} / ${totalMin} 라운드${moveName ? ' · ' + moveName : ''}`;
+      }
+      sub.textContent = `누적 ${formatMMSS(state.timerElapsed)} / ${limMin}:00`;
+    } else if (m === 'tabata') {
+      const cycle = 30; // 20 work / 10 rest
+      const pos = state.timerElapsed % cycle;
+      const isWork = pos < 20;
+      const rem = isWork ? (20 - pos) : (30 - pos);
+      const rNum = Math.floor(state.timerElapsed / cycle) + 1;
+      const maxR = Math.floor(state.timerLimitSec / cycle);
+      digits.textContent = formatMMSS(state.timerElapsed >= state.timerLimitSec ? 0 : rem);
+      if (state.timerElapsed >= state.timerLimitSec) {
+        digits.classList.add('done');
+        phase.textContent = 'TABATA 완료!';
+      } else if (isWork) {
+        phase.textContent = `WORK! (${rNum}/${maxR})`;
+      } else {
+        digits.classList.add('rest');
+        phase.textContent = `REST (${rNum}/${maxR})`;
+      }
+      sub.textContent = `20초 운동 / 10초 휴식`;
+    }
+  }
+
+  function tickTimer() {
+    if (state.prepLeft > 0) {
+      state.prepLeft -= 1;
+      if (state.prepLeft > 0) beep(660, 110);
+      else beep(1040, 260);
+      syncTimerUI();
+      return;
+    }
+    state.timerElapsed += 1;
+    // Smart interval beeps
+    if (state.timerElapsed >= state.timerLimitSec) {
+      stopTimer();
+      beep(1040, 400);
+      syncTimerUI();
+      return;
+    }
+    if (state.timerMode === 'emom' || state.timerMode === 'e2mom') {
+      const block = state.timerMode === 'emom' ? 60 : 120;
+      const rem = block - (state.timerElapsed % block);
+      if (rem <= 3) beep(660, 90);
+      if (state.timerElapsed % block === 0) beep(980, 220);
+    } else if (state.timerMode === 'tabata') {
+      const pos = state.timerElapsed % 30;
+      if (pos === 0) beep(980, 200);
+      if (pos === 20) beep(520, 200);
+      if (pos === 17 || pos === 18 || pos === 19 || pos === 27 || pos === 28 || pos === 29) beep(660, 70);
+    }
+    syncTimerUI();
+  }
+
+  function startTimer() {
+    if (state.timerRunning) return;
+    if (state.timerElapsed === 0 && state.prepLeft === 0) {
+      state.prepLeft = 3;
+      beep(660, 100);
+    }
+    state.timerRunning = true;
+    document.getElementById('timerStartBtn').textContent = 'PAUSE';
+    state.timerId = setInterval(tickTimer, 1000);
+    syncTimerUI();
+  }
+
+  function stopTimer() {
+    state.timerRunning = false;
+    if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+    document.getElementById('timerStartBtn').textContent = 'START';
+  }
+
+  function resetTimer() {
+    stopTimer();
+    state.timerElapsed = 0;
+    state.prepLeft = 0;
+    state.rounds = 0;
+    syncTimerUI();
+  }
+
+  // === TABS ===
+  function switchTab(name) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // === EVENTS ===
+  function bindEvents() {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
+    document.getElementById('jumpGearBtn').addEventListener('click', () => {
+      switchTab('builder');
+      document.getElementById('gearPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.querySelectorAll('#styleRow .seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.style = b.dataset.style;
+        saveCfg(); renderControls();
+      });
+    });
+    document.querySelectorAll('#formatRow .chip').forEach(b => {
+      b.addEventListener('click', () => {
+        state.format = b.dataset.format;
+        saveCfg(); renderControls();
+      });
+    });
+    document.getElementById('durSlider').addEventListener('input', (e) => {
+      state.duration = Number(e.target.value);
+      renderControls();
+    });
+    document.getElementById('durSlider').addEventListener('change', saveCfg);
+    document.querySelectorAll('#durChips .chip').forEach(b => {
+      b.addEventListener('click', () => {
+        state.duration = Number(b.dataset.dur);
+        saveCfg(); renderControls();
+      });
+    });
+    document.querySelectorAll('#levelRow .chip').forEach(b => {
+      b.addEventListener('click', () => {
+        state.level = b.dataset.level;
+        saveCfg(); renderControls();
+      });
+    });
+    document.querySelectorAll('#focusRow .chip').forEach(b => {
+      b.addEventListener('click', () => {
+        state.focus = b.dataset.focus;
+        saveCfg(); renderControls();
+      });
+    });
+    document.getElementById('toggleWarmup').addEventListener('click', () => {
+      state.includeWarmup = !state.includeWarmup;
+      saveCfg(); renderControls();
+    });
+
+    // Presets
+    document.querySelectorAll('#presetRow .chip[data-preset]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.gear = new Set(PRESETS[b.dataset.preset]);
+        saveGear(); renderGearGrid();
+      });
+    });
+    document.getElementById('saveCustomPresetBtn').addEventListener('click', () => {
+      state.customPreset = Array.from(state.gear);
+      safeSet('wod_custom_preset', state.customPreset);
+      renderGearGrid();
+      const toast = document.getElementById('parseToast');
+      toast.textContent = `현재 기구 ${state.customPreset.length}개를 '내 기구'로 저장했어요!`;
+      toast.classList.add('show');
+    });
+    document.getElementById('loadCustomPresetBtn').addEventListener('click', () => {
+      if (!state.customPreset) return;
+      state.gear = new Set(state.customPreset);
+      saveGear(); renderGearGrid();
+    });
+
+    // Photo preview
+    document.getElementById('gearPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('photoPreviewImg').src = reader.result;
+        document.getElementById('photoPreviewBox').classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('clearPhotoBtn').addEventListener('click', () => {
+      document.getElementById('photoPreviewBox').classList.remove('show');
+      document.getElementById('photoPreviewImg').src = '';
+      document.getElementById('gearPhotoInput').value = '';
+    });
+
+    // Text parser
+    document.getElementById('parseGearBtn').addEventListener('click', parseEquipmentText);
+    document.getElementById('gearTextInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') parseEquipmentText();
+    });
+
+    // Generate
+    document.getElementById('generateBtn').addEventListener('click', () => {
+      generateWod();
+      const out = document.getElementById('wodOutput');
+      if (window.innerWidth < 860) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Timer
+    document.getElementById('timerStartBtn').addEventListener('click', () => {
+      if (state.timerRunning) stopTimer(); else startTimer();
+    });
+    document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
+    document.getElementById('roundMinus').addEventListener('click', () => {
+      state.rounds = Math.max(0, state.rounds - 1);
+      syncTimerUI();
+    });
+    document.getElementById('roundPlus').addEventListener('click', () => {
+      state.rounds += 1;
+      beep(780, 70);
+      syncTimerUI();
+    });
+    document.getElementById('toggleSound').addEventListener('click', (e) => {
+      state.soundOn = !state.soundOn;
+      e.target.textContent = state.soundOn ? '🔊 비프음 ON' : '🔇 비프음 OFF';
+      e.target.classList.toggle('alt-active', state.soundOn);
+    });
+    document.querySelectorAll('#timerModeChips .chip').forEach(b => {
+      b.addEventListener('click', () => {
+        state.timerMode = b.dataset.tmode;
+        resetTimer();
+      });
+    });
+
+    // Save Log Sheet
+    const sheet = document.getElementById('saveSheet');
+    document.getElementById('timerLogBtn').addEventListener('click', () => {
+      stopTimer();
+      const w = state.currentWod;
+      document.getElementById('saveSheetTitle').textContent = w ? `${w.title} · ${formatLabel(w.format)} ${w.duration}분` : '자유 운동 기록';
+      const defaultScore = (state.timerMode === 'amrap')
+        ? `${state.rounds}R (${formatMMSS(state.timerElapsed)})`
+        : `${formatMMSS(state.timerElapsed)}${state.rounds ? ' · ' + state.rounds + 'R' : ''}`;
+      document.getElementById('logScoreInput').value = defaultScore;
+      document.getElementById('logMemoInput').value = '';
+      sheet.classList.add('show');
+    });
+    document.getElementById('logRpeInput').addEventListener('input', (e) => {
+      document.getElementById('logRpeVal').textContent = e.target.value;
+    });
+    document.getElementById('cancelSaveBtn').addEventListener('click', () => sheet.classList.remove('show'));
+    document.getElementById('confirmSaveBtn').addEventListener('click', () => {
+      const w = state.currentWod;
+      const id = String(Date.now());
+      const entry = {
+        id,
+        ts: Date.now(),
+        date: new Date().toLocaleDateString('ko-KR'),
+        title: w ? w.title : '자유 WOD',
+        style: w ? w.style : state.style,
+        format: w ? w.format : state.timerMode,
+        duration: w ? w.duration : Math.max(1, Math.round(state.timerElapsed / 60)),
+        score: document.getElementById('logScoreInput').value.trim() || '완료',
+        rpe: Number(document.getElementById('logRpeInput').value) || 8,
+        memo: document.getElementById('logMemoInput').value.trim()
+      };
+      safeSet('wod_log_' + id, entry);
+      state.logs.unshift(entry);
+      sheet.classList.remove('show');
+      renderLogs();
+      switchTab('history');
+    });
+  }
+
+  // === INIT ===
+  loadAll();
+  renderControls();
+  renderGearGrid();
+  if (!state.currentWod) {
+    generateWod();
+  } else {
+    state.timerMode = (state.currentWod.format === 'chipper' ? 'for_time' : state.currentWod.format);
+    state.timerLimitSec = state.currentWod.workMin * 60;
+    renderWod();
+    renderTimerWodPreview();
+    syncTimerUI();
+  }
+  renderLogs();
+  bindEvents();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
