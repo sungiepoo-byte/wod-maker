@@ -2738,16 +2738,18 @@ body {
       </div>`;
     }).join('');
 
-    const wuHtml = (w.warmup && w.warmup.length) ? `
+    const wuLines = wodWarmupLines(w);
+    const wuHtml = wuLines.length ? `
       <div class="wod-block">
         <div class="block-head"><h3 class="block-title">${tr('wuTitle')}</h3></div>
-        <ul class="plain-list">${wodWarmupLines(w).map(t => `<li>${t}</li>`).join('')}</ul>
+        <ul class="plain-list">${wuLines.map(t => `<li>${t}</li>`).join('')}</ul>
       </div>` : '';
 
-    const cdHtml = (w.cooldown && w.cooldown.length) ? `
+    const cdLines = wodCooldownLines(w);
+    const cdHtml = cdLines.length ? `
       <div class="wod-block">
         <div class="block-head"><h3 class="block-title">${tr('cdTitle')}</h3></div>
-        <ul class="plain-list">${wodCooldownLines(w).map(t => `<li>${t}</li>`).join('')}</ul>
+        <ul class="plain-list">${cdLines.map(t => `<li>${t}</li>`).join('')}</ul>
       </div>` : '';
 
     out.innerHTML = `
@@ -3474,7 +3476,6 @@ body {
   }
   renderLogs();
   bindEvents();
-})();
 
   const WOD_AI_PROXY_URL = 'https://wod-pet-ai-proxy.sungiepoo.workers.dev/';
   const WOD_FREE_AI_LIMIT = 10;
@@ -3512,8 +3513,8 @@ body {
       const data = await res.json();
       if (data && data.ok && data.result) {
         if (data.result.coachTip) wodObj.aiCoachTip = data.result.coachTip;
-        if (Array.isArray(data.result.warmup) && data.result.warmup.length) wodObj.aiWarmup = data.result.warmup;
-        if (Array.isArray(data.result.cooldown) && data.result.cooldown.length) wodObj.aiCooldown = data.result.cooldown;
+        if (Array.isArray(data.result.warmup) && data.result.warmup.length) { wodObj.aiWarmup = data.result.warmup; wodObj.warmup = data.result.warmup; }
+        if (Array.isArray(data.result.cooldown) && data.result.cooldown.length) { wodObj.aiCooldown = data.result.cooldown; wodObj.cooldown = data.result.cooldown; }
         wodObj.aiLive = true;
         saveState();
         renderWod();
@@ -3521,7 +3522,7 @@ body {
         alert('AI 분석 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요.');
       }
     } catch (e) {
-      alert('네트워크 연결을 확인해 주세요. 기본 가이드는 그대로 사용하실 수 있어요.');
+      alert('AI 분석 요청 중 오류가 발생했어요: ' + (e && e.message ? e.message : '네트워크 확인'));
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
@@ -3561,6 +3562,8 @@ body {
         wObj.aiCoachTip = r.coachTip || '';
         wObj.aiWarmup = Array.isArray(r.warmup) ? r.warmup : [];
         wObj.aiCooldown = Array.isArray(r.cooldown) ? r.cooldown : [];
+        if (wObj.aiWarmup.length) wObj.warmup = wObj.aiWarmup;
+        if (wObj.aiCooldown.length) wObj.cooldown = wObj.aiCooldown;
         wObj.aiLive = true;
         state.currentWod = wObj;
         saveState();
@@ -3569,7 +3572,7 @@ body {
         alert('AI WOD 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요.');
       }
     } catch (e) {
-      alert('네트워크 연결을 확인해 주세요.');
+      alert('AI WOD 요청 중 오류가 발생했어요: ' + (e && e.message ? e.message : '네트워크 확인'));
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
@@ -3578,6 +3581,7 @@ body {
     if (ev.target && ev.target.id === 'aiAnalyzeCoachBtn') runWodAiCoach(state.currentWod, ev.target);
     if (ev.target && ev.target.id === 'aiGenerateWodBtn') runWodAiGenerate(ev.target);
   });
+})();
 </script>
 </body>
 </html>
