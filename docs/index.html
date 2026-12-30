@@ -3612,7 +3612,7 @@ body {
           workMin: wodObj.workMin || wodObj.duration,
           rounds: wodObj.rounds,
           repScheme: wodObj.repScheme || '',
-          moves: wodObj.moves.map(m => `${m.name} (${m.qty || ''}${m.unit || ''})`)
+          moves: wodObj.moves.map(m => { const mt = moveText(m); return `${mt.name} (${m.qty || ''}${mt.unit || ''})`; })
         }
       });
       if (data && data.ok && data.result) {
@@ -3719,7 +3719,7 @@ body {
           focus: state.lang === 'ko'
             ? '개별 동작 자세 팁 대신, 오늘 프로그램 전체 흐름(초·중·후반 페이싱, 동작 전환 시 심박/그립/하체 피로 누적 병목 구간, 세트 분할 및 목표 타임캡 완주 전략)을 크로스핏 코치가 브리핑하듯 3~4문장으로 종합 분석해 주세요.'
             : `Respond strictly in ${state.lang}. Instead of per-movement form tips, give a holistic CrossFit coach briefing (3–4 crisp sentences covering pacing start-to-finish, transition/fatigue bottlenecks, set-breaking strategy, and time-cap execution).`,
-          moves: wodObj.moves.map(m => `${m.name} (${m.qty || ''}${m.unit || ''})`)
+          moves: wodObj.moves.map(m => { const mt = moveText(m); return `${mt.name} (${m.qty || ''}${mt.unit || ''})`; })
         }
       });
       if (state.currentWod === wodObj) wodObj.aiLoading = false;
