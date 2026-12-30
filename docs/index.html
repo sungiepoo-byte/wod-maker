@@ -2114,7 +2114,20 @@ body {
         window._lastFtKey = picked.key;
         rounds = picked.rounds;
         repScheme = picked.scheme;
-        scale = Math.max(0.45, Math.min(1.65, picked.scale));
+        // True time-budget calibration: target ~1.25 min per movement per round (adjusted for transitions)
+        const moveCount = Math.max(2, chosen.length);
+        if (repScheme) {
+          const schemeNums = repScheme.split('-').map(Number).filter(n => !isNaN(n) && n > 0);
+          const totalSchemeReps = schemeNums.reduce((a, b) => a + b, 0);
+          const targetTotalRepsPerMove = Math.max(15, (workMin * 60 * 0.72) / (moveCount * 3.8));
+          const ratio = targetTotalRepsPerMove / Math.max(1, totalSchemeReps);
+          scale = Math.max(0.55, Math.min(1.35, ratio * (picked.scale || 1.0)));
+        } else {
+          const targetSecPerMove = (workMin * 60 * 0.82) / Math.max(1, rounds * moveCount);
+          // Baseline movement set takes ~68–80s depending on level
+          const baseSec = levelIdx() === 0 ? 78 : (levelIdx() === 2 ? 64 : 72);
+          scale = Math.max(0.45, Math.min(1.85, targetSecPerMove / baseSec));
+        }
         structure = repScheme
           ? `${repScheme} FOR TIME (Time Cap ${workMin}분)`
           : `${rounds} ROUNDS FOR TIME (Time Cap ${workMin}분)`;
@@ -2155,7 +2168,14 @@ body {
       guideText = `각 동작을 ${tw}초 전력 수행 · ${trs}초 휴식으로 총 ${rounds}라운드 돌아갑니다.`;
     }
 
-    const moves = chosen.map(m => makeMoveEntry(m, scale, useHyroxUnit));
+    const moves = chosen.map(m => {
+      const entry = makeMoveEntry(m, scale, useHyroxUnit);
+      if (repScheme && entry.unit === '회') {
+        entry.qty = repScheme;
+        entry.note = `${entry.note} · 래더 순서대로 수행`;
+      }
+      return entry;
+    });
 
     // Warm-up & Cool-down
     const warmup = state.includeWarmup ? (state.lang === 'en' ? [
