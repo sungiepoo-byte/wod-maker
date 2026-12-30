@@ -2448,26 +2448,71 @@ body {
       }
     };
     const pack = G[L] || G.en;
-    if (fmt === 'for_time' && w.style === 'hyrox') return pack.ft_hx;
-    if (fmt === 'for_time') return pack.ft;
-    if (fmt === 'emom' || fmt === 'e2mom' || fmt === 'e3mom') {
+    let base = '';
+    if (fmt === 'for_time' && w.style === 'hyrox') base = pack.ft_hx;
+    else if (fmt === 'for_time') base = pack.ft;
+    else if (fmt === 'emom' || fmt === 'e2mom' || fmt === 'e3mom') {
       const em = Number(w.emomMin) || (fmt === 'e2mom' ? 2 : (fmt === 'e3mom' ? 3 : 1));
-      if (em === 1) return pack.emom;
-      if (em === 2) return pack.e2mom;
-      if (em === 3) return pack.e3mom;
-      return L === 'ko'
+      if (em === 1) base = pack.emom;
+      else if (em === 2) base = pack.e2mom;
+      else if (em === 3) base = pack.e3mom;
+      else base = L === 'ko'
         ? `${em}분마다 한 세트를 끝까지 수행하고 남은 시간은 충분히 회복하세요.`
         : `Complete the full set every ${em} min and recover fully in the remaining time.`;
-    }
-    if (fmt === 'tabata') {
+    } else if (fmt === 'tabata') {
       const tw = Number(w.tabataWork) || 20;
       const trs = Number(w.tabataRest) || 10;
-      if (tw === 20 && trs === 10) return pack.tabata;
-      return L === 'ko'
+      if (tw === 20 && trs === 10) base = pack.tabata;
+      else base = L === 'ko'
         ? `각 동작을 ${tw}초 전력 수행 · ${trs}초 휴식으로 진행합니다.`
         : `Perform ${tw}s work / ${trs}s rest per interval.`;
+    } else {
+      base = pack[fmt] || w.guideText || '';
     }
-    return pack[fmt] || w.guideText || '';
+
+    const p = analyzeWodPatterns(w);
+    const tips = [];
+    if (L === 'ko') {
+      if (p.names.length >= 2) {
+        tips.push(`오늘 핵심 조합은 [${p.names.slice(0, 3).join(' · ')}]입니다.`);
+      }
+      if (p.pull && (p.carry || p.hinge)) tips.push('악력 피로가 빨리 쌓이니 초중반부터 5~10회/10초 단위로 미리 끊고 손목을 털어 주세요.');
+      else if (p.pull) tips.push('당기기 동작은 광배로 먼저 견갑을 눌러 주고, 반동이 커지기 전에 세트를 끊으세요.');
+      if (p.push && p.squat) tips.push('밀기+하체 복합 동작(쓰러스터·월볼 등)은 상승할 때 숨을 강하게 내쉬며 상·하체 리듬을 맞추세요.');
+      else if (p.push) tips.push('어깨·삼두 펌핑을 막기 위해 실패 지점 2~3회 전에 내려와 짧게 쉬어 가세요.');
+      if (p.hinge) tips.push('허리가 말리지 않도록 복압을 먼저 잠그고 엉덩이 힌지(발바닥 지면 고정)에 집중하세요.');
+      if (p.cardio) tips.push('유산소(런·로잉·바이크·버피) 구간은 전력 질주 대신 전환 직후 바로 움직일 수 있는 호흡 페이스로 타세요.');
+      if (p.core) tips.push('코어 동작에서는 허리 아치가 뜨지 않게 갈비뼈를 골반 쪽으로 말아 수행하세요.');
+    } else {
+      if (p.names.length >= 2) tips.push(`Today's combo: [${p.names.slice(0, 3).join(' · ')}].`);
+      if (p.pull && (p.carry || p.hinge)) tips.push('Grip taxes fast today—break sets early and shake out your forearms between transitions.');
+      else if (p.pull) tips.push('Initiate pulls through the lats and break before your form loses tension.');
+      if (p.push && p.squat) tips.push('Exhale sharply out of the squat to drive overhead efficiently and protect your shoulders.');
+      else if (p.push) tips.push('Stop 2–3 reps shy of failure to avoid hitting a wall on pressing volume.');
+      if (p.hinge) tips.push('Brace your core first and hinge from the hips with a neutral spine.');
+      if (p.cardio) tips.push('Pace cardio transitions at ~80% so you can start the next movement without standing around.');
+      if (p.core) tips.push('Keep ribs down and pelvis tucked to load the abs rather than your lower back.');
+    }
+    return [base, ...tips].filter(Boolean).join('<br>');
+  }
+
+  function analyzeWodPatterns(w) {
+    const moves = (w && w.moves) || [];
+    const names = [];
+    let pull = false, push = false, squat = false, hinge = false, cardio = false, carry = false, core = false;
+    moves.forEach(m => {
+      const mt = moveText(m);
+      if (mt && mt.name) names.push(mt.name);
+      const hay = `${m.id || ''} ${m.name || ''} ${mt.name || ''} ${mt.sub || ''}`.toLowerCase();
+      if (/pull|row|ring|rope|chin|lat|t2b|toes|muscle|풀업|로우|로프|턱걸이|토즈투바/.test(hay)) pull = true;
+      if (/push|press|jerk|dip|hspu|bench|burpee|thruster|wall\s?ball|푸시|프레스|버피|쓰러스터|월볼|딥스/.test(hay)) push = true;
+      if (/squat|lunge|thruster|wall\s?ball|box\s?jump|step|pistol|스쿼트|런지|쓰러스터|월볼|박스점프/.test(hay)) squat = true;
+      if (/dead|swing|clean|snatch|rdl|sled|good\s?morning|데드|스윙|클린|스내치|슬레드/.test(hay)) hinge = true;
+      if (/run|row|bike|ski|erg|double|jump|burpee|shuttle|러닝|달리기|로잉|바이크|스키|더블언더|줄넘기|버피|셔틀/.test(hay)) cardio = true;
+      if (/carry|farmer|sled|sandbag|bag|캐리|파머|슬레드|샌드백/.test(hay)) carry = true;
+      if (/sit|plank|t2b|toes|hollow|ghd|v-?up|crunch|싯업|플랭크|코어|토즈투바|할로우/.test(hay)) core = true;
+    });
+    return { names, pull, push, squat, hinge, cardio, carry, core };
   }
 
   function wodWarmupLines(w) {
@@ -2477,15 +2522,38 @@ body {
     const m1 = Math.max(2, Math.floor(wu / 2));
     const m2 = Math.max(2, Math.ceil(wu / 2));
     const L = state.lang;
-    const W = {
-      ko: [`관절 가동성 ${m1}분 (어깨 서클 · 힙 90/90 · 발목)`, `심박 올리기 ${m2}분 (가벼운 조깅/점핑잭 + 오늘 메인 동작 가볍게 5~8회씩)`],
-      en: [`Mobility ${m1} min (arm circles · 90/90 hips · ankles)`, `Primer ${m2} min (light jog / jumping jacks + 5–8 easy reps of today's movements)`],
-      es: [`Movilidad ${m1} min (hombros · cadera 90/90 · tobillos)`, `Activación ${m2} min (trote suave / jumping jacks + 5–8 reps suaves)`],
-      ja: [`可動域 ${m1}分 (肩回し・股関節90/90・足首)`, `心拍アップ ${m2}分 (軽いジョグ/ジャンピングジャック + メイン動作5〜8回)`],
-      de: [`Mobility ${m1} Min (Schulterkreisen · 90/90 Hüfte · Sprunggelenke)`, `Aktivierung ${m2} Min (lockeres Joggen / Jumping Jacks + 5–8 lockere Wdh.)`],
-      zh: [`关节活动 ${m1} 分钟 (绕肩 · 90/90 髋关节 · 脚踝)`, `心率激活 ${m2} 分钟 (慢跑/开合跳 + 今日主动作轻松热身 5–8 次)`]
-    };
-    return W[L] || W.en;
+    const p = analyzeWodPatterns(w);
+
+    if (L === 'ko') {
+      const mob = [];
+      if (p.pull || p.push) mob.push('어깨 서클 · 견갑 풀/푸시');
+      if (p.squat) mob.push('힙 90/90 · 발목 가동성');
+      if (p.hinge) mob.push('굿모닝 · 햄스트링 힌지');
+      if (p.carry) mob.push('손목·전완 스트레칭');
+      if (p.core) mob.push('캣-카우 · 데드버그');
+      if (!mob.length) mob.push('어깨 서클 · 힙 90/90 · 발목');
+      const primerMoves = p.names.slice(0, 2).join(' + ');
+      return [
+        `맞춤 가동성 ${m1}분: ${mob.join(' · ')}`,
+        primerMoves
+          ? `심박 & 리허설 ${m2}분: 가벼운 점핑잭/조깅 1분 → 오늘 메인 동작 [${primerMoves}] 가볍게 5~8회씩 2라운드 (RPE 5)`
+          : `심박 올리기 ${m2}분: 가벼운 조깅/점핑잭 + 오늘 메인 동작 가볍게 5~8회씩`
+      ];
+    }
+    const mobEn = [];
+    if (p.pull || p.push) mobEn.push('shoulder circles · scap pulls');
+    if (p.squat) mobEn.push('90/90 hips · ankle rocks');
+    if (p.hinge) mobEn.push('hip hinges · hamstring sweeps');
+    if (p.carry) mobEn.push('wrist/forearm warm-up');
+    if (p.core) mobEn.push('cat-cow · dead bugs');
+    if (!mobEn.length) mobEn.push('arm circles · 90/90 hips · ankles');
+    const primerEn = p.names.slice(0, 2).join(' + ');
+    return [
+      `Targeted Mobility ${m1} min: ${mobEn.join(' · ')}`,
+      primerEn
+        ? `Primer ${m2} min: 1 min easy cardio → 2 easy rounds of [${primerEn}] (5–8 reps, RPE 5)`
+        : `Primer ${m2} min: light jog / jumping jacks + 5–8 easy reps of today's movements`
+    ];
   }
 
   function wodCooldownLines(w) {
@@ -2493,15 +2561,34 @@ body {
     const diff = Math.max(4, (w.duration || 30) - (w.workMin || 24));
     const cd = Math.max(2, diff - Math.round(diff * 0.6));
     const L = state.lang;
-    const C = {
-      ko: [`호흡 진정 ${cd}분 (걷기 · 가슴/둔근/햄스트링 스트레칭 30초씩)`],
-      en: [`Recovery ${cd} min (easy walk · 30s chest / glute / hamstring stretches)`],
-      es: [`Recuperación ${cd} min (caminata suave · estiramientos 30s pecho / glúteos / isquios)`],
-      ja: [`整理運動 ${cd}分 (ウォーキング・胸/お尻/ハムストリング各30秒ストレッチ)`],
-      de: [`Cool-down ${cd} Min (lockeres Gehen · je 30s Brust / Gesäß / Beinbeuger dehnen)`],
-      zh: [`放松恢复 ${cd} 分钟 (慢走 · 胸部/臀部/腘绳肌各拉伸 30 秒)`]
-    };
-    return C[L] || C.en;
+    const p = analyzeWodPatterns(w);
+
+    if (L === 'ko') {
+      const st = [];
+      if (p.pull || p.carry) st.push('광배·전완');
+      if (p.push) st.push('가슴·전면 어깨');
+      if (p.squat) st.push('대퇴사두·둔근');
+      if (p.hinge) st.push('햄스트링·허리');
+      if (p.cardio) st.push('종아리·고관절 굴곡근');
+      if (p.core) st.push('복부(코브라 자세)');
+      if (!st.length) st.push('가슴·둔근·햄스트링');
+      return [
+        `호흡 진정 ${cd}분: 천천히 걸으며 코로 들이쉬고 길게 내쉬기 (심박 120 이하로)`,
+        `오늘 부위 집중 스트레칭: ${st.join(' · ')} 각 30~45초씩`
+      ];
+    }
+    const stEn = [];
+    if (p.pull || p.carry) stEn.push('lats & forearms');
+    if (p.push) stEn.push('chest & front delts');
+    if (p.squat) stEn.push('quads & glutes');
+    if (p.hinge) stEn.push('hamstrings & lower back');
+    if (p.cardio) stEn.push('calves & hip flexors');
+    if (p.core) stEn.push('abs (cobra pose)');
+    if (!stEn.length) stEn.push('chest, glutes & hamstrings');
+    return [
+      `Down-regulate ${cd} min: easy walk with slow nasal breathing (HR under 120)`,
+      `Targeted Stretches: ${stEn.join(' · ')} (30–45s each)`
+    ];
   }
 
   function renderWod() {
