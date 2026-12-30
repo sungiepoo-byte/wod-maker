@@ -3480,38 +3480,49 @@ body {
   const WOD_AI_PROXY_URL = 'https://wod-pet-ai-proxy.sungiepoo.workers.dev/';
   const WOD_FREE_AI_LIMIT = 10;
   function wodAiUsed() { return Number(localStorage.getItem('wod_ai_trials_used') || 0); }
-  function wodConsumeAiTrial() {
-    const used = wodAiUsed();
-    if (used >= WOD_FREE_AI_LIMIT) {
+  function wodCanUseAiTrial() {
+    if (wodAiUsed() >= WOD_FREE_AI_LIMIT) {
       alert('🎁 무료 실시간 AI 체험 10회를 모두 사용했어요!\n\n정식 스토어 출시 후에는 월 1,000원 구독으로 무제한 AI WOD 제작 & 코치 분석을 이용할 수 있습니다.\n(기본 오프라인 WOD 생성은 계속 무료로 이용 가능합니다.)');
       return false;
     }
-    localStorage.setItem('wod_ai_trials_used', String(used + 1));
     return true;
   }
-  async function runWodAiCoach(wodObj, btn) {
-    if (!wodObj || !wodObj.moves || !wodObj.moves.length) return;
-    if (!wodConsumeAiTrial()) return;
-    const orig = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = '🤖 AI 분석 중...'; }
-    try {
+  function wodCommitAiTrial() {
+    localStorage.setItem('wod_ai_trials_used', String(wodAiUsed() + 1));
+  }
+  async function fetchWodProxyWithRetry(bodyObj) {
+    let lastData = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
       const res = await fetch(WOD_AI_PROXY_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          task: 'wod_coach',
-          payload: {
-            lang: state.lang || 'ko',
-            style: wodObj.structure || wodObj.format,
-            workMin: wodObj.workMin || wodObj.duration,
-            rounds: wodObj.rounds,
-            repScheme: wodObj.repScheme || '',
-            moves: wodObj.moves.map(m => `${m.name} (${m.qty || ''}${m.unit || ''})`)
-          }
-        })
+        body: JSON.stringify(bodyObj)
       });
-      const data = await res.json();
+      lastData = await res.json().catch(() => null);
+      if (lastData && lastData.ok && lastData.result) return lastData;
+      if (attempt === 0) await new Promise(r => setTimeout(r, 1200));
+    }
+    return lastData;
+  }
+  async function runWodAiCoach(wodObj, btn) {
+    if (!wodObj || !wodObj.moves || !wodObj.moves.length) return;
+    if (!wodCanUseAiTrial()) return;
+    const orig = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '🤖 AI 분석 중...'; }
+    try {
+      const data = await fetchWodProxyWithRetry({
+        task: 'wod_coach',
+        payload: {
+          lang: state.lang || 'ko',
+          style: wodObj.structure || wodObj.format,
+          workMin: wodObj.workMin || wodObj.duration,
+          rounds: wodObj.rounds,
+          repScheme: wodObj.repScheme || '',
+          moves: wodObj.moves.map(m => `${m.name} (${m.qty || ''}${m.unit || ''})`)
+        }
+      });
       if (data && data.ok && data.result) {
+        wodCommitAiTrial();
         if (data.result.coachTip) wodObj.aiCoachTip = data.result.coachTip;
         if (Array.isArray(data.result.warmup) && data.result.warmup.length) { wodObj.aiWarmup = data.result.warmup; wodObj.warmup = data.result.warmup; }
         if (Array.isArray(data.result.cooldown) && data.result.cooldown.length) { wodObj.aiCooldown = data.result.cooldown; wodObj.cooldown = data.result.cooldown; }
@@ -3519,16 +3530,19 @@ body {
         saveState();
         renderWod();
       } else {
-        alert('AI 분석 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요.');
+        const msg = (data && data.error) || '';
+        alert(/high demand|overloaded|quota/i.test(msg)
+          ? '지금 무료 AI 서버 사용자가 잠깐 몰렸어요. 10초쯤 뒤 다시 눌러 주세요! (체험 횟수는 차감 안 됐어요)'
+          : 'AI 분석 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요. (체험 횟수는 차감 안 됐어요)');
       }
     } catch (e) {
-      alert('AI 분석 요청 중 오류가 발생했어요: ' + (e && e.message ? e.message : '네트워크 확인'));
+      alert('AI 분석 요청 중 오류가 발생했어요 (체험 횟수는 차감 안 됐어요): ' + (e && e.message ? e.message : '네트워크 확인'));
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
   }
   async function runWodAiGenerate(btn) {
-    if (!wodConsumeAiTrial()) return;
+    if (!wodCanUseAiTrial()) return;
     const orig = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '✨ AI WOD 생성 중...'; }
     try {
@@ -3536,22 +3550,18 @@ body {
         const g = (typeof GEAR_LIST !== 'undefined' ? GEAR_LIST : []).find(x => x.id === id);
         return g ? (g.ko || g.name || id) : id;
       });
-      const res = await fetch(WOD_AI_PROXY_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          task: 'wod',
-          payload: {
-            lang: state.lang || 'ko',
-            style: state.format || 'for_time',
-            workMin: state.duration || 20,
-            level: state.level || 'RX',
-            equipment: equip.length ? equip : ['맨몸', '바벨', '로잉 머신', '덤벨']
-          }
-        })
+      const data = await fetchWodProxyWithRetry({
+        task: 'wod',
+        payload: {
+          lang: state.lang || 'ko',
+          style: state.format || 'for_time',
+          workMin: state.duration || 20,
+          level: state.level || 'RX',
+          equipment: equip.length ? equip : ['맨몸', '바벨', '로잉 머신', '덤벨']
+        }
       });
-      const data = await res.json();
       if (data && data.ok && data.result && Array.isArray(data.result.moves) && data.result.moves.length) {
+        wodCommitAiTrial();
         const r = data.result;
         const wObj = state.currentWod || {};
         wObj.title = r.title || wObj.title;
@@ -3569,10 +3579,13 @@ body {
         saveState();
         renderWod();
       } else {
-        alert('AI WOD 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요.');
+        const msg = (data && data.error) || '';
+        alert(/high demand|overloaded|quota/i.test(msg)
+          ? '지금 무료 AI 서버 사용자가 잠깐 몰렸어요. 10초쯤 뒤 다시 눌러 주세요! (체험 횟수는 차감 안 됐어요)'
+          : 'AI WOD 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요. (체험 횟수는 차감 안 됐어요)');
       }
     } catch (e) {
-      alert('AI WOD 요청 중 오류가 발생했어요: ' + (e && e.message ? e.message : '네트워크 확인'));
+      alert('AI WOD 요청 중 오류가 발생했어요 (체험 횟수는 차감 안 됐어요): ' + (e && e.message ? e.message : '네트워크 확인'));
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
