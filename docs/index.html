@@ -2727,10 +2727,11 @@ body {
       const mt = moveText(m);
       return `
       <div class="move-item">
-        <div class="move-main">
-          <div>
+        <div class="move-main" data-move-detail="${idx}" style="cursor:pointer;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="move-rx">${m.qty}${mt.unit}</span>
             <span class="move-name">${mt.name}</span>
+            <span style="font-size:10.5px;font-weight:700;color:#7ce4ff;background:rgba(102,217,239,0.12);border:1px solid rgba(102,217,239,0.3);padding:1px 6px;border-radius:999px;white-space:nowrap;">▶ 상세·영상</span>
           </div>
           <div class="move-meta">${mt.sub ? mt.sub + ' · ' : ''}${mt.note}</div>
         </div>
@@ -2793,6 +2794,12 @@ body {
       </article>
     `;
 
+    out.querySelectorAll('[data-move-detail]').forEach(el => {
+      el.addEventListener('click', () => {
+        const m = w.moves[Number(el.dataset.moveDetail)];
+        if (m && typeof openMoveDetailSheet === 'function') openMoveDetailSheet(m);
+      });
+    });
     out.querySelectorAll('.swap-btn').forEach(b => {
       b.addEventListener('click', () => {
         swapMove(Number(b.dataset.swap));
@@ -3702,6 +3709,54 @@ body {
   if (state.currentWod && !state.currentWod.aiLive) {
     setTimeout(() => runWodAiCoachQuiet(state.currentWod), 300);
   }
+  function openMoveDetailSheet(m) {
+    const mt = moveText(m);
+    let sheet = document.getElementById('moveDetailSheet');
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.id = 'moveDetailSheet';
+      sheet.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.72);display:flex;align-items:flex-end;justify-content:center;padding:16px;';
+      sheet.addEventListener('click', e => { if (e.target === sheet) sheet.style.display = 'none'; });
+      document.body.appendChild(sheet);
+    }
+    const rawName = mt.name || m.name || '';
+    const enHint = (rawName.match(/\(([^)]+)\)/) || [])[1] || '';
+    const cleanKo = rawName.replace(/\([^)]*\)/g, '').trim();
+    const ytEn = `https://www.youtube.com/results?search_query=${encodeURIComponent('CrossFit ' + (enHint || cleanKo) + ' demo form')}`;
+    const ytKo = `https://www.youtube.com/results?search_query=${encodeURIComponent(cleanKo + ' 크로스핏 자세 시범')}`;
+    const nm = rawName.toLowerCase();
+    const tips = [];
+    if (/row|로잉|ski|스키/.test(nm)) tips.push('하체 밀기 → 몸통 열기 → 팔 당기기 순서(1:2 리듬)를 지키세요.', '돌아올 때는 팔을 먼저 펴고 상체를 숙인 뒤 무릎을 접어야 호흡이 편해요.');
+    else if (/bike|바이크|run|런|셔틀/.test(nm)) tips.push('전력 질주 대신 다음 동작을 바로 시작할 수 있는 페이스(~80%)로 들어가세요.', '호흡을 코·입으로 길게 내쉬며 어깨 힘을 빼세요.');
+    else if (/burpee|버피|devil|데빌/.test(nm)) tips.push('바닥에서 튕겨 올라올 때 엉덩이를 먼저 접고 발을 손 가까이 착지하세요.', '호흡을 멈추지 말고 내려갈 때 들이마시고 올라올 때 뱉으세요.');
+    else if (/thruster|쓰러스터|wall ball|월볼|squat|스쿼트|lunge|런지/.test(nm)) tips.push('무릎이 안쪽으로 모이지 않게 발끝 방향으로 밀어내고, 가슴을 세워 주세요.', '올라올 때 힙 드라이브를 끝까지 써야 상체 피로가 줄어들어요.');
+    else if (/snatch|스내치|clean|클린|deadlift|데드|swing|스윙/.test(nm)) tips.push('허리가 말리지 않게 복압(브레이싱)을 먼저 잠그고 엉덩이 힌지로 시작하세요.', '바벨·덤벨이 몸 가까이 붙어 수직으로 이동해야 어깨 부담이 적어요.');
+    else if (/pull|풀업|t2b|토투바|muscle|머슬업/.test(nm)) tips.push('반동 전에 어깨를 먼저 내려 견갑을 고정(패킹)하면 부상 위험이 줄어요.', '그립이 터지기 전에 1~2회 남겨 두고 짧게 끊어 가세요.');
+    else tips.push('복압을 유지하고 호흡이 끊기지 않는 일정한 템포로 반복하세요.', '반복 중 자세가 무너지면 잠깐 털고 다음 세트로 넘어가세요.');
+    sheet.innerHTML = `
+      <div style="width:100%;max-width:460px;background:#161A22;border:1px solid #2D3442;border-radius:18px;padding:18px 18px 20px;color:#F4F5F7;box-shadow:0 16px 40px rgba(0,0,0,0.45);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#F5C518;letter-spacing:0.04em;">${m.qty || ''}${mt.unit || ''}</div>
+            <div style="font-size:19px;font-weight:900;margin-top:2px;">${rawName}</div>
+          </div>
+          <button type="button" id="closeMoveDetailBtn" style="border:1px solid #394150;background:#222834;color:#CBD2DF;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer;">✕</button>
+        </div>
+        ${(mt.sub || mt.note) ? `<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:#1D232E;border:1px solid #2D3442;font-size:13px;line-height:1.5;color:#DCE1EB;"><strong style="color:#F5C518;">중량 · 기본 포인트</strong><br>${[mt.sub, mt.note].filter(Boolean).join(' · ')}</div>` : ''}
+        <div style="margin-top:10px;padding:11px 12px;border-radius:12px;background:rgba(102,217,239,0.08);border:1px solid rgba(102,217,239,0.28);font-size:13px;line-height:1.55;color:#E5EAF3;">
+          <strong style="color:#7CE4FF;">📋 자세 · 호흡 체크</strong>
+          <ul style="margin:6px 0 0 18px;padding:0;">${tips.map(t => `<li style="margin-top:3px;">${t}</li>`).join('')}</ul>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <a href="${ytKo}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;padding:11px 10px;border-radius:12px;background:#F5C518;color:#111;font-size:13px;font-weight:900;">▶ 한국어 시범 영상</a>
+          <a href="${ytEn}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;padding:11px 10px;border-radius:12px;background:#232A36;border:1px solid #3B4456;color:#F4F5F7;font-size:13px;font-weight:800;">▶ 공식 폼 영상</a>
+        </div>
+      </div>`;
+    sheet.style.display = 'flex';
+    const cb = document.getElementById('closeMoveDetailBtn');
+    if (cb) cb.addEventListener('click', () => { sheet.style.display = 'none'; });
+  }
+
   document.addEventListener('click', ev => {
     if (ev.target && ev.target.id === 'aiAnalyzeCoachBtn') runWodAiCoach(state.currentWod, ev.target);
     if (ev.target && ev.target.id === 'aiGenerateWodBtn') runWodAiGenerate(ev.target);
