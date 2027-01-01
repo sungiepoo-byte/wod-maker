@@ -2089,7 +2089,7 @@ body {
     const last = getLastList();
     for (const x of last) if (x.k === key) return 0;
     const rec = getRecentList();
-    for (let i = 0; i < rec.length; i++) if (rec[i].k === key) return Math.max(10, 150 - i * 4);
+    for (let i = 0; i < rec.length; i++) if (rec[i].k === key) return Math.min(140, 10 + i * 6);
     return 200;
   }
   function diverseOrder(list, keyFn) {
@@ -2101,7 +2101,7 @@ body {
     const score = k => {
       if (last.has(k)) return -1;
       if (!idx.has(k)) return 1000;
-      return 500 - idx.get(k);
+      return 100 + idx.get(k);
     };
     return shuffle(list).map((v, i) => ({ v, i, s: score(kf(v)) }))
       .sort((a, b) => (b.s - a.s) || (a.i - b.i))
@@ -2586,9 +2586,10 @@ body {
     } else {
       // CrossFit classic triplet/couplet
       tryAdd(cardioPool);
-      tryAdd(weightPool.concat(hyroxPool));
+      const whPool = weightPool.concat(hyroxPool);
+      if (whPool.length >= 2) tryAdd(whPool);
       tryAdd(gymPool);
-      if (targetCount >= 4) tryAdd(weightPool.concat(gymPool).concat(cardioPool));
+      if (targetCount >= 4) tryAdd(whPool.concat(gymPool).concat(cardioPool));
     }
 
     // Fill any remaining slots from entire pool
