@@ -1320,6 +1320,12 @@ body {
     { id: 'run', name: '러닝 / 트레드밀', eq: 'treadmill', cat: 'cardio', focus: 'engine', rx: [400, 300, 200], unit: 'm', hyroxRx: [1000, 800, 500], hyroxUnit: 'm', note: '착지 리듬 일정하게, 스테이션 직전 100m 호흡 가다듬기' },
     { id: 'du', name: '더블언더 (DU)', eq: 'rope', cat: 'cardio', focus: 'engine', rx: [50, 35, 60], unit: '회', sub: '초급: 싱글언더 60회', note: '팔꿈치는 몸 옆, 손목으로 빠르게 회전' },
     { id: 'shuttle', name: '셔틀런 (10m 왕복)', eq: 'bw', cat: 'cardio', focus: 'engine', rx: [12, 10, 8], unit: '회', note: '턴할 때 낮게 밟고 빠르게 가속' },
+    { id: 'row_m', name: '로잉 500m (Row 500m)', eq: 'row', cat: 'cardio', focus: 'engine', rx: [500, 400, 300], unit: 'm', note: '다리 → 몸통 → 팔 순서, 500m 페이스 일정하게' },
+    { id: 'ski_m', name: '스키에르그 500m (SkiErg 500m)', eq: 'ski', cat: 'cardio', focus: 'engine', rx: [500, 400, 300], unit: 'm', note: '상체→코어→하체 순서로 길게 당기기' },
+    { id: 'bike_sec', name: '에어바이크 30초 전력 (Bike Sprint)', eq: 'bike', cat: 'cardio', focus: 'engine', rx: [30, 25, 20], unit: '초', note: '팔·다리 동시에 최대 출력, 상체 흔들지 않기' },
+    { id: 'run_sprint', name: '달리기 스프린트 200m (200m Sprint)', eq: 'treadmill', cat: 'cardio', focus: 'engine', rx: [200, 150, 100], unit: 'm', note: '전력 질주 후 완전히 회복하며 반복' },
+    { id: 'du_cross', name: '크로스오버 더블언더 (Crossover)', eq: 'rope', cat: 'cardio', focus: 'engine', rx: [30, 20, 15], unit: '회', sub: '초급: 싱글언더 60회', note: '팔을 교차하며 줄넘기, 착지 리듬 일정하게' },
+    { id: 'du_single', name: '싱글언더 100회 (Single-Unders)', eq: 'rope', cat: 'cardio', focus: 'engine', rx: [100, 75, 60], unit: '회', note: '발목 스프링과 손목 회전으로 가볍게' },
 
     // Hyrox & Loaded Carries / Sleds
     { id: 'sled_push', name: '슬레드 푸쉬 (Sled Push)', eq: 'sled', cat: 'hyrox', focus: 'lower', rx: [50, 50, 25], unit: 'm', sub: 'Rx 152/102kg · 중급 102/72kg', note: '팔 펴고 몸을 대각선으로 숙여 잔걸음 추진' },
@@ -1343,6 +1349,18 @@ body {
     { id: 'bb_fsquat', name: '프론트 스쿼트', eq: 'bb', cat: 'weight', focus: 'lower', rx: [15, 12, 10], unit: '회', sub: 'Rx 61/43kg · 중급 43/30kg', note: '팔꿈치 높게 들고 상체 수직 유지' },
     { id: 'bb_pushpress', name: '바벨 푸쉬 프레스', eq: 'bb', cat: 'weight', focus: 'upper', rx: [15, 12, 10], unit: '회', sub: 'Rx 52/35kg · 중급 35/25kg', note: '딥-드라이브 수직으로, 락아웃 확실히' },
     { id: 'db_bench', name: '덤벨 벤치 프레스', eq: 'bench', req2: 'db', cat: 'weight', focus: 'upper', rx: [16, 12, 10], unit: '회', sub: '견갑 고정 후 가슴 중앙 컨트롤', note: '내릴 때 천천히, 밀 때 힘있게' },
+    { id: 'db_clean', name: '덤벨 클린 (DB Clean)', eq: 'db', cat: 'weight', focus: 'full', rx: [15, 12, 10], unit: '회', sub: 'Rx 2×22.5/15kg · 중급 2×15/10kg', note: '힙 스냅 후 어깨 랙 포지션으로 빠르게 받기' },
+    { id: 'db_pushpress', name: '덤벨 푸쉬 프레스 (DB Push Press)', eq: 'db', cat: 'weight', focus: 'upper', rx: [15, 12, 10], unit: '회', sub: 'Rx 2×22.5/15kg · 중급 2×15/10kg', note: '무릎 딥의 반동을 실어 머리 위로 밀기' },
+    { id: 'db_highpull', name: '덤벨 하이풀 (DB High Pull)', eq: 'db', cat: 'weight', focus: 'upper', rx: [15, 12, 10], unit: '회', sub: 'Rx 2×22.5/15kg · 중급 2×15/10kg', note: '팔꿈치를 높게 끌어올리며 승모·광배 사용' },
+    { id: 'kb_snatch', name: '케틀벨 스내치 (KB Snatch)', eq: 'kb', cat: 'weight', focus: 'full', rx: [15, 12, 10], unit: '회', sub: 'Rx 24/16kg · 중급 16/12kg', note: '스윙 반동을 그대로 이어 오버헤드로 받기' },
+    { id: 'kb_thruster', name: '케틀벨 쓰러스터 (KB Thruster)', eq: 'kb', cat: 'weight', focus: 'full', rx: [15, 12, 10], unit: '회', sub: 'Rx 2×16/12kg · 중급 2×12/8kg', note: '고블릿 스쿼트 후 반동으로 머리 위까지 밀기' },
+    { id: 'bb_ohs', name: '오버헤드 스쿼트 (Overhead Squat)', eq: 'bb', cat: 'weight', focus: 'full', rx: [10, 8, 6], unit: '회', sub: 'Rx 43/30kg · 중급 30/20kg', note: '바벨을 귀 옆에 고정하고 상체를 세워 앉기' },
+    { id: 'bb_sdhp', name: '스모 데드리프트 하이풀 (SDHP)', eq: 'bb', cat: 'weight', focus: 'full', rx: [15, 12, 10], unit: '회', sub: 'Rx 43/30kg · 중급 30/20kg', note: '와이드 스탠스에서 팔꿈치를 높게 끌어올리기' },
+    { id: 'bb_clean_jerk', name: '클린 & 저크 (Clean & Jerk)', eq: 'bb', cat: 'weight', focus: 'full', rx: [8, 6, 5], unit: '회', sub: 'Rx 61/43kg · 중급 43/30kg', note: '클린 후 숨 한 번 고르고 저크, 락아웃 확인' },
+    { id: 'bb_backsquat', name: '백 스쿼트 (Back Squat)', eq: 'bb', cat: 'weight', focus: 'lower', rx: [12, 10, 8], unit: '회', sub: 'Rx 102/70kg · 중급 70/50kg', note: '바벨을 등에 얹고 깊이 앉았다가 힙으로 밀고 일어나기' },
+    { id: 'bb_bench', name: '바벨 벤치 프레스 (Barbell Bench Press)', eq: 'bench', req2: 'bb', cat: 'weight', focus: 'upper', rx: [12, 10, 8], unit: '회', sub: 'Rx 61/43kg · 중급 43/30kg', note: '견갑 고정 후 바를 가슴 중앙으로 내렸다가 밀기' },
+    { id: 'mb_slam', name: '메디신볼 슬램 (Med Ball Slam)', eq: 'wallball', cat: 'weight', focus: 'full', rx: [20, 16, 12], unit: '회', sub: 'Rx 9/6kg · 중급 6/4kg', note: '머리 위로 들어올린 뒤 코어 힘으로 바닥에 내리꽂기' },
+    { id: 'sandbag_clean', name: '샌드백 클린 (Sandbag Clean)', eq: 'sandbag', cat: 'hyrox', focus: 'full', rx: [15, 12, 10], unit: '회', sub: 'Rx 20/10kg · 중급 15/10kg', note: '샌드백을 몸 가까이 끌어올려 어깨에 얹기' },
 
     // Gymnastics / Box / Bodyweight
     { id: 'pullup', name: '풀업 (Pull-up)', eq: 'pullup', cat: 'gym', focus: 'upper', rx: [15, 10, 8], unit: '회', sub: '초급: 밴드/링로우/점핑풀업', note: '턱이 바 위를 확실히 넘도록' },
@@ -1357,6 +1375,17 @@ body {
     { id: 'situp', name: '싯업 / V-업', eq: 'bw', cat: 'gym', focus: 'core', rx: [25, 20, 15], unit: '회', note: '어깨가 골반 앞을 넘도록 끝까지 올라오기' },
     { id: 'lunge_bw', name: '워킹 런지 (맨몸)', eq: 'bw', cat: 'gym', focus: 'lower', rx: [30, 24, 20], unit: '회', note: '앞무릎 발끝 넘지 않게 체중 분산' },
     { id: 'plank', name: '할로우 락 / 플랭크', eq: 'bw', cat: 'gym', focus: 'core', rx: [45, 35, 30], unit: '초', note: '허리 뜨지 않게 복부 꽉 잠그기' },
+    { id: 'box_dip', name: '박스 딥스 (Box Dips)', eq: 'box', cat: 'gym', focus: 'upper', rx: [15, 12, 10], unit: '회', note: '팔꿈치 뒤로 접고 가슴을 세운 채 밀어올리기' },
+    { id: 'box_stepup', name: '박스 스텝업 (Box Step-up)', eq: 'box', cat: 'gym', focus: 'lower', rx: [20, 16, 12], unit: '회', note: '발 전체를 박스에 올리고 뒤꿈치로 밀고 올라가기' },
+    { id: 'c2b', name: '체스트 투 바 (C2B)', eq: 'pullup', cat: 'gym', focus: 'upper', rx: [12, 10, 8], unit: '회', sub: '초급: 점핑 풀업', note: '가슴 상부가 바에 닿도록 당기기' },
+    { id: 'ring_dip', name: '링 딥 (Ring Dip)', eq: 'ring', cat: 'gym', focus: 'upper', rx: [12, 10, 8], unit: '회', sub: '초급: 벤치 딥스', note: '링을 몸 가까이 붙이고 견갑 안정화 후 밀기' },
+    { id: 'ring_hold', name: '링 서포트 홀드 (Ring Support Hold)', eq: 'ring', cat: 'gym', focus: 'core', rx: [30, 20, 15], unit: '초', note: '링 위에서 팔을 펴고 몸 흔들리지 않게 버티기' },
+    { id: 'bench_dip', name: '벤치 딥스 (Bench Dips)', eq: 'bench', cat: 'gym', focus: 'upper', rx: [15, 12, 10], unit: '회', note: '벤치 가장자리를 잡고 팔꿈치 뒤로 접었다 펴기' },
+    { id: 'bench_incline', name: '인클라인 푸쉬업 (Incline Push-up)', eq: 'bench', cat: 'gym', focus: 'upper', rx: [20, 15, 12], unit: '회', note: '벤치에 손을 대고 몸 일직선 유지하며 내려갔다 오기' },
+    { id: 'jump_squat', name: '점프 스쿼트 (Jump Squat)', eq: 'bw', cat: 'gym', focus: 'lower', rx: [20, 16, 12], unit: '회', note: '스쿼트 바닥에서 폭발적으로 점프, 착지 충격 흡수' },
+    { id: 'mtn_climber', name: '마운틴 클라이머 (Mountain Climber)', eq: 'bw', cat: 'cardio', focus: 'engine', rx: [40, 30, 20], unit: '회', note: '엉덩이 높이 유지하며 무릎을 빠르게 번갈아 당기기' },
+    { id: 'pike_pushup', name: '파이크 푸쉬업 (Pike Push-up)', eq: 'bw', cat: 'gym', focus: 'upper', rx: [12, 10, 8], unit: '회', note: '엉덩이를 높이 든 자세에서 머리를 바닥 쪽으로 내리기' },
+    { id: 'reverse_lunge', name: '리버스 런지 (Reverse Lunge)', eq: 'bw', cat: 'gym', focus: 'lower', rx: [24, 20, 16], unit: '회', note: '뒤로 내딛고 앞발 뒤꿈치로 밀고 돌아오기' },
   ];
 
 
@@ -1752,9 +1781,482 @@ body {
     pushup: ['Push-ups', '', 'Chest to deck, elbows ~45 degrees'],
     situp: ['Sit-ups / V-ups', '', 'Shoulders pass hip crease at the top'],
     lunge_bw: ['Walking Lunges (BW)', '', 'Tall chest, balanced stride length'],
-    plank: ['Hollow Hold / Plank', '', 'Keep lower back pressed flat, tight core']
+    plank: ['Hollow Hold / Plank', '', 'Keep lower back pressed flat, tight core'],
+    row_m: ['Row 500m', '', 'Legs → body → arms; hold an even 500m pace'],
+    ski_m: ['SkiErg 500m', '', 'Long pull: upper body → core → legs'],
+    bike_sec: ['Air Bike Sprint', '', 'Max output arms and legs together, quiet torso'],
+    run_sprint: ['200m Sprint', '', 'All-out sprint, recover fully before the next rep'],
+    du_cross: ['Crossover Double-Unders', 'Scaled: 60 Single-Unders', 'Cross the rope each spin, keep landing rhythm'],
+    du_single: ['Single-Unders 100', '', 'Light ankle spring, quick wrist turn'],
+    db_clean: ['DB Clean', 'Rx 2×22.5/15kg · Inter 2×15/10kg', 'Hip snap then pull fast into the front rack'],
+    db_pushpress: ['DB Push Press', 'Rx 2×22.5/15kg · Inter 2×15/10kg', 'Use the dip drive to punch overhead'],
+    db_highpull: ['DB High Pull', 'Rx 2×22.5/15kg · Inter 2×15/10kg', 'Drive elbows high and pull with traps and lats'],
+    kb_snatch: ['KB Snatch', 'Rx 24/16kg · Inter 16/12kg', 'Ride the swing and punch through to overhead'],
+    kb_thruster: ['KB Thruster', 'Rx 2×16/12kg · Inter 2×12/8kg', 'Goblet squat then drive straight overhead'],
+    bb_ohs: ['Overhead Squat', 'Rx 43/30kg · Inter 30/20kg', 'Bar locked by the ears, chest tall through the squat'],
+    bb_sdhp: ['Sumo DL High Pull', 'Rx 43/30kg · Inter 30/20kg', 'Wide stance, elbows lead high'],
+    bb_clean_jerk: ['Clean & Jerk', 'Rx 61/43kg · Inter 43/30kg', 'Reset your breath after the clean, lock out the jerk'],
+    bb_backsquat: ['Back Squat', 'Rx 102/70kg · Inter 70/50kg', 'Sit deep and drive up through the hips'],
+    bb_bench: ['Barbell Bench Press', 'Rx 61/43kg · Inter 43/30kg', 'Pin shoulder blades, control to mid-chest, press'],
+    mb_slam: ['Med Ball Slam', 'Rx 9/6kg · Inter 6/4kg', 'Overhead then slam through the core'],
+    sandbag_clean: ['Sandbag Clean', 'Rx 20/10kg · Inter 15/10kg', 'Keep the bag close and pull it onto the shoulders'],
+    box_dip: ['Box Dips', '', 'Elbows back, chest tall as you press up'],
+    box_stepup: ['Box Step-up', '', 'Whole foot on the box, drive through the heel'],
+    c2b: ['Chest-to-Bar', 'Scaled: Jumping Pull-ups', 'Pull until the upper chest touches the bar'],
+    ring_dip: ['Ring Dip', 'Scaled: Bench Dips', 'Rings tight to the body, lock shoulders into support'],
+    ring_hold: ['Ring Support Hold', '', 'Arms locked, body still and braced'],
+    bench_dip: ['Bench Dips', '', 'Grip the bench edge, fold elbows back and press'],
+    bench_incline: ['Incline Push-up', '', 'Hands on the bench, rigid body line up and down'],
+    jump_squat: ['Jump Squat', '', 'Explode off the floor and land softly'],
+    mtn_climber: ['Mountain Climber', '', 'Hips level, drive knees fast'],
+    pike_pushup: ['Pike Push-up', '', 'Hips high, lower the head toward the floor'],
+    reverse_lunge: ['Reverse Lunge', '', 'Step back, drive through the front heel']
   };
 
+  // === MOVEMENT MATCHING, GEAR WHITELIST & AI-OUTPUT VALIDATORS ===
+  const MOVE_ALIASES = {
+    row_cal: ['로잉머신', '로잉 머신', '로워', 'rower', 'rowing', 'row machine', 'concept2', '컨셉2', '로잉'],
+    row_m: ['로잉 500', '로잉500', 'row 500m', '500m row'],
+    ski_cal: ['스키에르그', '스키 에르그', 'skierg', 'ski erg', '스키'],
+    ski_m: ['스키에르그 500', 'skierg 500m'],
+    bike_cal: ['에어바이크', '어썰트 바이크', '어썰트', 'assault bike', 'echo bike', 'air bike', '바이크'],
+    bike_sec: ['에어바이크 30초', '바이크 스프린트', 'bike sprint'],
+    run: ['달리기', '러닝', '트레드밀', 'run', 'treadmill', 'running'],
+    run_sprint: ['200m 달리기', '스프린트', '200m sprint', 'sprint'],
+    du: ['더블언더', '더블 언더', '줄넘기', 'double under', 'double unders', 'double-unders', 'jump rope'],
+    du_cross: ['크로스오버', 'crossover', 'cross over'],
+    du_single: ['싱글언더', 'single under', 'single unders', 'single-unders'],
+    shuttle: ['셔틀런', '셔틀 런', 'shuttle run', 'shuttle'],
+    wallball: ['월볼', '월볼 샷', 'wall ball', 'wall balls', 'wallball shot', 'wallball'],
+    mb_slam: ['메디신볼 슬램', '볼 슬램', 'med ball slam', 'medicine ball slam', 'ball slam', '슬램'],
+    db_thruster: ['덤벨 쓰러스터', 'db thruster', 'dumbbell thruster'],
+    db_snatch: ['덤벨 스내치', 'db snatch', 'dumbbell snatch'],
+    db_lunge: ['덤벨 런지', 'db lunge', 'dumbbell lunge', 'dumbbell lunges'],
+    db_devil: ['데빌 프레스', 'devil press', 'db devil press'],
+    db_clean: ['덤벨 클린', 'db clean', 'dumbbell clean'],
+    db_pushpress: ['덤벨 푸쉬 프레스', 'db push press', 'dumbbell push press'],
+    db_highpull: ['덤벨 하이풀', 'db high pull', 'dumbbell high pull', 'high pull'],
+    db_bench: ['덤벨 벤치 프레스', 'db bench press', 'dumbbell bench press', 'db bench'],
+    kb_swing: ['케틀벨 스윙', 'kb swing', 'kb swings', 'kettlebell swing', '스윙'],
+    kb_goblet: ['고블릿 스쿼트', 'goblet squat', 'kb goblet squat'],
+    kb_clean: ['케틀벨 클린', 'kb clean', 'kettlebell clean and jerk', 'kb clean & jerk'],
+    kb_snatch: ['케틀벨 스내치', 'kb snatch', 'kettlebell snatch'],
+    kb_thruster: ['케틀벨 쓰러스터', 'kb thruster', 'kettlebell thruster'],
+    bb_dead: ['바벨 데드리프트', 'barbell deadlift', 'deadlift'],
+    bb_clean: ['바벨 파워 클린', 'power clean', 'barbell clean'],
+    bb_thruster: ['바벨 쓰러스터', 'barbell thruster', 'thruster', '쓰러스터'],
+    bb_fsquat: ['프론트 스쿼트', 'front squat'],
+    bb_pushpress: ['바벨 푸쉬 프레스', 'barbell push press', 'push press', '푸쉬 프레스'],
+    bb_ohs: ['오버헤드 스쿼트', 'overhead squat', 'ohs'],
+    bb_sdhp: ['스모 데드리프트 하이풀', 'sdhp', 'sumo deadlift high pull', 'sumo deadlift high-pull'],
+    bb_clean_jerk: ['클린 & 저크', '클린 앤 저크', 'clean & jerk', 'clean and jerk'],
+    bb_backsquat: ['백 스쿼트', 'back squat'],
+    bb_bench: ['바벨 벤치 프레스', 'barbell bench press', 'bench press'],
+    sandbag_lunge: ['샌드백 워킹 런지', 'sandbag walking lunge', 'sandbag lunge'],
+    sandbag_clean: ['샌드백 클린', 'sandbag clean'],
+    sled_push: ['슬레드 푸쉬', 'sled push'],
+    sled_pull: ['슬레드 풀', 'sled pull'],
+    box_jump: ['박스 점프', 'box jump', 'box jumps', '박스점프'],
+    box_over: ['버피 박스 점프 오버', 'burpee box jump over', 'burpee box jump', '버피박스점프오버'],
+    box_dip: ['박스 딥스', 'box dips', 'box dip'],
+    box_stepup: ['박스 스텝업', 'box step-up', 'box step up', 'box step-ups'],
+    pullup: ['풀업', 'pull-up', 'pullup', 'pull ups', 'pull-ups', '턱걸이'],
+    t2b: ['토즈 투 바', 'toes-to-bar', 'toes to bar', 't2b', '토투바'],
+    c2b: ['체스트 투 바', 'chest-to-bar', 'chest to bar', 'c2b'],
+    ring_row: ['링 로우', 'ring row'],
+    ring_dip: ['링 딥', 'ring dips', 'ring dip'],
+    ring_hold: ['링 서포트 홀드', 'ring support hold', 'support hold'],
+    bench_dip: ['벤치 딥스', 'bench dips', 'bench dip'],
+    bench_incline: ['인클라인 푸쉬업', 'incline push-up', 'incline pushup'],
+    burpee: ['버피', 'burpee', 'burpees'],
+    b_broad: ['버피 브로드 점프', 'burpee broad jump', 'burpee broad jumps'],
+    air_squat: ['에어 스쿼트', 'air squat', 'air squats'],
+    pushup: ['푸쉬업', 'push-up', 'pushup', 'push-ups', 'push ups'],
+    situp: ['싯업', 'sit-up', 'situp', 'sit-ups', 'v-up', 'v-ups'],
+    lunge_bw: ['워킹 런지', 'walking lunge', 'walking lunges'],
+    plank: ['할로우 락', '플랭크', 'hollow rock', 'hollow hold', 'plank'],
+    jump_squat: ['점프 스쿼트', 'jump squat', 'jump squats'],
+    mtn_climber: ['마운틴 클라이머', 'mountain climber', 'mountain climbers'],
+    pike_pushup: ['파이크 푸쉬업', 'pike push-up', 'pike pushup'],
+    reverse_lunge: ['리버스 런지', 'reverse lunge', 'reverse lunges']
+  };
+  const GEAR_PREFIX_KO = ['덤벨', '바벨', '케틀벨', '박스', '월볼', '메디신볼', '벤치', '링', '풀업바', '에어바이크', '스키에르그', '트레드밀', '샌드백', '슬레드', '로잉머신', '줄넘기'];
+  function normTxt(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/\[[^\]]*\]/g, ' ')
+      .replace(/[^a-z0-9가-힣]+/g, '');
+  }
+  function normLoose(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9가-힣]+/g, '');
+  }
+  function bracketTxt(s) {
+    const m = String(s == null ? '' : s).match(/\(([^)]+)\)/);
+    return m ? m[1] : '';
+  }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function aiUnitCanon(u) {
+    const t = String(u == null ? '' : u).trim().toLowerCase();
+    if (!t) return '';
+    if (/^(cal|kcals?|calories?|칼로리|卡|卡路里|カロリー)$/.test(t)) return 'cal';
+    if (/^(m|meters?|미터|メートル|米)$/.test(t)) return 'm';
+    if (/^(초|s|sec|secs|seconds?|秒|sek|sekunden?|seg|segundos?)$/.test(t)) return '초';
+    if (/^(회|reps?|次|回|wdh|wiederholungen|repeticiones?)$/.test(t)) return '회';
+    return t.slice(0, 8);
+  }
+  function _moveKeys(m) {
+    const en = MOVE_EN[m.id] || [''];
+    const keys = new Set();
+    const add = x => { const n = normTxt(x); if (n) keys.add(n); };
+    add(m.name); add(en[0]); add(bracketTxt(m.name)); add(bracketTxt(en[0]));
+    (MOVE_ALIASES[m.id] || []).forEach(add);
+    return keys;
+  }
+  function matchMoveByName(name, allowedMoves) {
+    const full = String(name == null ? '' : name);
+    const n = normTxt(full);
+    const br = normTxt(bracketTxt(full));
+    if (!n && !br) return null;
+    const list = Array.isArray(allowedMoves) ? allowedMoves : MOVES;
+    const entries = list.map(m => ({ m, keys: _moveKeys(m) }));
+    const exact = entries.filter(e => e.keys.has(n));
+    if (exact.length === 1) return exact[0].m;
+    if (exact.length > 1) {
+      if (br) { const wb = exact.find(e => e.keys.has(br)); if (wb) return wb.m; }
+      return exact[0].m;
+    }
+    if (br && br.length >= 2) {
+      for (const e of entries) { if (e.keys.has(br)) return e.m; }
+    }
+    if (br && br.length >= 3) {
+      for (const e of entries) for (const k of e.keys) { if (k.length >= 3 && k.includes(br)) return e.m; }
+    }
+    let best = null, bestLen = 0;
+    for (const e of entries) {
+      for (const k of e.keys) {
+        if (k.length < 3) continue;
+        if (n.includes(k) || (br && br.includes(k))) {
+          if (k.length > bestLen) { best = e.m; bestLen = k.length; }
+        }
+      }
+    }
+    return best;
+  }
+  function detectGearInText(text) {
+    let t = ' ' + String(text == null ? '' : text).toLowerCase() + ' ';
+    t = t.replace(/ring\s*row(s)?/g, ' ').replace(/링\s*로우/g, ' ')
+         .replace(/bent[\s-]*over\s*row(s)?/g, ' ').replace(/dumbbell\s+row(s)?/g, ' ')
+         .replace(/덤벨\s*로우/g, ' ');
+    const hit = new Set();
+    GEAR.forEach(g => {
+      if (g.id === 'bw') return;
+      const skip = (g.id === 'bb') ? ['랙'] : (g.id === 'bike' ? ['사이클', '자전거'] : []);
+      for (const k of g.keys) {
+        const kk = String(k).toLowerCase();
+        if (skip.includes(kk)) continue;
+        if (/^[a-z0-9 ]+$/.test(kk)) {
+          const re = new RegExp('(^|[^a-z0-9])' + kk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)');
+          if (re.test(t)) { hit.add(g.id); break; }
+        } else if (t.includes(kk)) { hit.add(g.id); break; }
+      }
+    });
+    return hit;
+  }
+  function gearConflicts(text) {
+    const bad = [];
+    detectGearInText(text).forEach(id => { if (!state.gear.has(id)) bad.push(id); });
+    return bad;
+  }
+  function moveKeywords(m) {
+    const koName = String((m && m.name) || '');
+    const enName = String((m && m.id && MOVE_EN[m.id] && MOVE_EN[m.id][0]) || '');
+    const out = new Set();
+    const add = s => { const n = normTxt(s); if (n && n.length >= 2) out.add(n); };
+    add(koName.split('(')[0]);
+    add(enName.split('(')[0]);
+    koName.split('(')[0].split(/[\s\/,·]+/).forEach(w => {
+      if (!w || GEAR_PREFIX_KO.includes(w)) return;
+      add(w);
+    });
+    enName.split('(')[0].toLowerCase().split(/[^a-z]+/).forEach(w => {
+      if (w.length >= 4) out.add(w);
+    });
+    const br = bracketTxt(koName); if (br) add(br);
+    const brEn = bracketTxt(enName); if (brEn) add(brEn);
+    return Array.from(out);
+  }
+  function wodMoveKeywordSet(w) {
+    const set = new Set();
+    ((w && w.moves) || []).forEach(m => {
+      const lib = (m.id && MOVES.find(x => x.id === m.id)) || matchMoveByName(m.name);
+      const src = lib ? { id: lib.id, name: lib.name } : { id: m.id, name: m.name };
+      moveKeywords(src).forEach(k => set.add(k));
+    });
+    return set;
+  }
+  function mentionsWodMove(text, kwSet) {
+    const n = normLoose(text);
+    for (const k of kwSet) if (k.length >= 2 && n.includes(k)) return true;
+    return false;
+  }
+  function mentionsForeignLibraryMove(text, w) {
+    const n = normLoose(text);
+    if (!n) return false;
+    const own = new Set(((w && w.moves) || []).map(m => m.id).filter(Boolean));
+    const ownKw = wodMoveKeywordSet(w);
+    for (const e of MOVES) {
+      if (own.has(e.id)) continue;
+      for (const k of _moveKeys(e)) {
+        if (k.length >= 3 && !ownKw.has(k) && n.includes(k)) return true;
+      }
+      for (const k of moveKeywords({ id: e.id, name: e.name })) {
+        if (k.length >= 2 && !ownKw.has(k) && n.includes(k)) return true;
+      }
+    }
+    return false;
+  }
+  function isSafeAiText(text, w) {
+    const t = String(text || '');
+    if (!t.trim()) return false;
+    if (gearConflicts(t).length) return false;
+    if (mentionsForeignLibraryMove(t, w)) return false;
+    return true;
+  }
+  function validateAiWarmup(lines, w) {
+    if (!Array.isArray(lines) || !lines.length) return false;
+    const kw = wodMoveKeywordSet(w);
+    for (const raw of lines) {
+      const line = String(raw || '').trim();
+      if (!line) return false;
+      if (gearConflicts(line).length) return false;
+      if (mentionsForeignLibraryMove(line, w)) return false;
+      const hasDose = /(\d+\s*(회|reps?|次|回|wdh))|(\d+\s*(m|미터|cal|kcal|칼로리)\b)/i.test(line);
+      if (hasDose && !mentionsWodMove(line, kw)) return false;
+    }
+    return true;
+  }
+  function validateAiCooldown(lines, w) {
+    if (!Array.isArray(lines) || !lines.length) return false;
+    for (const raw of lines) {
+      const line = String(raw || '').trim();
+      if (!line) return false;
+      if (gearConflicts(line).length) return false;
+      if (mentionsForeignLibraryMove(line, w)) return false;
+    }
+    return true;
+  }
+  // === RECENT-MOVE HISTORY (diversity across consecutive WODs) ===
+  const RECENT_MOVES_KEY = 'wod_recent_moves';
+  const LAST_MOVES_KEY = 'wod_last_moves';
+  function moveKey(m) {
+    if (m && m.id) return 'id:' + m.id;
+    return 'nm:' + normTxt(m && m.name);
+  }
+  function getRecentList() {
+    const a = safeGet(RECENT_MOVES_KEY, []);
+    return Array.isArray(a) ? a.filter(x => x && typeof x.k === 'string') : [];
+  }
+  function getLastList() {
+    const a = safeGet(LAST_MOVES_KEY, []);
+    return Array.isArray(a) ? a.filter(x => x && typeof x.k === 'string') : [];
+  }
+  function recencyScore(key) {
+    if (!key) return 0;
+    const last = getLastList();
+    for (const x of last) if (x.k === key) return 0;
+    const rec = getRecentList();
+    for (let i = 0; i < rec.length; i++) if (rec[i].k === key) return Math.max(10, 150 - i * 4);
+    return 200;
+  }
+  function diverseOrder(list, keyFn) {
+    const kf = keyFn || (m => 'id:' + m.id);
+    const rec = getRecentList();
+    const last = new Set(getLastList().map(x => x.k));
+    const idx = new Map();
+    rec.forEach((x, i) => { if (!idx.has(x.k)) idx.set(x.k, i); });
+    const score = k => {
+      if (last.has(k)) return -1;
+      if (!idx.has(k)) return 1000;
+      return 500 - idx.get(k);
+    };
+    return shuffle(list).map((v, i) => ({ v, i, s: score(kf(v)) }))
+      .sort((a, b) => (b.s - a.s) || (a.i - b.i))
+      .map(x => x.v);
+  }
+  function recordWodHistory(moves) {
+    const entries = (moves || []).map(m => ({ k: moveKey(m), n: String((m && m.name) || '').slice(0, 60) })).filter(x => x.k && x.k !== 'nm:');
+    if (!entries.length) return;
+    const keys = entries.map(x => x.k);
+    safeSet(LAST_MOVES_KEY, entries);
+    const rest = getRecentList().filter(x => !keys.includes(x.k));
+    safeSet(RECENT_MOVES_KEY, entries.concat(rest).slice(0, 48));
+  }
+  function recentDisplayNames(n) {
+    return getRecentList().slice(0, n || 16).map(x => x.n).filter(Boolean);
+  }
+  function computeWodScale(w) {
+    if (!w) return 1;
+    if (Number(w.scale) > 0) return Number(w.scale);
+    const wm = Math.max(1, Number(w.workMin || w.duration || 20));
+    const fmt = w.format || 'for_time';
+    if (fmt === 'chipper') return Math.max(1.2, Math.min(3.0, wm / 10));
+    if (fmt === 'emom' || fmt === 'e2mom' || fmt === 'e3mom') {
+      const em = Math.max(1, Number(w.emomMin) || 1);
+      return em === 1 ? 0.72 : (em === 2 ? 1.1 : Math.min(1.6, 1.0 + em * 0.15));
+    }
+    if (fmt === 'amrap') return 0.9;
+    if (fmt === 'tabata') { const tw = Number(w.tabataWork) || 20; return tw >= 40 ? 0.75 : (tw >= 30 ? 0.65 : 0.5); }
+    return 1.0;
+  }
+  function parseTimeCapFromStructure(st, fallback) {
+    const s = String(st || '');
+    const ok = v => { const n = Number(v); return n >= 1 && n <= 120 ? n : 0; };
+    let m = s.match(/Time\s*Cap\s*(\d+)/i); if (m && ok(m[1])) return ok(m[1]);
+    m = s.match(/총\s*(\d+)\s*분/); if (m && ok(m[1])) return ok(m[1]);
+    m = s.match(/(?:AMRAP|EMOM|TABATA)\s*(\d+)\s*(?:분|min)/i); if (m && ok(m[1])) return ok(m[1]);
+    m = s.match(/(\d+)\s*(?:분|min)/i); if (m && ok(m[1])) return ok(m[1]);
+    return Math.max(1, Number(fallback) || 20);
+  }
+  function sanitizeAiMoves(rawMoves, w) {
+    const allowed = availableMoves();
+    const allowedById = new Map(allowed.map(m => [m.id, m]));
+    const lastKeys = new Set(getLastList().map(x => x.k));
+    const usedKeys = new Set();
+    const usedIds = new Set();
+    const useHyroxUnit = (w.style === 'hyrox' && w.format === 'for_time' && (Number(w.workMin) || 0) >= 20);
+    const scale = computeWodScale(w);
+    const makeFromLib = (m) => {
+      const entry = makeMoveEntry(m, scale, useHyroxUnit);
+      if (w.repScheme && w.format === 'for_time' && entry.unit === '회') {
+        entry.qty = w.repScheme;
+        entry.note = `${entry.note}${entry.note ? ' · ' : ''}래더 순서대로 수행`;
+      }
+      return entry;
+    };
+    const out = [];
+    const dropped = [];
+    for (const rm of (rawMoves || [])) {
+      const rawName = String((rm && rm.name) || '').trim();
+      if (!rawName) continue;
+      const lib = matchMoveByName(rawName, allowed);
+      const conflicts = gearConflicts(`${rawName} ${rm && rm.note ? rm.note : ''}`);
+      if (lib && allowedById.has(lib.id)) {
+        // If the movement name itself asserts a different, unselected gear (e.g. "바벨" while only 덤벨 chosen) reject it
+        const nameConf = gearConflicts(rawName);
+        if (nameConf.some(gid => gid !== lib.eq && gid !== (lib.req2 || ''))) { dropped.push(rawName); continue; }
+        const entry = makeFromLib(lib);
+        const q = String((rm && rm.qty) != null ? rm.qty : '').trim();
+        const u = aiUnitCanon(rm && rm.unit);
+        if (q) entry.qty = escHtml(q).slice(0, 24);
+        if (u) entry.unit = u;
+        if (w.repScheme && w.format === 'for_time' && entry.unit === '회') entry.qty = w.repScheme;
+        const note = escHtml(String((rm && rm.note) || '').trim()).slice(0, 120);
+        if (note) entry.note = note;
+        const key = 'id:' + lib.id;
+        if (usedIds.has(lib.id) || usedKeys.has(key)) { dropped.push(rawName); continue; }
+        usedIds.add(lib.id); usedKeys.add(key);
+        out.push(entry);
+      } else {
+        if (conflicts.length) { dropped.push(rawName); continue; }
+        const nmKey = 'nm:' + normTxt(rawName);
+        if (!normTxt(rawName) || usedKeys.has(nmKey)) { dropped.push(rawName); continue; }
+        usedKeys.add(nmKey);
+        out.push({
+          name: escHtml(rawName).slice(0, 60),
+          qty: escHtml(String((rm && rm.qty) != null ? rm.qty : '')).slice(0, 24),
+          unit: aiUnitCanon(rm && rm.unit) || '회',
+          note: escHtml(String((rm && rm.note) || '').trim()).slice(0, 120),
+          sub: '', cat: '', focus: '', eq: ''
+        });
+      }
+    }
+    // Replace movements repeated from the immediately previous WOD when a fresh allowed alternative exists
+    for (let i = 0; i < out.length; i++) {
+      const mk = moveKey(out[i]);
+      if (!lastKeys.has(mk)) continue;
+      let cands = allowed.filter(m => !usedIds.has(m.id) && !lastKeys.has('id:' + m.id));
+      if (!cands.length) break;
+      const curCat = out[i].cat || ((matchMoveByName(out[i].name, allowed) || {}).cat || '');
+      const sameCat = cands.filter(m => m.cat === curCat);
+      const pick = randPick(sameCat.length ? sameCat : cands);
+      out[i] = makeFromLib(pick);
+      usedIds.add(pick.id); usedKeys.add('id:' + pick.id);
+    }
+    // Fill if the AI returned too few valid movements
+    let desired = Math.max(2, Math.min(6, (rawMoves || []).length));
+    if (w.format === 'chipper') desired = Math.max(desired, 4);
+    if (out.length < desired) {
+      const ordered = diverseOrder(allowed.filter(m => !usedIds.has(m.id)), m => 'id:' + m.id);
+      for (const m of ordered) {
+        if (out.length >= desired) break;
+        out.push(makeFromLib(m));
+        usedIds.add(m.id);
+      }
+    }
+    return { moves: out.slice(0, 8), dropped };
+  }
+  function sanitizeStoredWod(w) {
+    if (!w || !Array.isArray(w.moves)) return w;
+    const allowed = availableMoves();
+    let changed = false;
+    const used = new Set();
+    const out = [];
+    for (const m of w.moves) {
+      if (!m) { changed = true; continue; }
+      let lib = (m.id && MOVES.find(x => x.id === m.id)) || null;
+      let bad = false;
+      if (lib) {
+        if (!state.gear.has(lib.eq) || (lib.req2 && !state.gear.has(lib.req2))) bad = true;
+      } else {
+        const match = matchMoveByName(m.name, allowed);
+        if (match) {
+          lib = match;
+        } else if (gearConflicts(`${m.name || ''} ${m.note || ''}`).length) {
+          bad = true;
+        }
+      }
+      if (bad) { changed = true; continue; }
+      const key = lib ? 'id:' + lib.id : 'nm:' + normTxt(m.name);
+      if (used.has(key)) { changed = true; continue; }
+      used.add(key);
+      if (lib && (m.id !== lib.id || !m.eq || !m.cat)) {
+        const norm = makeMoveEntry(lib, 1, false);
+        if (m.qty != null && m.qty !== '') norm.qty = m.qty;
+        const cu = aiUnitCanon(m.unit);
+        if (cu) norm.unit = cu;
+        if (m.note) norm.note = m.note;
+        out.push(norm);
+        changed = true;
+      } else out.push(m);
+    }
+    if (changed) {
+      const target = Math.max(2, w.moves.length);
+      if (out.length < target && allowed.length) {
+        const ordered = diverseOrder(allowed.filter(m => !used.has('id:' + m.id)), m => 'id:' + m.id);
+        const scale = computeWodScale(w);
+        for (const m of ordered) {
+          if (out.length >= target) break;
+          out.push(makeMoveEntry(m, scale, false));
+          used.add('id:' + m.id);
+        }
+      }
+      w.moves = out;
+    }
+    // Drop stored AI text that references unselected gear or movements outside today's WOD
+    if (w.aiWarmup && !(Array.isArray(w.aiWarmup) && w.aiWarmup.length && validateAiWarmup(w.aiWarmup, w))) {
+      try { delete w.aiWarmup; w.warmup = (w.includeWarmup === false) ? [] : ['auto']; changed = true; } catch (_) {}
+    }
+    if (w.aiCooldown && !(Array.isArray(w.aiCooldown) && w.aiCooldown.length && validateAiCooldown(w.aiCooldown, w))) {
+      try { delete w.aiCooldown; w.cooldown = (w.includeWarmup === false) ? [] : ['auto']; changed = true; } catch (_) {}
+    }
+    if (w.aiCoachTip && !isSafeAiText(w.aiCoachTip, w)) {
+      try { delete w.aiCoachTip; changed = true; } catch (_) {}
+    }
+    if (!w.aiCoachTip && !(w.aiWarmup && w.aiWarmup.length) && !(w.aiCooldown && w.aiCooldown.length)) w.aiLive = false;
+    return w;
+  }
   function tr(k) { return I18N[state.lang][k]; }
   const UNIT_MAP = {
     ko: { '회': '회', '초': '초' },
@@ -1774,7 +2276,8 @@ body {
       const u = (UNIT_MAP[state.lang] && UNIT_MAP[state.lang][m.unit]) || m.unit;
       return { name, sub, note, unit: u };
     }
-    return { name: m.name, sub: m.sub || '', note: m.note || '', unit: m.unit };
+    const fbUnit = (state.lang !== 'ko' && UNIT_MAP[state.lang] && UNIT_MAP[state.lang][m.unit]) || m.unit;
+    return { name: m.name, sub: m.sub || '', note: m.note || '', unit: fbUnit };
   }
 
   // === STATE ===
@@ -1852,7 +2355,8 @@ body {
     }
     const cur = safeGet('wod_current', null);
     if (cur && cur.moves) {
-      state.currentWod = cur;
+      state.currentWod = sanitizeStoredWod(cur);
+      saveCurrentWod();
     }
     // Load logs stored as individual keys `wod_log_*`
     const logs = [];
@@ -2005,7 +2509,8 @@ body {
   }
 
   function generateWod() {
-    const pool = availableMoves();
+    let pool = availableMoves();
+    if (!pool.length) pool = MOVES.filter(m => m.eq === 'bw');
     const dur = state.duration;
     const fmt = state.format;
     const style = state.style;
@@ -2034,7 +2539,7 @@ body {
     const chosen = [];
     const usedIds = new Set();
     function tryAdd(list) {
-      const cands = shuffle(list).filter(m => !usedIds.has(m.id));
+      const cands = diverseOrder(list.filter(m => !usedIds.has(m.id)));
       if (!cands.length) return false;
       // Prefer focus
       const foc = state.focus === 'full' ? cands : cands.filter(m => m.focus === state.focus || m.focus === 'full');
@@ -2194,18 +2699,8 @@ body {
     });
 
     // Warm-up & Cool-down
-    const warmup = state.includeWarmup ? (state.lang === 'en' ? [
-      `Mobility ${Math.max(2, Math.floor(warmupMin/2))} min (arm circles · 90/90 hips · ankles)`,
-      `Primer ${Math.max(2, Math.ceil(warmupMin/2))} min (light jog / jumping jacks + 5–8 easy reps of today's movements)`
-    ] : [
-      `관절 가동성 ${Math.max(2, Math.floor(warmupMin/2))}분 (어깨 서클 · 힙 90/90 · 발목)`,
-      `심박 올리기 ${Math.max(2, Math.ceil(warmupMin/2))}분 (가벼운 조깅/점핑잭 + 오늘 메인 동작 가볍게 5~8회씩)`
-    ]) : [];
-    const cooldown = state.includeWarmup ? (state.lang === 'en' ? [
-      `Recovery ${Math.max(2, coolMin)} min (easy walk · 30s chest / glute / hamstring stretches)`
-    ] : [
-      `호흡 진정 ${Math.max(2, coolMin)}분 (걷기 · 가슴/둔근/햄스트링 스트레칭 30초씩)`
-    ]) : [];
+    const warmup = state.includeWarmup ? ['auto'] : [];
+    const cooldown = state.includeWarmup ? ['auto'] : [];
 
     const estKcal = Math.round(dur * (style === 'hyrox' ? 11.2 : 10.4) * (state.level === 'rx' ? 1.1 : (state.level === 'inter' ? 1.0 : 0.85)));
     const titlePrefix = style === 'hyrox' ? randPick(HX_NAMES) : randPick(CF_NAMES);
@@ -2230,8 +2725,12 @@ body {
       moves,
       warmup,
       cooldown,
+      includeWarmup: state.includeWarmup,
+      scale,
+      timeCapMin: workMin,
       createdAt: new Date().toLocaleDateString('ko-KR')
     };
+    recordWodHistory(moves);
 
     // Sync timer default
     state.timerMode = (fmt === 'chipper' ? 'for_time' : fmt);
@@ -2248,21 +2747,34 @@ body {
 
   function swapMove(idx) {
     if (!state.currentWod) return;
-    const cur = state.currentWod.moves[idx];
-    const used = new Set(state.currentWod.moves.map(m => m.id));
-    const pool = availableMoves().filter(m => !used.has(m.id));
+    const w = state.currentWod;
+    const cur = w.moves[idx];
+    if (!cur) return;
+    const used = new Set(w.moves.map(moveKey));
+    const pool = availableMoves().filter(m => !used.has('id:' + m.id));
     if (!pool.length) return;
-    // Prefer same category first
-    const sameCat = pool.filter(m => m.cat === cur.cat);
-    const pick = randPick(sameCat.length ? sameCat : pool);
-    const useHyroxUnit = (state.currentWod.style === 'hyrox' && state.currentWod.format === 'for_time' && state.currentWod.workMin >= 20);
-    const scale = state.currentWod.format === 'chipper' ? 2.2 : (state.currentWod.format === 'emom' ? 0.72 : 1.0);
-    state.currentWod.moves[idx] = makeMoveEntry(pick, scale, useHyroxUnit);
+    // Prefer a movement not used in the recent WODs at all
+    const fresh = pool.filter(m => recencyScore('id:' + m.id) >= 150);
+    const base = fresh.length ? fresh : pool;
+    const curLib = (cur.id && MOVES.find(x => x.id === cur.id)) || matchMoveByName(cur.name);
+    const curCat = cur.cat || (curLib ? curLib.cat : '');
+    // Prefer same category first, then prefer the least-recently used
+    const ordered = diverseOrder(base);
+    const sameCat = ordered.filter(m => m.cat === curCat);
+    const pick = (sameCat.length ? sameCat : ordered)[0] || randPick(ordered);
+    const useHyroxUnit = (w.style === 'hyrox' && w.format === 'for_time' && w.workMin >= 20);
+    const scale = computeWodScale(w);
+    const entry = makeMoveEntry(pick, scale, useHyroxUnit);
+    if (w.repScheme && w.format === 'for_time' && entry.unit === '회') {
+      entry.qty = w.repScheme;
+      entry.note = `${entry.note}${entry.note ? ' · ' : ''}래더 순서대로 수행`;
+    }
+    w.moves[idx] = entry;
     saveCurrentWod();
     renderWod();
     renderTimerWodPreview();
+    syncTimerUI();
   }
-
 
   function applyStaticLang() {
     const en = state.lang !== 'ko';
@@ -2471,7 +2983,7 @@ body {
   }
 
   function wodGuideText(w) {
-    if (w && w.aiCoachTip && (!w.aiLang || w.aiLang === state.lang)) return w.aiCoachTip;
+    if (w && w.aiCoachTip && (!w.aiLang || w.aiLang === state.lang) && isSafeAiText(w.aiCoachTip, w)) return w.aiCoachTip;
     const fmt = w.format;
     const wm = w.workMin || w.duration;
     const L = state.lang;
@@ -2638,7 +3150,8 @@ body {
   }
 
   function wodWarmupLines(w) {
-    if (w && Array.isArray(w.aiWarmup) && w.aiWarmup.length && (!w.aiLang || w.aiLang === state.lang)) return w.aiWarmup;
+    if (w && w.includeWarmup === false) return [];
+    if (w && Array.isArray(w.aiWarmup) && w.aiWarmup.length && (!w.aiLang || w.aiLang === state.lang) && validateAiWarmup(w.aiWarmup, w)) return w.aiWarmup;
     if (!w.warmup || !w.warmup.length) return [];
     const diff = Math.max(4, (w.duration || 30) - (w.workMin || 24));
     const wu = Math.round(diff * 0.6);
@@ -2680,7 +3193,8 @@ body {
   }
 
   function wodCooldownLines(w) {
-    if (w && Array.isArray(w.aiCooldown) && w.aiCooldown.length && (!w.aiLang || w.aiLang === state.lang)) return w.aiCooldown;
+    if (w && w.includeWarmup === false) return [];
+    if (w && Array.isArray(w.aiCooldown) && w.aiCooldown.length && (!w.aiLang || w.aiLang === state.lang) && validateAiCooldown(w.aiCooldown, w)) return w.aiCooldown;
     if (!w.cooldown || !w.cooldown.length) return [];
     const diff = Math.max(4, (w.duration || 30) - (w.workMin || 24));
     const cd = Math.max(2, diff - Math.round(diff * 0.6));
@@ -3072,10 +3586,8 @@ body {
 
   function getWodTimeCapMin(w) {
     if (!w) return Math.max(1, Math.round((state.timerLimitSec || 1200) / 60));
-    const st = String(w.structure || '');
-    const m = st.match(/Time\s*Cap\s*(\d+)/i) || st.match(/(\d+)\s*(?:분|min)/i);
-    if (m && Number(m[1]) >= 1 && Number(m[1]) <= 120) return Number(m[1]);
-    return Math.max(1, Number(w.workMin || w.duration || 20));
+    if (Number(w.timeCapMin) >= 1 && Number(w.timeCapMin) <= 120) return Number(w.timeCapMin);
+    return parseTimeCapFromStructure(w.structure, w.workMin || w.duration || 20);
   }
   function syncTimerFromWod(w) {
     if (!w) return;
@@ -3086,9 +3598,15 @@ body {
     state.timerLimitSec = capMin * 60;
   }
 
-  function resetTimer() {
+  function resetTimer(keepMode) {
     stopTimer();
-    if (state.currentWod) syncTimerFromWod(state.currentWod);
+    if (state.currentWod) {
+      if (keepMode) {
+        state.timerLimitSec = Math.max(1, getWodTimeCapMin(state.currentWod)) * 60;
+      } else {
+        syncTimerFromWod(state.currentWod);
+      }
+    }
     state.timerElapsed = 0;
     state.prepLeft = 0;
     state.rounds = 0;
@@ -3304,7 +3822,8 @@ body {
     document.querySelectorAll('#timerModeChips .chip').forEach(b => {
       b.addEventListener('click', () => {
         state.timerMode = b.dataset.tmode;
-        resetTimer();
+        if (state.timerMode === 'emom') state.emomMin = Math.max(1, Math.min(10, Number(state.emomMin) || 1));
+        resetTimer(true);
       });
     });
     document.querySelectorAll('#emomIntChips .chip, #tEmomIntChips .chip').forEach(b => {
@@ -3498,9 +4017,10 @@ body {
     ctx.fillText(tagTxt, 118, 255);
 
     const lvlRaw = (state.level || 'rx').toLowerCase();
-    const lvlTxt = lvlRaw === 'rx' ? "🔥 Rx'd" : (lvlRaw === 'intermediate' || lvlRaw === 'int' ? '⚡ INTERMEDIATE' : '🌱 BEGINNER');
-    const lvlColor = lvlRaw === 'rx' ? '#FF6B4A' : (lvlRaw === 'intermediate' || lvlRaw === 'int' ? '#58D5FF' : '#7EE081');
-    const lvlBg = lvlRaw === 'rx' ? 'rgba(255, 107, 74, 0.16)' : (lvlRaw === 'intermediate' || lvlRaw === 'int' ? 'rgba(88, 213, 255, 0.15)' : 'rgba(126, 224, 129, 0.15)');
+    const isInterLvl = (lvlRaw === 'intermediate' || lvlRaw === 'int' || lvlRaw === 'inter');
+    const lvlTxt = lvlRaw === 'rx' ? "🔥 Rx'd" : (isInterLvl ? '⚡ INTERMEDIATE' : '🌱 BEGINNER');
+    const lvlColor = lvlRaw === 'rx' ? '#FF6B4A' : (isInterLvl ? '#58D5FF' : '#7EE081');
+    const lvlBg = lvlRaw === 'rx' ? 'rgba(255, 107, 74, 0.16)' : (isInterLvl ? 'rgba(88, 213, 255, 0.15)' : 'rgba(126, 224, 129, 0.15)');
     const lvlW = Math.max(200, ctx.measureText(lvlTxt).width + 64);
     const lvlX = 84 + tagW + 20;
     ctx.fillStyle = lvlBg;
@@ -3679,6 +4199,21 @@ body {
   renderLogs();
   bindEvents();
 
+  function showToastMsg(msg) {
+    try {
+      let t = document.getElementById('wodToastMsg');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'wodToastMsg';
+        t.style.cssText = 'position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(420px, calc(100vw - 32px));z-index:10001;background:#1D232E;color:#F4F5F7;border:1px solid #3B4456;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;line-height:1.55;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .2s;pointer-events:none;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(window._wodToastTimer);
+      window._wodToastTimer = setTimeout(() => { t.style.opacity = '0'; }, 3600);
+    } catch (_) {}
+  }
   const WOD_AI_PROXY_URL = 'https://wod-pet-ai-proxy.sungiepoo.workers.dev/';
   const WOD_FREE_TRIAL_DAYS = 30;
   function wodTrialDaysLeft() {
@@ -3688,7 +4223,7 @@ body {
   }
   function wodCanUseAiTrial() {
     if (wodTrialDaysLeft() <= 0) {
-      alert('🎁 첫 1개월(30일) 무료 AI 코칭 기간이 끝났어요!\n\n정식 스토어 출시 후에는 월 1,000원 구독으로 무제한 AI WOD 제작 & 코칭 팁을 이용할 수 있습니다.\n(기본 오프라인 WOD 생성은 계속 무료로 이용 가능합니다.)');
+      showToastMsg('🎁 첫 1개월(30일) 무료 AI 코칭 기간이 끝났어요! 기본 오프라인 WOD 생성은 계속 무료로 이용할 수 있습니다.');
       return false;
     }
     return true;
@@ -3701,16 +4236,64 @@ body {
   async function fetchWodProxyWithRetry(bodyObj) {
     let lastData = null;
     for (let attempt = 0; attempt < 2; attempt++) {
-      const res = await fetch(WOD_AI_PROXY_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(bodyObj)
-      });
-      lastData = await res.json().catch(() => null);
+      let timer = null;
+      try {
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        if (ctrl) timer = setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 10000);
+        const res = await fetch(WOD_AI_PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyObj),
+          ...(ctrl ? { signal: ctrl.signal } : {})
+        });
+        if (timer) clearTimeout(timer);
+        lastData = await res.json().catch(() => null);
+      } catch (e) {
+        if (timer) clearTimeout(timer);
+        if (attempt === 0) { await new Promise(r => setTimeout(r, 900)); continue; }
+        throw e;
+      }
       if (lastData && lastData.ok && lastData.result) return lastData;
       if (attempt === 0) await new Promise(r => setTimeout(r, 1200));
     }
     return lastData;
+  }
+  function buildWodCoachPayload(wodObj) {
+    const L = state.lang || 'ko';
+    const gearList = GEAR.filter(g => state.gear.has(g.id));
+    return {
+      lang: L,
+      style: wodObj.structure || wodObj.format,
+      workMin: wodObj.workMin || wodObj.duration,
+      rounds: wodObj.rounds,
+      repScheme: wodObj.repScheme || '',
+      includeWarmup: wodObj.includeWarmup !== false,
+      equipment: gearList.map(g => `${g.name} (${GEAR_EN[g.id] || g.name})`),
+      focus: L === 'ko'
+        ? '개별 동작 자세 팁 대신, 오늘 프로그램 전체 흐름(초·중·후반 페이싱, 동작 전환 시 심박/그립/하체 피로 누적 병목 구간, 세트 분할 및 목표 타임캡 완주 전략)을 크로스핏 코치가 브리핑하듯 3~4문장으로 종합 분석해 주세요. warmup/cooldown에는 아래 moves[]에 있는 동작만 사용하고, 장비는 equipment에 있는 것만 언급하세요.'
+        : `Respond strictly in ${L}. Instead of per-movement form tips, give a holistic CrossFit coach briefing (3–4 crisp sentences covering pacing start-to-finish, transition/fatigue bottlenecks, set-breaking strategy, and time-cap execution). In warmup/cooldown use ONLY movements listed in moves[] and equipment listed in equipment.`,
+      moves: wodObj.moves.map(m => { const mt = moveText(m); return `${mt.name} (${m.qty || ''}${mt.unit || ''})`; })
+    };
+  }
+  function safeAiLines(lines) {
+    if (!Array.isArray(lines)) return [];
+    return lines.map(x => escHtml(String(x == null ? '' : x).trim()).slice(0, 220)).filter(Boolean).slice(0, 4);
+  }
+  function applyAiCoachResult(wodObj, result) {
+    const L = state.lang || 'ko';
+    let anyAi = false;
+    const tip = escHtml(String((result && result.coachTip) || '').trim()).slice(0, 900);
+    if (tip && isSafeAiText(tip, wodObj)) { wodObj.aiCoachTip = tip; anyAi = true; }
+    const wu = safeAiLines(result && result.warmup);
+    if (wodObj.includeWarmup !== false && wu.length && validateAiWarmup(wu, wodObj)) {
+      wodObj.aiWarmup = wu; wodObj.warmup = wu; anyAi = true;
+    }
+    const cd = safeAiLines(result && result.cooldown);
+    if (wodObj.includeWarmup !== false && cd.length && validateAiCooldown(cd, wodObj)) {
+      wodObj.aiCooldown = cd; wodObj.cooldown = cd; anyAi = true;
+    }
+    if (anyAi) { wodObj.aiLang = L; wodObj.aiLive = true; }
+    return anyAi;
   }
   async function runWodAiCoach(wodObj, btn) {
     if (!wodObj || !wodObj.moves || !wodObj.moves.length) return;
@@ -3718,33 +4301,20 @@ body {
     const orig = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '🤖 AI 분석 중...'; }
     try {
-      const data = await fetchWodProxyWithRetry({
-        task: 'wod_coach',
-        payload: {
-          lang: state.lang || 'ko',
-          style: wodObj.structure || wodObj.format,
-          workMin: wodObj.workMin || wodObj.duration,
-          rounds: wodObj.rounds,
-          repScheme: wodObj.repScheme || '',
-          moves: wodObj.moves.map(m => { const mt = moveText(m); return `${mt.name} (${m.qty || ''}${mt.unit || ''})`; })
-        }
-      });
+      const data = await fetchWodProxyWithRetry({ task: 'wod_coach', payload: buildWodCoachPayload(wodObj) });
       if (data && data.ok && data.result) {
         wodCommitAiTrial();
-        if (data.result.coachTip) wodObj.aiCoachTip = data.result.coachTip;
-        if (Array.isArray(data.result.warmup) && data.result.warmup.length) { wodObj.aiWarmup = data.result.warmup; wodObj.warmup = data.result.warmup; }
-        if (Array.isArray(data.result.cooldown) && data.result.cooldown.length) { wodObj.aiCooldown = data.result.cooldown; wodObj.cooldown = data.result.cooldown; }
-        wodObj.aiLive = true;
+        applyAiCoachResult(wodObj, data.result);
         saveCurrentWod();
         renderWod();
       } else {
         const msg = (data && data.error) || '';
-        alert(/high demand|overloaded|quota/i.test(msg)
+        showToastMsg(/high demand|overloaded|quota/i.test(msg)
           ? '지금 무료 AI 서버 사용자가 잠깐 몰렸어요. 10초쯤 뒤 다시 눌러 주세요! (체험 횟수는 차감 안 됐어요)'
           : 'AI 분석 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요. (체험 횟수는 차감 안 됐어요)');
       }
     } catch (e) {
-      alert('AI 분석 요청 중 오류가 발생했어요 (체험 횟수는 차감 안 됐어요): ' + (e && e.message ? e.message : '네트워크 확인'));
+      showToastMsg('AI 분석 요청 중 오류가 발생했어요 (체험 횟수는 차감 안 됐어요): ' + (e && e.message ? e.message : '네트워크 확인'));
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
@@ -3758,74 +4328,79 @@ body {
       btn.textContent = ({ko:'⏳ AI WOD 제작 중…',en:'⏳ Generating AI…',es:'⏳ Generando AI…',ja:'⏳ AI生成中…',de:'⏳ AI erstellt…',zh:'⏳ AI生成中…'})[L] || '⏳ Generating AI…';
     }
     try {
-      const equip = Array.from(state.selectedGear || []).map(id => {
-        const g = (typeof GEAR_LIST !== 'undefined' ? GEAR_LIST : []).find(x => x.id === id);
-        return g ? (L === 'ko' ? (g.ko || g.name || id) : (GEAR_EN[g.id] || g.name || id)) : id;
+      const dur = Number(state.duration) || 20;
+      const workMinCalc = state.includeWarmup ? Math.max(6, dur - (dur >= 40 ? 10 : 6)) : dur;
+      // BUGFIX: use the real selected gear set (state.gear) and the real GEAR catalog.
+      const gearList = GEAR.filter(g => state.gear.has(g.id));
+      const equip = gearList.map(g => L === 'ko' ? `${g.name} (${GEAR_EN[g.id] || g.name})` : `${GEAR_EN[g.id] || g.name} (${g.name})`);
+      const allowed = availableMoves();
+      const allowedNames = allowed.map(m => {
+        const en = (MOVE_EN[m.id] && MOVE_EN[m.id][0]) || m.name;
+        return L === 'ko' ? m.name : `${en} / ${m.name}`;
       });
+      const forbidden = GEAR.filter(g => g.id !== 'bw' && !state.gear.has(g.id)).map(g => `${g.name} (${GEAR_EN[g.id] || g.name})`);
+      const avoidMoves = recentDisplayNames(16);
       const data = await fetchWodProxyWithRetry({
         task: 'wod',
         payload: {
           lang: L,
           style: state.style || 'crossfit',
           format: state.format || 'for_time',
-          duration: state.duration || 20,
-          workMin: state.duration || 20,
-          level: state.level || 'rx',
+          duration: dur,
+          workMin: workMinCalc,
+          includeWarmup: !!state.includeWarmup,
+          level: state.level || 'inter',
+          focus: state.focus || 'full',
+          equipment: equip.length ? equip : ['맨몸 (Bodyweight)'],
+          forbiddenEquipment: forbidden,
+          allowedMoves: allowedNames,
+          avoidMoves: avoidMoves,
           note: L === 'ko'
-            ? 'moves[].name에는 절대 맨몸·바벨·덤벨·박스·풀업바 같은 기구 이름만 쓰지 말고, 반드시 바벨 쓰러스터·덤벨 스내치·버피 박스 점프 오버·풀업·토투바·케틀벨 스윙·월볼 샷 같은 구체적인 실제 운동 동작 이름을 쓰세요.'
-            : 'NEVER use bare equipment words (Barbell, Dumbbell, Bodyweight, Box, Pull-up Bar) in moves[].name. Always output specific exercise names (e.g., Barbell Thrusters, DB Snatch, Burpee Box Jump Over, Pull-Ups, Toes-to-Bar, KB Swings, Wall Ball Shots).',
-          equipment: equip.length ? equip : (L === 'ko' ? ['맨몸', '바벨', '로잉 머신', '덤벨'] : ['Bodyweight', 'Barbell', 'Rowing Machine', 'Dumbbells'])
+            ? 'moves[].name은 반드시 allowedMoves 중에서만 고르세요. forbiddenEquipment에 있는 장비는 절대 쓰지 마세요. 한 WOD 안에서 같은 동작을 반복하지 말고, avoidMoves(최근 사용 동작)는 다른 allowedMoves로 대체할 수 있으면 피하세요. 장비 이름만 단독으로 쓰지 말고 구체적인 동작 이름을 쓰세요.'
+            : 'moves[].name MUST be chosen from allowedMoves only. NEVER use forbiddenEquipment or any equipment not in equipment. Do not repeat the same movement within this WOD, and avoid avoidMoves (recently used) when another allowedMoves option fits. Always use specific exercise names, never bare equipment words.'
         }
       });
       if (data && data.ok && data.result && Array.isArray(data.result.moves) && data.result.moves.length) {
-        wodCommitAiTrial();
         const r = data.result;
-        const wObj = state.currentWod || {};
-        wObj.title = r.title || wObj.title || 'AI WOD';
-        wObj.format = state.format || wObj.format || 'for_time';
-        wObj.duration = state.duration || wObj.duration || 20;
-        wObj.structure = r.structure || wObj.structure;
-        const capM = getWodTimeCapMin(wObj);
+        const prev = state.currentWod || {};
+        const wObj = { id: prev.id || ('w_' + Date.now()), createdAt: new Date().toLocaleDateString('ko-KR') };
+        wObj.style = state.style || 'crossfit';
+        wObj.format = state.format || 'for_time';
+        wObj.duration = dur;
+        wObj.emomMin = state.emomMin;
+        wObj.tabataWork = state.tabataWork;
+        wObj.tabataRest = state.tabataRest;
+        wObj.level = state.level;
+        wObj.focus = state.focus;
+        wObj.includeWarmup = !!state.includeWarmup;
+        wObj.estKcal = Math.round(dur * ((state.style === 'hyrox') ? 11.2 : 10.4) * (state.level === 'rx' ? 1.1 : (state.level === 'inter' ? 1.0 : 0.85)));
+        wObj.title = escHtml(String(r.title || 'AI WOD')).slice(0, 60);
+        const rawScheme = String(r.repScheme || '').replace(/[–—]/g, '-').trim();
+        wObj.repScheme = /^[0-9\-]+$/.test(rawScheme) ? rawScheme : '';
+        wObj.rounds = Number(r.rounds) || 3;
+        wObj.structure = escHtml(String(r.structure || '')).slice(0, 120);
+        let capM = parseTimeCapFromStructure(wObj.structure, workMinCalc);
         wObj.workMin = capM;
+        wObj.timeCapMin = capM;
         if (wObj.title && /(\d+)\s*분/.test(wObj.title)) {
           wObj.title = wObj.title.replace(/(\d+)\s*분/, `${capM}분`);
         }
-        wObj.style = state.style || wObj.style || 'crossfit';
-        wObj.rounds = Number(r.rounds) || wObj.rounds || 3;
-        wObj.repScheme = r.repScheme || '';
-        const bareMapKo = {
-          '맨몸': '버피 (Burpee)', '바벨': '바벨 쓰러스터 (Thruster)', '바벨 · 원판': '바벨 쓰러스터 (Thruster)',
-          '덤벨': '덤벨 스내치 (DB Snatch)', '케틀벨': '케틀벨 스윙 (KB Swing)', '플라이오박스': '박스 점프 오버 (Box Jump Over)',
-          '박스': '박스 점프 오버 (Box Jump Over)', '풀업바': '풀업 (Pull-Up)', '풀업바 / 리그': '풀업 (Pull-Up)',
-          '월볼': '월볼 샷 (Wall Ball)', '월볼 / 메디신볼': '월볼 샷 (Wall Ball)', '로잉 머신': '로잉 (Row)',
-          '로잉머신': '로잉 (Row)', '스키에르그': '스키에르그 (SkiErg)', '줄넘기': '더블언더 (Double-Unders)'
-        };
-        const bareMapEn = {
-          'Bodyweight': 'Burpees', 'Barbell': 'Barbell Thrusters', 'Dumbbells': 'DB Snatch',
-          'Dumbbell': 'DB Snatch', 'Kettlebell': 'KB Swings', 'Box': 'Box Jump Overs',
-          'Plyo Box': 'Box Jump Overs', 'Pull-Up Bar': 'Pull-Ups', 'Pull-up Bar': 'Pull-Ups',
-          'Wall Ball': 'Wall Ball Shots', 'Rowing Machine': 'Row', 'Rower': 'Row'
-        };
-        wObj.moves = r.moves.map(m => {
-          let nm = String(m.name || '').trim();
-          if (L === 'ko' && bareMapKo[nm]) nm = bareMapKo[nm];
-          else if (L !== 'ko' && bareMapEn[nm]) nm = bareMapEn[nm];
-          let u = String(m.unit || '').trim();
-          if (/^meters?$/i.test(u)) u = 'm';
-          else if (/^reps?$/i.test(u)) u = L === 'ko' ? '회' : (L === 'ja' ? '回' : (L === 'zh' ? '次' : ' reps'));
-          else if (/^sec(onds?)?$/i.test(u)) u = L === 'ko' ? '초' : 's';
-          else if (/^cal(ories?)?$/i.test(u)) u = 'cal';
-          return { name: nm, qty: String(m.qty || ''), unit: u, note: m.note || '' };
-        });
-        wObj.aiLang = L;
-        wObj.aiCoachTip = r.coachTip || '';
-        wObj.aiWarmup = Array.isArray(r.warmup) ? r.warmup : [];
-        wObj.aiCooldown = Array.isArray(r.cooldown) ? r.cooldown : [];
-        if (wObj.aiWarmup.length) wObj.warmup = wObj.aiWarmup;
-        if (wObj.aiCooldown.length) wObj.cooldown = wObj.aiCooldown;
-        wObj.aiLive = true;
+        // Whitelist validation / dedupe / recent-move avoidance for AI movements
+        const san = sanitizeAiMoves(r.moves, wObj);
+        wObj.moves = san.moves;
+        if (!wObj.moves.length) {
+          if (silentFallback) generateWod();
+          return;
+        }
+        wObj.warmup = wObj.includeWarmup ? ['auto'] : [];
+        wObj.cooldown = wObj.includeWarmup ? ['auto'] : [];
+        wObj.aiWarmup = [];
+        wObj.aiCooldown = [];
+        wObj.aiCoachTip = '';
+        applyAiCoachResult(wObj, r);
         wObj.aiLoading = false;
         state.currentWod = wObj;
+        recordWodHistory(wObj.moves);
         syncTimerFromWod(wObj);
         saveCurrentWod();
         renderWod();
@@ -3835,13 +4410,13 @@ body {
         generateWod();
       } else {
         const msg = (data && data.error) || '';
-        alert(/high demand|overloaded|quota/i.test(msg)
+        showToastMsg(/high demand|overloaded|quota/i.test(msg)
           ? '지금 무료 AI 서버 사용자가 잠깐 몰렸어요. 10초쯤 뒤 다시 눌러 주세요!'
           : 'AI WOD 응답이 지연되고 있어요. 잠시 후 다시 시도해 주세요.');
       }
     } catch (e) {
       if (silentFallback) generateWod();
-      else alert('AI WOD 요청 중 오류가 발생했어요: ' + (e && e.message ? e.message : '네트워크 확인'));
+      else showToastMsg('AI WOD 요청 중 오류가 발생했어요: ' + (e && e.message ? e.message : '네트워크 확인'));
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
@@ -3853,28 +4428,11 @@ body {
     wodObj.aiLoading = true;
     renderWod();
     try {
-      const data = await fetchWodProxyWithRetry({
-        task: 'wod_coach',
-        payload: {
-          lang: state.lang || 'ko',
-          style: wodObj.structure || wodObj.format,
-          workMin: wodObj.workMin || wodObj.duration,
-          rounds: wodObj.rounds,
-          repScheme: wodObj.repScheme || '',
-          focus: state.lang === 'ko'
-            ? '개별 동작 자세 팁 대신, 오늘 프로그램 전체 흐름(초·중·후반 페이싱, 동작 전환 시 심박/그립/하체 피로 누적 병목 구간, 세트 분할 및 목표 타임캡 완주 전략)을 크로스핏 코치가 브리핑하듯 3~4문장으로 종합 분석해 주세요.'
-            : `Respond strictly in ${state.lang}. Instead of per-movement form tips, give a holistic CrossFit coach briefing (3–4 crisp sentences covering pacing start-to-finish, transition/fatigue bottlenecks, set-breaking strategy, and time-cap execution).`,
-          moves: wodObj.moves.map(m => { const mt = moveText(m); return `${mt.name} (${m.qty || ''}${mt.unit || ''})`; })
-        }
-      });
+      const data = await fetchWodProxyWithRetry({ task: 'wod_coach', payload: buildWodCoachPayload(wodObj) });
       if (state.currentWod === wodObj) wodObj.aiLoading = false;
       if (data && data.ok && data.result && state.currentWod === wodObj) {
         wodCommitAiTrial();
-        wodObj.aiLang = state.lang || 'ko';
-        if (data.result.coachTip) wodObj.aiCoachTip = data.result.coachTip;
-        if (Array.isArray(data.result.warmup) && data.result.warmup.length) { wodObj.aiWarmup = data.result.warmup; wodObj.warmup = data.result.warmup; }
-        if (Array.isArray(data.result.cooldown) && data.result.cooldown.length) { wodObj.aiCooldown = data.result.cooldown; wodObj.cooldown = data.result.cooldown; }
-        wodObj.aiLive = true;
+        applyAiCoachResult(wodObj, data.result);
         saveCurrentWod();
       }
     } catch (_) {
