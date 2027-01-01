@@ -4257,13 +4257,13 @@ body {
       localStorage.setItem('wod_ai_trial_started_at', String(Date.now()));
     }
   }
-  async function fetchWodProxyWithRetry(bodyObj) {
+  async function fetchWodProxyWithRetry(bodyObj, fastFail) {
     let lastData = null;
     for (let attempt = 0; attempt < 2; attempt++) {
       let timer = null;
       try {
         const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-        if (ctrl) timer = setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 10000);
+        if (ctrl) timer = setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, fastFail ? 6000 : 10000);
         const res = await fetch(WOD_AI_PROXY_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -4274,6 +4274,7 @@ body {
         lastData = await res.json().catch(() => null);
       } catch (e) {
         if (timer) clearTimeout(timer);
+        if (fastFail) throw e;
         if (attempt === 0) { await new Promise(r => setTimeout(r, 900)); continue; }
         throw e;
       }
@@ -4383,7 +4384,7 @@ body {
             ? 'moves[].name은 반드시 allowedMoves 중에서만 고르세요. forbiddenEquipment에 있는 장비는 절대 쓰지 마세요. 한 WOD 안에서 같은 동작을 반복하지 말고, avoidMoves(최근 사용 동작)는 다른 allowedMoves로 대체할 수 있으면 피하세요. 장비 이름만 단독으로 쓰지 말고 구체적인 동작 이름을 쓰세요.'
             : 'moves[].name MUST be chosen from allowedMoves only. NEVER use forbiddenEquipment or any equipment not in equipment. Do not repeat the same movement within this WOD, and avoid avoidMoves (recently used) when another allowedMoves option fits. Always use specific exercise names, never bare equipment words.'
         }
-      });
+      }, !!silentFallback);
       if (data && data.ok && data.result && Array.isArray(data.result.moves) && data.result.moves.length) {
         const r = data.result;
         const prev = state.currentWod || {};
