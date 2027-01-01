@@ -1881,6 +1881,8 @@ body {
     reverse_lunge: ['리버스 런지', 'reverse lunge', 'reverse lunges']
   };
   const GEAR_PREFIX_KO = ['덤벨', '바벨', '케틀벨', '박스', '월볼', '메디신볼', '벤치', '링', '풀업바', '에어바이크', '스키에르그', '트레드밀', '샌드백', '슬레드', '로잉머신', '줄넘기'];
+  const KO_GENERIC_WORDS = ['에어', '오버', '점프', '빈', '샷', '볼', '업', '다운', '사이드', '프론트', '백', '원', '암', '레그', '풀', '바', '박', '스텝'];
+  const EN_GENERIC_WORDS = ['with', 'from', 'into', 'over', 'under', 'down', 'high', 'low', 'bodyweight', 'barbell', 'dumbbell', 'dumbbells', 'kettlebell', 'box', 'wall', 'ball', 'ring', 'rings', 'bench', 'rope', 'sled', 'sandbag', 'bike', 'row', 'run', 'machine'];
   function normTxt(s) {
     return String(s == null ? '' : s).toLowerCase()
       .replace(/\([^)]*\)/g, ' ')
@@ -1977,15 +1979,26 @@ body {
     add(koName.split('(')[0]);
     add(enName.split('(')[0]);
     koName.split('(')[0].split(/[\s\/,·]+/).forEach(w => {
-      if (!w || GEAR_PREFIX_KO.includes(w)) return;
+      if (!w || GEAR_PREFIX_KO.includes(w) || KO_GENERIC_WORDS.includes(w)) return;
       add(w);
     });
     enName.split('(')[0].toLowerCase().split(/[^a-z]+/).forEach(w => {
-      if (w.length >= 4) out.add(w);
+      if (w.length >= 4 && !EN_GENERIC_WORDS.includes(w)) out.add(w);
     });
     const br = bracketTxt(koName); if (br) add(br);
     const brEn = bracketTxt(enName); if (brEn) add(brEn);
     return Array.from(out);
+  }
+  function wodOwnLibs(w) {
+    const ids = new Set();
+    const out = [];
+    const addLib = m => { if (m && !ids.has(m.id)) { ids.add(m.id); out.push(m); } };
+    ((w && w.moves) || []).forEach(m => {
+      const lib = (m.id && MOVES.find(x => x.id === m.id)) || matchMoveByName(m.name);
+      if (lib) addLib(lib);
+    });
+    ((w && w.aiRefIds) || []).forEach(id => { const lib = MOVES.find(x => x.id === id); if (lib) addLib(lib); });
+    return out;
   }
   function wodMoveKeywordSet(w) {
     const set = new Set();
@@ -1994,6 +2007,7 @@ body {
       const src = lib ? { id: lib.id, name: lib.name } : { id: m.id, name: m.name };
       moveKeywords(src).forEach(k => set.add(k));
     });
+    ((w && w.aiRefIds) || []).forEach(id => { const lib = MOVES.find(x => x.id === id); if (lib) moveKeywords({ id: lib.id, name: lib.name }).forEach(k => set.add(k)); });
     return set;
   }
   function mentionsWodMove(text, kwSet) {
@@ -2002,10 +2016,18 @@ body {
     return false;
   }
   function mentionsForeignLibraryMove(text, w) {
-    const n = normLoose(text);
+    let n = normLoose(text);
     if (!n) return false;
-    const own = new Set(((w && w.moves) || []).map(m => m.id).filter(Boolean));
+    const ownLibs = wodOwnLibs(w);
+    const own = new Set(ownLibs.map(m => m.id));
     const ownKw = wodMoveKeywordSet(w);
+    // Mask out today's own movement names first (e.g. "버피 박스 점프 오버" contains "박스 점프")
+    for (const m of ownLibs) {
+      const keys = Array.from(_moveKeys(m)).concat(moveKeywords({ id: m.id, name: m.name }));
+      for (const k of keys) {
+        if (k && k.length >= 4) n = n.split(k).join('#');
+      }
+    }
     for (const e of MOVES) {
       if (own.has(e.id)) continue;
       for (const k of _moveKeys(e)) {
@@ -2137,6 +2159,7 @@ body {
     };
     const out = [];
     const dropped = [];
+    const refIds = [];
     for (const rm of (rawMoves || [])) {
       const rawName = String((rm && rm.name) || '').trim();
       if (!rawName) continue;
@@ -2146,6 +2169,7 @@ body {
         // If the movement name itself asserts a different, unselected gear (e.g. "바벨" while only 덤벨 chosen) reject it
         const nameConf = gearConflicts(rawName);
         if (nameConf.some(gid => gid !== lib.eq && gid !== (lib.req2 || ''))) { dropped.push(rawName); continue; }
+        if (!refIds.includes(lib.id)) refIds.push(lib.id);
         const entry = makeFromLib(lib);
         const q = String((rm && rm.qty) != null ? rm.qty : '').trim();
         const u = aiUnitCanon(rm && rm.unit);
@@ -2195,7 +2219,7 @@ body {
         usedIds.add(m.id);
       }
     }
-    return { moves: out.slice(0, 8), dropped };
+    return { moves: out.slice(0, 8), dropped, refIds };
   }
   function sanitizeStoredWod(w) {
     if (!w || !Array.isArray(w.moves)) return w;
@@ -4388,6 +4412,7 @@ body {
         // Whitelist validation / dedupe / recent-move avoidance for AI movements
         const san = sanitizeAiMoves(r.moves, wObj);
         wObj.moves = san.moves;
+        wObj.aiRefIds = san.refIds;
         if (!wObj.moves.length) {
           if (silentFallback) generateWod();
           return;
